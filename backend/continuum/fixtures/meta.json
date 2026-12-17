@@ -1,0 +1,9 @@
+{
+ "snapshotDate": "2026-12-18",
+ "planningStart": "2026-12-18T00:00:00+05:30",
+ "generatedBy": "backend/scripts/generate_fixtures.py",
+ "seed": 42,
+ "synthetic": true,
+ "forecastModel": "avg7-v1",
+ "transformVersion": "ingest-v1"
+}

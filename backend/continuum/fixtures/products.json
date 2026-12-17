@@ -1,0 +1,202 @@
+[
+ {
+  "productId": "AMX500",
+  "name": "Amoxicillin",
+  "strength": "500 mg",
+  "formulation": "capsule",
+  "storage": "ambient",
+  "unitCostInr": 2.1,
+  "respiratory": true,
+  "label": "Amoxicillin 500 mg capsule"
+ },
+ {
+  "productId": "PCM500",
+  "name": "Paracetamol",
+  "strength": "500 mg",
+  "formulation": "tablet",
+  "storage": "ambient",
+  "unitCostInr": 0.4,
+  "respiratory": true,
+  "label": "Paracetamol 500 mg tablet"
+ },
+ {
+  "productId": "ORS",
+  "name": "Oral rehydration salts",
+  "strength": "20.5 g",
+  "formulation": "sachet",
+  "storage": "ambient",
+  "unitCostInr": 4.5,
+  "respiratory": false,
+  "label": "Oral rehydration salts 20.5 g sachet"
+ },
+ {
+  "productId": "SAL100",
+  "name": "Salbutamol",
+  "strength": "100 mcg",
+  "formulation": "inhaler",
+  "storage": "ambient",
+  "unitCostInr": 110.0,
+  "respiratory": true,
+  "label": "Salbutamol 100 mcg inhaler"
+ },
+ {
+  "productId": "AZI500",
+  "name": "Azithromycin",
+  "strength": "500 mg",
+  "formulation": "tablet",
+  "storage": "ambient",
+  "unitCostInr": 9.0,
+  "respiratory": true,
+  "label": "Azithromycin 500 mg tablet"
+ },
+ {
+  "productId": "CTX1G",
+  "name": "Ceftriaxone",
+  "strength": "1 g",
+  "formulation": "injection vial",
+  "storage": "ambient",
+  "unitCostInr": 28.0,
+  "respiratory": true,
+  "label": "Ceftriaxone 1 g injection vial"
+ },
+ {
+  "productId": "DEX4",
+  "name": "Dexamethasone",
+  "strength": "4 mg/ml",
+  "formulation": "injection ampoule",
+  "storage": "ambient",
+  "unitCostInr": 6.0,
+  "respiratory": false,
+  "label": "Dexamethasone 4 mg/ml injection ampoule"
+ },
+ {
+  "productId": "INSR",
+  "name": "Insulin regular",
+  "strength": "100 IU/ml",
+  "formulation": "vial",
+  "storage": "cold",
+  "unitCostInr": 145.0,
+  "respiratory": false,
+  "label": "Insulin regular 100 IU/ml vial"
+ },
+ {
+  "productId": "OXY10",
+  "name": "Oxytocin",
+  "strength": "10 IU",
+  "formulation": "injection ampoule",
+  "storage": "cold",
+  "unitCostInr": 12.0,
+  "respiratory": false,
+  "label": "Oxytocin 10 IU injection ampoule"
+ },
+ {
+  "productId": "MRVAC",
+  "name": "Measles-rubella vaccine",
+  "strength": "10-dose",
+  "formulation": "vial",
+  "storage": "cold",
+  "unitCostInr": 160.0,
+  "respiratory": false,
+  "label": "Measles-rubella vaccine 10-dose vial"
+ },
+ {
+  "productId": "PCV",
+  "name": "Pneumococcal conjugate vaccine",
+  "strength": "4-dose",
+  "formulation": "vial",
+  "storage": "cold",
+  "unitCostInr": 420.0,
+  "respiratory": true,
+  "label": "Pneumococcal conjugate vaccine 4-dose vial"
+ },
+ {
+  "productId": "NS500",
+  "name": "Sodium chloride 0.9%",
+  "strength": "500 ml",
+  "formulation": "infusion bottle",
+  "storage": "ambient",
+  "unitCostInr": 22.0,
+  "respiratory": false,
+  "label": "Sodium chloride 0.9% 500 ml infusion bottle"
+ },
+ {
+  "productId": "RL500",
+  "name": "Ringer lactate",
+  "strength": "500 ml",
+  "formulation": "infusion bottle",
+  "storage": "ambient",
+  "unitCostInr": 24.0,
+  "respiratory": false,
+  "label": "Ringer lactate 500 ml infusion bottle"
+ },
+ {
+  "productId": "MET500",
+  "name": "Metformin",
+  "strength": "500 mg",
+  "formulation": "tablet",
+  "storage": "ambient",
+  "unitCostInr": 0.9,
+  "respiratory": false,
+  "label": "Metformin 500 mg tablet"
+ },
+ {
+  "productId": "AML5",
+  "name": "Amlodipine",
+  "strength": "5 mg",
+  "formulation": "tablet",
+  "storage": "ambient",
+  "unitCostInr": 0.6,
+  "respiratory": false,
+  "label": "Amlodipine 5 mg tablet"
+ },
+ {
+  "productId": "IFA",
+  "name": "Iron and folic acid",
+  "strength": "60 mg + 0.5 mg",
+  "formulation": "tablet",
+  "storage": "ambient",
+  "unitCostInr": 0.3,
+  "respiratory": false,
+  "label": "Iron and folic acid 60 mg + 0.5 mg tablet"
+ },
+ {
+  "productId": "ZNC20",
+  "name": "Zinc",
+  "strength": "20 mg",
+  "formulation": "dispersible tablet",
+  "storage": "ambient",
+  "unitCostInr": 1.1,
+  "respiratory": false,
+  "label": "Zinc 20 mg dispersible tablet"
+ },
+ {
+  "productId": "SYR5",
+  "name": "AD syringe",
+  "strength": "5 ml",
+  "formulation": "syringe",
+  "storage": "ambient",
+  "unitCostInr": 3.2,
+  "respiratory": false,
+  "label": "AD syringe 5 ml syringe"
+ },
+ {
+  "productId": "GLV",
+  "name": "Examination gloves",
+  "strength": "medium",
+  "formulation": "pair",
+  "storage": "ambient",
+  "unitCostInr": 4.0,
+  "respiratory": false,
+  "label": "Examination gloves medium pair"
+ },
+ {
+  "productId": "BUD05",
+  "name": "Budesonide",
+  "strength": "0.5 mg/2 ml",
+  "formulation": "nebuliser respule",
+  "storage": "ambient",
+  "unitCostInr": 18.0,
+  "respiratory": true,
+  "label": "Budesonide 0.5 mg/2 ml nebuliser respule"
+ }
+]

@@ -1,0 +1,562 @@
+[
+ {
+  "district": "ANT",
+  "weekEnding": "2026-10-29",
+  "ariCases": 1168,
+  "opdVisits": 7726,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "ANT",
+  "weekEnding": "2026-11-05",
+  "ariCases": 1198,
+  "opdVisits": 7884,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "ANT",
+  "weekEnding": "2026-11-12",
+  "ariCases": 1258,
+  "opdVisits": 8072,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "ANT",
+  "weekEnding": "2026-11-19",
+  "ariCases": 1332,
+  "opdVisits": 8252,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "ANT",
+  "weekEnding": "2026-11-26",
+  "ariCases": 1396,
+  "opdVisits": 8519,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "ANT",
+  "weekEnding": "2026-12-03",
+  "ariCases": 1352,
+  "opdVisits": 8253,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "ANT",
+  "weekEnding": "2026-12-10",
+  "ariCases": 1524,
+  "opdVisits": 8538,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "ANT",
+  "weekEnding": "2026-12-17",
+  "ariCases": 2242,
+  "opdVisits": 8508,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUL",
+  "weekEnding": "2026-10-29",
+  "ariCases": 1896,
+  "opdVisits": 11687,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUL",
+  "weekEnding": "2026-11-05",
+  "ariCases": 1868,
+  "opdVisits": 12062,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUL",
+  "weekEnding": "2026-11-12",
+  "ariCases": 2078,
+  "opdVisits": 12823,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUL",
+  "weekEnding": "2026-11-19",
+  "ariCases": 2064,
+  "opdVisits": 12542,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUL",
+  "weekEnding": "2026-11-26",
+  "ariCases": 2231,
+  "opdVisits": 13075,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUL",
+  "weekEnding": "2026-12-03",
+  "ariCases": 2280,
+  "opdVisits": 13363,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUL",
+  "weekEnding": "2026-12-10",
+  "ariCases": 2314,
+  "opdVisits": 13639,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUL",
+  "weekEnding": "2026-12-17",
+  "ariCases": 2311,
+  "opdVisits": 13755,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SHO",
+  "weekEnding": "2026-10-29",
+  "ariCases": 1237,
+  "opdVisits": 7765,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SHO",
+  "weekEnding": "2026-11-05",
+  "ariCases": 1302,
+  "opdVisits": 8375,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SHO",
+  "weekEnding": "2026-11-12",
+  "ariCases": 1262,
+  "opdVisits": 8518,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SHO",
+  "weekEnding": "2026-11-19",
+  "ariCases": 1337,
+  "opdVisits": 8474,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SHO",
+  "weekEnding": "2026-11-26",
+  "ariCases": 1372,
+  "opdVisits": 8754,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SHO",
+  "weekEnding": "2026-12-03",
+  "ariCases": 1545,
+  "opdVisits": 8701,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SHO",
+  "weekEnding": "2026-12-10",
+  "ariCases": 1520,
+  "opdVisits": 8958,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SHO",
+  "weekEnding": "2026-12-17",
+  "ariCases": 1505,
+  "opdVisits": 8905,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "PUL",
+  "weekEnding": "2026-10-29",
+  "ariCases": 1639,
+  "opdVisits": 11024,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "PUL",
+  "weekEnding": "2026-11-05",
+  "ariCases": 1681,
+  "opdVisits": 11177,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "PUL",
+  "weekEnding": "2026-11-12",
+  "ariCases": 1850,
+  "opdVisits": 11412,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "PUL",
+  "weekEnding": "2026-11-19",
+  "ariCases": 1879,
+  "opdVisits": 11272,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "PUL",
+  "weekEnding": "2026-11-26",
+  "ariCases": 1875,
+  "opdVisits": 11772,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "PUL",
+  "weekEnding": "2026-12-03",
+  "ariCases": 2058,
+  "opdVisits": 11899,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "PUL",
+  "weekEnding": "2026-12-10",
+  "ariCases": 2045,
+  "opdVisits": 12408,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "PUL",
+  "weekEnding": "2026-12-17",
+  "ariCases": 2109,
+  "opdVisits": 12092,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SGR",
+  "weekEnding": "2026-10-29",
+  "ariCases": 1879,
+  "opdVisits": 12627,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SGR",
+  "weekEnding": "2026-11-05",
+  "ariCases": 2063,
+  "opdVisits": 12777,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SGR",
+  "weekEnding": "2026-11-12",
+  "ariCases": 2174,
+  "opdVisits": 13139,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SGR",
+  "weekEnding": "2026-11-19",
+  "ariCases": 2266,
+  "opdVisits": 13695,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SGR",
+  "weekEnding": "2026-11-26",
+  "ariCases": 2288,
+  "opdVisits": 13815,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SGR",
+  "weekEnding": "2026-12-03",
+  "ariCases": 2302,
+  "opdVisits": 14451,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SGR",
+  "weekEnding": "2026-12-10",
+  "ariCases": 2519,
+  "opdVisits": 14381,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "SGR",
+  "weekEnding": "2026-12-17",
+  "ariCases": 2411,
+  "opdVisits": 14870,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BUD",
+  "weekEnding": "2026-10-29",
+  "ariCases": 978,
+  "opdVisits": 6351,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BUD",
+  "weekEnding": "2026-11-05",
+  "ariCases": 1071,
+  "opdVisits": 6543,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BUD",
+  "weekEnding": "2026-11-12",
+  "ariCases": 1110,
+  "opdVisits": 6680,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BUD",
+  "weekEnding": "2026-11-19",
+  "ariCases": 1122,
+  "opdVisits": 7010,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BUD",
+  "weekEnding": "2026-11-26",
+  "ariCases": 1200,
+  "opdVisits": 7161,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BUD",
+  "weekEnding": "2026-12-03",
+  "ariCases": 1151,
+  "opdVisits": 7100,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BUD",
+  "weekEnding": "2026-12-10",
+  "ariCases": 1265,
+  "opdVisits": 7324,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BUD",
+  "weekEnding": "2026-12-17",
+  "ariCases": 1250,
+  "opdVisits": 7262,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "GAN",
+  "weekEnding": "2026-10-29",
+  "ariCases": 1811,
+  "opdVisits": 11860,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "GAN",
+  "weekEnding": "2026-11-05",
+  "ariCases": 1830,
+  "opdVisits": 12031,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "GAN",
+  "weekEnding": "2026-11-12",
+  "ariCases": 1995,
+  "opdVisits": 12105,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "GAN",
+  "weekEnding": "2026-11-19",
+  "ariCases": 2069,
+  "opdVisits": 12337,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "GAN",
+  "weekEnding": "2026-11-26",
+  "ariCases": 2130,
+  "opdVisits": 12788,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "GAN",
+  "weekEnding": "2026-12-03",
+  "ariCases": 2076,
+  "opdVisits": 12619,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "GAN",
+  "weekEnding": "2026-12-10",
+  "ariCases": 2170,
+  "opdVisits": 13261,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "GAN",
+  "weekEnding": "2026-12-17",
+  "ariCases": 2184,
+  "opdVisits": 12798,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAR",
+  "weekEnding": "2026-10-29",
+  "ariCases": 1917,
+  "opdVisits": 11829,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAR",
+  "weekEnding": "2026-11-05",
+  "ariCases": 1894,
+  "opdVisits": 12307,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAR",
+  "weekEnding": "2026-11-12",
+  "ariCases": 2016,
+  "opdVisits": 12671,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAR",
+  "weekEnding": "2026-11-19",
+  "ariCases": 2181,
+  "opdVisits": 12998,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAR",
+  "weekEnding": "2026-11-26",
+  "ariCases": 2070,
+  "opdVisits": 12907,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAR",
+  "weekEnding": "2026-12-03",
+  "ariCases": 2298,
+  "opdVisits": 13809,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAR",
+  "weekEnding": "2026-12-10",
+  "ariCases": 2317,
+  "opdVisits": 13320,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAR",
+  "weekEnding": "2026-12-17",
+  "ariCases": 2503,
+  "opdVisits": 13507,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAN",
+  "weekEnding": "2026-10-29",
+  "ariCases": 2045,
+  "opdVisits": 13884,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAN",
+  "weekEnding": "2026-11-05",
+  "ariCases": 2324,
+  "opdVisits": 13948,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAN",
+  "weekEnding": "2026-11-12",
+  "ariCases": 2320,
+  "opdVisits": 14088,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAN",
+  "weekEnding": "2026-11-19",
+  "ariCases": 2374,
+  "opdVisits": 14554,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAN",
+  "weekEnding": "2026-11-26",
+  "ariCases": 2508,
+  "opdVisits": 15034,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAN",
+  "weekEnding": "2026-12-03",
+  "ariCases": 2532,
+  "opdVisits": 15239,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAN",
+  "weekEnding": "2026-12-10",
+  "ariCases": 2570,
+  "opdVisits": 15930,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "BAN",
+  "weekEnding": "2026-12-17",
+  "ariCases": 2661,
+  "opdVisits": 15935,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUP",
+  "weekEnding": "2026-10-29",
+  "ariCases": 2214,
+  "opdVisits": 13928,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUP",
+  "weekEnding": "2026-11-05",
+  "ariCases": 2206,
+  "opdVisits": 14182,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUP",
+  "weekEnding": "2026-11-12",
+  "ariCases": 2371,
+  "opdVisits": 14427,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUP",
+  "weekEnding": "2026-11-19",
+  "ariCases": 2332,
+  "opdVisits": 14712,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUP",
+  "weekEnding": "2026-11-26",
+  "ariCases": 2421,
+  "opdVisits": 14946,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUP",
+  "weekEnding": "2026-12-03",
+  "ariCases": 2703,
+  "opdVisits": 15488,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUP",
+  "weekEnding": "2026-12-10",
+  "ariCases": 2672,
+  "opdVisits": 15828,
+  "source": "Synthetic district surveillance aggregate"
+ },
+ {
+  "district": "KUP",
+  "weekEnding": "2026-12-17",
+  "ariCases": 2779,
+  "opdVisits": 16095,
+  "source": "Synthetic district surveillance aggregate"
+ }
+]

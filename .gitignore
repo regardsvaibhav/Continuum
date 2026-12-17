@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+infra/cdk.out/
+infra/build/
+backend/.localdb.json
+.env
+*.log

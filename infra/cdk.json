@@ -1,0 +1,6 @@
+{
+  "app": ".venv\\Scripts\\python.exe app.py",
+  "context": {
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true
+  }
+}

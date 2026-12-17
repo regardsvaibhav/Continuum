@@ -1,0 +1,55 @@
+{
+ "shipmentId": "SH-07",
+ "deviceId": "TAG-4471",
+ "packaging": "Passive insulated cold box, 48 h rating",
+ "refrigeration": "none (passive)",
+ "position": {
+  "lat": 33.43,
+  "lon": 75.19,
+  "label": "Held near Banihal"
+ },
+ "lastReading": {
+  "time": "2026-12-18T05:40:00+05:30",
+  "tempC": 5.1
+ },
+ "tauHours": 14.0,
+ "limits": {
+  "minC": 2.0,
+  "maxC": 8.0
+ },
+ "ambientHourly": [
+  -2.0,
+  -3.5,
+  -4.5,
+  -5.5,
+  -6.5,
+  -7.0,
+  -7.0,
+  -6.5,
+  -5.0,
+  -3.0,
+  -1.0,
+  0.5,
+  1.5
+ ],
+ "products": [
+  "INSR",
+  "MRVAC",
+  "PCV"
+ ],
+ "cargoValueInr": 1860000,
+ "options": {
+  "wait": {
+   "label": "Wait at Banihal for the convoy (8 h)",
+   "delayHours": 8,
+   "ambientOffset": 0.0
+  },
+  "divert": {
+   "label": "Divert to authorised cold store \u00b7 Ramban (1.5 h)",
+   "delayHours": 1.5,
+   "ambientOffset": 1.5,
+   "destination": "Ramban cold store (authorised, 2\u20138 \u00b0C)"
+  }
+ },
+ "calibrated": false
+}

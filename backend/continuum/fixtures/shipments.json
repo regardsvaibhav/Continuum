@@ -1,0 +1,2782 @@
+[
+ {
+  "shipmentId": "SH-01",
+  "from": "WH-JMU",
+  "district": "ANT",
+  "vehicle": "insulated truck",
+  "stops": [
+   {
+    "facilityId": "ANT-A",
+    "etaDays": 3,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 4000
+     },
+     {
+      "productId": "PCM500",
+      "units": 8250
+     },
+     {
+      "productId": "ORS",
+      "units": 900
+     },
+     {
+      "productId": "SAL100",
+      "units": 250
+     },
+     {
+      "productId": "AZI500",
+      "units": 700
+     },
+     {
+      "productId": "CTX1G",
+      "units": 600
+     },
+     {
+      "productId": "DEX4",
+      "units": 250
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 150
+     },
+     {
+      "productId": "MRVAC",
+      "units": 150
+     },
+     {
+      "productId": "PCV",
+      "units": 200
+     },
+     {
+      "productId": "NS500",
+      "units": 1100
+     },
+     {
+      "productId": "RL500",
+      "units": 700
+     },
+     {
+      "productId": "MET500",
+      "units": 2300
+     },
+     {
+      "productId": "AML5",
+      "units": 1600
+     },
+     {
+      "productId": "IFA",
+      "units": 2550
+     },
+     {
+      "productId": "ZNC20",
+      "units": 450
+     },
+     {
+      "productId": "SYR5",
+      "units": 1950
+     },
+     {
+      "productId": "GLV",
+      "units": 2100
+     },
+     {
+      "productId": "BUD05",
+      "units": 350
+     }
+    ]
+   },
+   {
+    "facilityId": "ANT-B",
+    "etaDays": 3,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 600
+     },
+     {
+      "productId": "PCM500",
+      "units": 4950
+     },
+     {
+      "productId": "ORS",
+      "units": 550
+     },
+     {
+      "productId": "SAL100",
+      "units": 150
+     },
+     {
+      "productId": "AZI500",
+      "units": 450
+     },
+     {
+      "productId": "CTX1G",
+      "units": 350
+     },
+     {
+      "productId": "DEX4",
+      "units": 150
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 100
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 650
+     },
+     {
+      "productId": "RL500",
+      "units": 400
+     },
+     {
+      "productId": "MET500",
+      "units": 1450
+     },
+     {
+      "productId": "AML5",
+      "units": 900
+     },
+     {
+      "productId": "IFA",
+      "units": 1400
+     },
+     {
+      "productId": "ZNC20",
+      "units": 300
+     },
+     {
+      "productId": "SYR5",
+      "units": 1150
+     },
+     {
+      "productId": "GLV",
+      "units": 1300
+     },
+     {
+      "productId": "BUD05",
+      "units": 250
+     }
+    ]
+   },
+   {
+    "facilityId": "ANT-C",
+    "etaDays": 4,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY",
+     "LIDDER"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 700
+     },
+     {
+      "productId": "PCM500",
+      "units": 3300
+     },
+     {
+      "productId": "ORS",
+      "units": 400
+     },
+     {
+      "productId": "SAL100",
+      "units": 150
+     },
+     {
+      "productId": "AZI500",
+      "units": 350
+     },
+     {
+      "productId": "CTX1G",
+      "units": 250
+     },
+     {
+      "productId": "DEX4",
+      "units": 100
+     },
+     {
+      "productId": "INSR",
+      "units": 50
+     },
+     {
+      "productId": "OXY10",
+      "units": 50
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 450
+     },
+     {
+      "productId": "RL500",
+      "units": 350
+     },
+     {
+      "productId": "MET500",
+      "units": 1000
+     },
+     {
+      "productId": "AML5",
+      "units": 650
+     },
+     {
+      "productId": "IFA",
+      "units": 1150
+     },
+     {
+      "productId": "ZNC20",
+      "units": 200
+     },
+     {
+      "productId": "SYR5",
+      "units": 850
+     },
+     {
+      "productId": "GLV",
+      "units": 1050
+     },
+     {
+      "productId": "BUD05",
+      "units": 150
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "shipmentId": "SH-02",
+  "from": "WH-JMU",
+  "district": "KUL",
+  "vehicle": "insulated truck",
+  "stops": [
+   {
+    "facilityId": "KUL-1",
+    "etaDays": 3,
+    "segments": [
+     "NH44-BANIHAL"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 3600
+     },
+     {
+      "productId": "PCM500",
+      "units": 8850
+     },
+     {
+      "productId": "ORS",
+      "units": 900
+     },
+     {
+      "productId": "SAL100",
+      "units": 250
+     },
+     {
+      "productId": "AZI500",
+      "units": 750
+     },
+     {
+      "productId": "CTX1G",
+      "units": 550
+     },
+     {
+      "productId": "DEX4",
+      "units": 250
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 150
+     },
+     {
+      "productId": "MRVAC",
+      "units": 150
+     },
+     {
+      "productId": "PCV",
+      "units": 200
+     },
+     {
+      "productId": "NS500",
+      "units": 1050
+     },
+     {
+      "productId": "RL500",
+      "units": 700
+     },
+     {
+      "productId": "MET500",
+      "units": 2200
+     },
+     {
+      "productId": "AML5",
+      "units": 1550
+     },
+     {
+      "productId": "IFA",
+      "units": 2350
+     },
+     {
+      "productId": "ZNC20",
+      "units": 450
+     },
+     {
+      "productId": "SYR5",
+      "units": 1950
+     },
+     {
+      "productId": "GLV",
+      "units": 2300
+     },
+     {
+      "productId": "BUD05",
+      "units": 350
+     }
+    ]
+   },
+   {
+    "facilityId": "KUL-2",
+    "etaDays": 3,
+    "segments": [
+     "NH44-BANIHAL"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 2100
+     },
+     {
+      "productId": "PCM500",
+      "units": 4900
+     },
+     {
+      "productId": "ORS",
+      "units": 550
+     },
+     {
+      "productId": "SAL100",
+      "units": 150
+     },
+     {
+      "productId": "AZI500",
+      "units": 400
+     },
+     {
+      "productId": "CTX1G",
+      "units": 300
+     },
+     {
+      "productId": "DEX4",
+      "units": 150
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 100
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 650
+     },
+     {
+      "productId": "RL500",
+      "units": 450
+     },
+     {
+      "productId": "MET500",
+      "units": 1350
+     },
+     {
+      "productId": "AML5",
+      "units": 950
+     },
+     {
+      "productId": "IFA",
+      "units": 1450
+     },
+     {
+      "productId": "ZNC20",
+      "units": 300
+     },
+     {
+      "productId": "SYR5",
+      "units": 1100
+     },
+     {
+      "productId": "GLV",
+      "units": 1300
+     },
+     {
+      "productId": "BUD05",
+      "units": 250
+     }
+    ]
+   },
+   {
+    "facilityId": "KUL-3",
+    "etaDays": 3,
+    "segments": [
+     "NH44-BANIHAL"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 1250
+     },
+     {
+      "productId": "PCM500",
+      "units": 2800
+     },
+     {
+      "productId": "ORS",
+      "units": 350
+     },
+     {
+      "productId": "SAL100",
+      "units": 100
+     },
+     {
+      "productId": "AZI500",
+      "units": 300
+     },
+     {
+      "productId": "CTX1G",
+      "units": 200
+     },
+     {
+      "productId": "DEX4",
+      "units": 100
+     },
+     {
+      "productId": "INSR",
+      "units": 50
+     },
+     {
+      "productId": "OXY10",
+      "units": 50
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 400
+     },
+     {
+      "productId": "RL500",
+      "units": 250
+     },
+     {
+      "productId": "MET500",
+      "units": 800
+     },
+     {
+      "productId": "AML5",
+      "units": 550
+     },
+     {
+      "productId": "IFA",
+      "units": 1000
+     },
+     {
+      "productId": "ZNC20",
+      "units": 200
+     },
+     {
+      "productId": "SYR5",
+      "units": 700
+     },
+     {
+      "productId": "GLV",
+      "units": 800
+     },
+     {
+      "productId": "BUD05",
+      "units": 150
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "shipmentId": "SH-03",
+  "from": "WH-JMU",
+  "district": "SHO",
+  "vehicle": "insulated truck",
+  "stops": [
+   {
+    "facilityId": "SHO-1",
+    "etaDays": 2,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 3600
+     },
+     {
+      "productId": "PCM500",
+      "units": 7850
+     },
+     {
+      "productId": "ORS",
+      "units": 850
+     },
+     {
+      "productId": "SAL100",
+      "units": 250
+     },
+     {
+      "productId": "AZI500",
+      "units": 700
+     },
+     {
+      "productId": "CTX1G",
+      "units": 550
+     },
+     {
+      "productId": "DEX4",
+      "units": 250
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 150
+     },
+     {
+      "productId": "MRVAC",
+      "units": 200
+     },
+     {
+      "productId": "PCV",
+      "units": 200
+     },
+     {
+      "productId": "NS500",
+      "units": 1050
+     },
+     {
+      "productId": "RL500",
+      "units": 650
+     },
+     {
+      "productId": "MET500",
+      "units": 2250
+     },
+     {
+      "productId": "AML5",
+      "units": 1450
+     },
+     {
+      "productId": "IFA",
+      "units": 2600
+     },
+     {
+      "productId": "ZNC20",
+      "units": 500
+     },
+     {
+      "productId": "SYR5",
+      "units": 1950
+     },
+     {
+      "productId": "GLV",
+      "units": 2200
+     },
+     {
+      "productId": "BUD05",
+      "units": 350
+     }
+    ]
+   },
+   {
+    "facilityId": "SHO-2",
+    "etaDays": 2,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 2350
+     },
+     {
+      "productId": "PCM500",
+      "units": 4800
+     },
+     {
+      "productId": "ORS",
+      "units": 550
+     },
+     {
+      "productId": "SAL100",
+      "units": 150
+     },
+     {
+      "productId": "AZI500",
+      "units": 450
+     },
+     {
+      "productId": "CTX1G",
+      "units": 350
+     },
+     {
+      "productId": "DEX4",
+      "units": 150
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 100
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 600
+     },
+     {
+      "productId": "RL500",
+      "units": 400
+     },
+     {
+      "productId": "MET500",
+      "units": 1300
+     },
+     {
+      "productId": "AML5",
+      "units": 900
+     },
+     {
+      "productId": "IFA",
+      "units": 1600
+     },
+     {
+      "productId": "ZNC20",
+      "units": 300
+     },
+     {
+      "productId": "SYR5",
+      "units": 1100
+     },
+     {
+      "productId": "GLV",
+      "units": 1450
+     },
+     {
+      "productId": "BUD05",
+      "units": 250
+     }
+    ]
+   },
+   {
+    "facilityId": "SHO-3",
+    "etaDays": 2,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 1350
+     },
+     {
+      "productId": "PCM500",
+      "units": 2800
+     },
+     {
+      "productId": "ORS",
+      "units": 300
+     },
+     {
+      "productId": "SAL100",
+      "units": 100
+     },
+     {
+      "productId": "AZI500",
+      "units": 250
+     },
+     {
+      "productId": "CTX1G",
+      "units": 200
+     },
+     {
+      "productId": "DEX4",
+      "units": 100
+     },
+     {
+      "productId": "INSR",
+      "units": 50
+     },
+     {
+      "productId": "OXY10",
+      "units": 50
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 400
+     },
+     {
+      "productId": "RL500",
+      "units": 250
+     },
+     {
+      "productId": "MET500",
+      "units": 750
+     },
+     {
+      "productId": "AML5",
+      "units": 500
+     },
+     {
+      "productId": "IFA",
+      "units": 1000
+     },
+     {
+      "productId": "ZNC20",
+      "units": 200
+     },
+     {
+      "productId": "SYR5",
+      "units": 650
+     },
+     {
+      "productId": "GLV",
+      "units": 700
+     },
+     {
+      "productId": "BUD05",
+      "units": 150
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "shipmentId": "SH-04",
+  "from": "WH-JMU",
+  "district": "PUL",
+  "vehicle": "insulated truck",
+  "stops": [
+   {
+    "facilityId": "PUL-1",
+    "etaDays": 3,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 3500
+     },
+     {
+      "productId": "PCM500",
+      "units": 8250
+     },
+     {
+      "productId": "ORS",
+      "units": 900
+     },
+     {
+      "productId": "SAL100",
+      "units": 250
+     },
+     {
+      "productId": "AZI500",
+      "units": 750
+     },
+     {
+      "productId": "CTX1G",
+      "units": 600
+     },
+     {
+      "productId": "DEX4",
+      "units": 250
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 150
+     },
+     {
+      "productId": "MRVAC",
+      "units": 150
+     },
+     {
+      "productId": "PCV",
+      "units": 200
+     },
+     {
+      "productId": "NS500",
+      "units": 1100
+     },
+     {
+      "productId": "RL500",
+      "units": 700
+     },
+     {
+      "productId": "MET500",
+      "units": 2250
+     },
+     {
+      "productId": "AML5",
+      "units": 1450
+     },
+     {
+      "productId": "IFA",
+      "units": 2550
+     },
+     {
+      "productId": "ZNC20",
+      "units": 450
+     },
+     {
+      "productId": "SYR5",
+      "units": 2000
+     },
+     {
+      "productId": "GLV",
+      "units": 2400
+     },
+     {
+      "productId": "BUD05",
+      "units": 400
+     }
+    ]
+   },
+   {
+    "facilityId": "PUL-2",
+    "etaDays": 3,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 2050
+     },
+     {
+      "productId": "PCM500",
+      "units": 4500
+     },
+     {
+      "productId": "ORS",
+      "units": 550
+     },
+     {
+      "productId": "SAL100",
+      "units": 150
+     },
+     {
+      "productId": "AZI500",
+      "units": 450
+     },
+     {
+      "productId": "CTX1G",
+      "units": 350
+     },
+     {
+      "productId": "DEX4",
+      "units": 150
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 100
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 650
+     },
+     {
+      "productId": "RL500",
+      "units": 400
+     },
+     {
+      "productId": "MET500",
+      "units": 1400
+     },
+     {
+      "productId": "AML5",
+      "units": 900
+     },
+     {
+      "productId": "IFA",
+      "units": 1550
+     },
+     {
+      "productId": "ZNC20",
+      "units": 300
+     },
+     {
+      "productId": "SYR5",
+      "units": 1200
+     },
+     {
+      "productId": "GLV",
+      "units": 1300
+     },
+     {
+      "productId": "BUD05",
+      "units": 250
+     }
+    ]
+   },
+   {
+    "facilityId": "PUL-3",
+    "etaDays": 3,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 1200
+     },
+     {
+      "productId": "PCM500",
+      "units": 2650
+     },
+     {
+      "productId": "ORS",
+      "units": 350
+     },
+     {
+      "productId": "SAL100",
+      "units": 100
+     },
+     {
+      "productId": "AZI500",
+      "units": 250
+     },
+     {
+      "productId": "CTX1G",
+      "units": 200
+     },
+     {
+      "productId": "DEX4",
+      "units": 100
+     },
+     {
+      "productId": "INSR",
+      "units": 50
+     },
+     {
+      "productId": "OXY10",
+      "units": 50
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 400
+     },
+     {
+      "productId": "RL500",
+      "units": 250
+     },
+     {
+      "productId": "MET500",
+      "units": 850
+     },
+     {
+      "productId": "AML5",
+      "units": 550
+     },
+     {
+      "productId": "IFA",
+      "units": 800
+     },
+     {
+      "productId": "ZNC20",
+      "units": 200
+     },
+     {
+      "productId": "SYR5",
+      "units": 700
+     },
+     {
+      "productId": "GLV",
+      "units": 800
+     },
+     {
+      "productId": "BUD05",
+      "units": 150
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "shipmentId": "SH-05",
+  "from": "WH-JMU",
+  "district": "SGR",
+  "vehicle": "insulated truck",
+  "stops": [
+   {
+    "facilityId": "SGR-1",
+    "etaDays": 6,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 3650
+     },
+     {
+      "productId": "PCM500",
+      "units": 8300
+     },
+     {
+      "productId": "ORS",
+      "units": 900
+     },
+     {
+      "productId": "SAL100",
+      "units": 250
+     },
+     {
+      "productId": "AZI500",
+      "units": 750
+     },
+     {
+      "productId": "CTX1G",
+      "units": 550
+     },
+     {
+      "productId": "DEX4",
+      "units": 250
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 150
+     },
+     {
+      "productId": "MRVAC",
+      "units": 150
+     },
+     {
+      "productId": "PCV",
+      "units": 200
+     },
+     {
+      "productId": "NS500",
+      "units": 1050
+     },
+     {
+      "productId": "RL500",
+      "units": 700
+     },
+     {
+      "productId": "MET500",
+      "units": 2200
+     },
+     {
+      "productId": "AML5",
+      "units": 1450
+     },
+     {
+      "productId": "IFA",
+      "units": 2450
+     },
+     {
+      "productId": "ZNC20",
+      "units": 450
+     },
+     {
+      "productId": "SYR5",
+      "units": 1800
+     },
+     {
+      "productId": "GLV",
+      "units": 2350
+     },
+     {
+      "productId": "BUD05",
+      "units": 350
+     }
+    ]
+   },
+   {
+    "facilityId": "SGR-2",
+    "etaDays": 6,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 2050
+     },
+     {
+      "productId": "PCM500",
+      "units": 4750
+     },
+     {
+      "productId": "ORS",
+      "units": 550
+     },
+     {
+      "productId": "SAL100",
+      "units": 150
+     },
+     {
+      "productId": "AZI500",
+      "units": 400
+     },
+     {
+      "productId": "CTX1G",
+      "units": 350
+     },
+     {
+      "productId": "DEX4",
+      "units": 150
+     },
+     {
+      "productId": "INSR",
+      "units": 50
+     },
+     {
+      "productId": "OXY10",
+      "units": 100
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 600
+     },
+     {
+      "productId": "RL500",
+      "units": 400
+     },
+     {
+      "productId": "MET500",
+      "units": 1350
+     },
+     {
+      "productId": "AML5",
+      "units": 900
+     },
+     {
+      "productId": "IFA",
+      "units": 1500
+     },
+     {
+      "productId": "ZNC20",
+      "units": 300
+     },
+     {
+      "productId": "SYR5",
+      "units": 1100
+     },
+     {
+      "productId": "GLV",
+      "units": 1400
+     },
+     {
+      "productId": "BUD05",
+      "units": 250
+     }
+    ]
+   },
+   {
+    "facilityId": "SGR-3",
+    "etaDays": 6,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 1300
+     },
+     {
+      "productId": "PCM500",
+      "units": 2550
+     },
+     {
+      "productId": "ORS",
+      "units": 350
+     },
+     {
+      "productId": "SAL100",
+      "units": 100
+     },
+     {
+      "productId": "AZI500",
+      "units": 250
+     },
+     {
+      "productId": "CTX1G",
+      "units": 200
+     },
+     {
+      "productId": "DEX4",
+      "units": 100
+     },
+     {
+      "productId": "INSR",
+      "units": 50
+     },
+     {
+      "productId": "OXY10",
+      "units": 50
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 400
+     },
+     {
+      "productId": "RL500",
+      "units": 250
+     },
+     {
+      "productId": "MET500",
+      "units": 800
+     },
+     {
+      "productId": "AML5",
+      "units": 500
+     },
+     {
+      "productId": "IFA",
+      "units": 900
+     },
+     {
+      "productId": "ZNC20",
+      "units": 200
+     },
+     {
+      "productId": "SYR5",
+      "units": 700
+     },
+     {
+      "productId": "GLV",
+      "units": 800
+     },
+     {
+      "productId": "BUD05",
+      "units": 150
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "shipmentId": "SH-06",
+  "from": "WH-JMU",
+  "district": "BUD",
+  "vehicle": "insulated truck",
+  "stops": [
+   {
+    "facilityId": "BUD-1",
+    "etaDays": 6,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 3600
+     },
+     {
+      "productId": "PCM500",
+      "units": 8250
+     },
+     {
+      "productId": "ORS",
+      "units": 850
+     },
+     {
+      "productId": "SAL100",
+      "units": 250
+     },
+     {
+      "productId": "AZI500",
+      "units": 700
+     },
+     {
+      "productId": "CTX1G",
+      "units": 550
+     },
+     {
+      "productId": "DEX4",
+      "units": 250
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 150
+     },
+     {
+      "productId": "MRVAC",
+      "units": 200
+     },
+     {
+      "productId": "PCV",
+      "units": 200
+     },
+     {
+      "productId": "NS500",
+      "units": 950
+     },
+     {
+      "productId": "RL500",
+      "units": 650
+     },
+     {
+      "productId": "MET500",
+      "units": 2400
+     },
+     {
+      "productId": "AML5",
+      "units": 1500
+     },
+     {
+      "productId": "IFA",
+      "units": 2700
+     },
+     {
+      "productId": "ZNC20",
+      "units": 450
+     },
+     {
+      "productId": "SYR5",
+      "units": 1900
+     },
+     {
+      "productId": "GLV",
+      "units": 2200
+     },
+     {
+      "productId": "BUD05",
+      "units": 400
+     }
+    ]
+   },
+   {
+    "facilityId": "BUD-2",
+    "etaDays": 6,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 2100
+     },
+     {
+      "productId": "PCM500",
+      "units": 4950
+     },
+     {
+      "productId": "ORS",
+      "units": 600
+     },
+     {
+      "productId": "SAL100",
+      "units": 150
+     },
+     {
+      "productId": "AZI500",
+      "units": 500
+     },
+     {
+      "productId": "CTX1G",
+      "units": 300
+     },
+     {
+      "productId": "DEX4",
+      "units": 150
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 100
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 650
+     },
+     {
+      "productId": "RL500",
+      "units": 400
+     },
+     {
+      "productId": "MET500",
+      "units": 1400
+     },
+     {
+      "productId": "AML5",
+      "units": 900
+     },
+     {
+      "productId": "IFA",
+      "units": 1550
+     },
+     {
+      "productId": "ZNC20",
+      "units": 300
+     },
+     {
+      "productId": "SYR5",
+      "units": 1150
+     },
+     {
+      "productId": "GLV",
+      "units": 1350
+     },
+     {
+      "productId": "BUD05",
+      "units": 200
+     }
+    ]
+   },
+   {
+    "facilityId": "BUD-3",
+    "etaDays": 6,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 1300
+     },
+     {
+      "productId": "PCM500",
+      "units": 2900
+     },
+     {
+      "productId": "ORS",
+      "units": 300
+     },
+     {
+      "productId": "SAL100",
+      "units": 100
+     },
+     {
+      "productId": "AZI500",
+      "units": 250
+     },
+     {
+      "productId": "CTX1G",
+      "units": 200
+     },
+     {
+      "productId": "DEX4",
+      "units": 100
+     },
+     {
+      "productId": "INSR",
+      "units": 50
+     },
+     {
+      "productId": "OXY10",
+      "units": 50
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 400
+     },
+     {
+      "productId": "RL500",
+      "units": 250
+     },
+     {
+      "productId": "MET500",
+      "units": 750
+     },
+     {
+      "productId": "AML5",
+      "units": 500
+     },
+     {
+      "productId": "IFA",
+      "units": 900
+     },
+     {
+      "productId": "ZNC20",
+      "units": 200
+     },
+     {
+      "productId": "SYR5",
+      "units": 650
+     },
+     {
+      "productId": "GLV",
+      "units": 800
+     },
+     {
+      "productId": "BUD05",
+      "units": 150
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "shipmentId": "SH-07",
+  "from": "WH-JMU",
+  "district": "GAN",
+  "vehicle": "insulated truck",
+  "stops": [
+   {
+    "facilityId": "GAN-1",
+    "etaDays": 5,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 3600
+     },
+     {
+      "productId": "PCM500",
+      "units": 8100
+     },
+     {
+      "productId": "ORS",
+      "units": 950
+     },
+     {
+      "productId": "SAL100",
+      "units": 250
+     },
+     {
+      "productId": "AZI500",
+      "units": 750
+     },
+     {
+      "productId": "CTX1G",
+      "units": 550
+     },
+     {
+      "productId": "DEX4",
+      "units": 250
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 150
+     },
+     {
+      "productId": "MRVAC",
+      "units": 150
+     },
+     {
+      "productId": "PCV",
+      "units": 200
+     },
+     {
+      "productId": "NS500",
+      "units": 1050
+     },
+     {
+      "productId": "RL500",
+      "units": 700
+     },
+     {
+      "productId": "MET500",
+      "units": 2250
+     },
+     {
+      "productId": "AML5",
+      "units": 1450
+     },
+     {
+      "productId": "IFA",
+      "units": 2600
+     },
+     {
+      "productId": "ZNC20",
+      "units": 500
+     },
+     {
+      "productId": "SYR5",
+      "units": 1700
+     },
+     {
+      "productId": "GLV",
+      "units": 2300
+     },
+     {
+      "productId": "BUD05",
+      "units": 400
+     }
+    ]
+   },
+   {
+    "facilityId": "GAN-2",
+    "etaDays": 5,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 2100
+     },
+     {
+      "productId": "PCM500",
+      "units": 4500
+     },
+     {
+      "productId": "ORS",
+      "units": 600
+     },
+     {
+      "productId": "SAL100",
+      "units": 150
+     },
+     {
+      "productId": "AZI500",
+      "units": 450
+     },
+     {
+      "productId": "CTX1G",
+      "units": 350
+     },
+     {
+      "productId": "DEX4",
+      "units": 150
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 100
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 600
+     },
+     {
+      "productId": "RL500",
+      "units": 400
+     },
+     {
+      "productId": "MET500",
+      "units": 1350
+     },
+     {
+      "productId": "AML5",
+      "units": 950
+     },
+     {
+      "productId": "IFA",
+      "units": 1500
+     },
+     {
+      "productId": "ZNC20",
+      "units": 300
+     },
+     {
+      "productId": "SYR5",
+      "units": 1200
+     },
+     {
+      "productId": "GLV",
+      "units": 1300
+     },
+     {
+      "productId": "BUD05",
+      "units": 250
+     }
+    ]
+   },
+   {
+    "facilityId": "GAN-3",
+    "etaDays": 5,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 1250
+     },
+     {
+      "productId": "PCM500",
+      "units": 2850
+     },
+     {
+      "productId": "ORS",
+      "units": 350
+     },
+     {
+      "productId": "SAL100",
+      "units": 100
+     },
+     {
+      "productId": "AZI500",
+      "units": 250
+     },
+     {
+      "productId": "CTX1G",
+      "units": 200
+     },
+     {
+      "productId": "DEX4",
+      "units": 100
+     },
+     {
+      "productId": "INSR",
+      "units": 50
+     },
+     {
+      "productId": "OXY10",
+      "units": 50
+     },
+     {
+      "productId": "MRVAC",
+      "units": 50
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 400
+     },
+     {
+      "productId": "RL500",
+      "units": 250
+     },
+     {
+      "productId": "MET500",
+      "units": 800
+     },
+     {
+      "productId": "AML5",
+      "units": 600
+     },
+     {
+      "productId": "IFA",
+      "units": 900
+     },
+     {
+      "productId": "ZNC20",
+      "units": 150
+     },
+     {
+      "productId": "SYR5",
+      "units": 650
+     },
+     {
+      "productId": "GLV",
+      "units": 750
+     },
+     {
+      "productId": "BUD05",
+      "units": 150
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "shipmentId": "SH-08",
+  "from": "WH-JMU",
+  "district": "BAR",
+  "vehicle": "insulated truck",
+  "stops": [
+   {
+    "facilityId": "BAR-1",
+    "etaDays": 3,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 3700
+     },
+     {
+      "productId": "PCM500",
+      "units": 8550
+     },
+     {
+      "productId": "ORS",
+      "units": 850
+     },
+     {
+      "productId": "SAL100",
+      "units": 250
+     },
+     {
+      "productId": "AZI500",
+      "units": 750
+     },
+     {
+      "productId": "CTX1G",
+      "units": 550
+     },
+     {
+      "productId": "DEX4",
+      "units": 250
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 150
+     },
+     {
+      "productId": "MRVAC",
+      "units": 150
+     },
+     {
+      "productId": "PCV",
+      "units": 200
+     },
+     {
+      "productId": "NS500",
+      "units": 1050
+     },
+     {
+      "productId": "RL500",
+      "units": 650
+     },
+     {
+      "productId": "MET500",
+      "units": 2300
+     },
+     {
+      "productId": "AML5",
+      "units": 1450
+     },
+     {
+      "productId": "IFA",
+      "units": 2750
+     },
+     {
+      "productId": "ZNC20",
+      "units": 500
+     },
+     {
+      "productId": "SYR5",
+      "units": 1900
+     },
+     {
+      "productId": "GLV",
+      "units": 2050
+     },
+     {
+      "productId": "BUD05",
+      "units": 400
+     }
+    ]
+   },
+   {
+    "facilityId": "BAR-2",
+    "etaDays": 3,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 2000
+     },
+     {
+      "productId": "PCM500",
+      "units": 4600
+     },
+     {
+      "productId": "ORS",
+      "units": 550
+     },
+     {
+      "productId": "SAL100",
+      "units": 150
+     },
+     {
+      "productId": "AZI500",
+      "units": 450
+     },
+     {
+      "productId": "CTX1G",
+      "units": 350
+     },
+     {
+      "productId": "DEX4",
+      "units": 150
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 100
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 600
+     },
+     {
+      "productId": "RL500",
+      "units": 450
+     },
+     {
+      "productId": "MET500",
+      "units": 1350
+     },
+     {
+      "productId": "AML5",
+      "units": 950
+     },
+     {
+      "productId": "IFA",
+      "units": 1550
+     },
+     {
+      "productId": "ZNC20",
+      "units": 300
+     },
+     {
+      "productId": "SYR5",
+      "units": 1000
+     },
+     {
+      "productId": "GLV",
+      "units": 1350
+     },
+     {
+      "productId": "BUD05",
+      "units": 200
+     }
+    ]
+   },
+   {
+    "facilityId": "BAR-3",
+    "etaDays": 3,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 1300
+     },
+     {
+      "productId": "PCM500",
+      "units": 2800
+     },
+     {
+      "productId": "ORS",
+      "units": 350
+     },
+     {
+      "productId": "SAL100",
+      "units": 100
+     },
+     {
+      "productId": "AZI500",
+      "units": 300
+     },
+     {
+      "productId": "CTX1G",
+      "units": 200
+     },
+     {
+      "productId": "DEX4",
+      "units": 100
+     },
+     {
+      "productId": "INSR",
+      "units": 50
+     },
+     {
+      "productId": "OXY10",
+      "units": 50
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 350
+     },
+     {
+      "productId": "RL500",
+      "units": 250
+     },
+     {
+      "productId": "MET500",
+      "units": 800
+     },
+     {
+      "productId": "AML5",
+      "units": 550
+     },
+     {
+      "productId": "IFA",
+      "units": 950
+     },
+     {
+      "productId": "ZNC20",
+      "units": 150
+     },
+     {
+      "productId": "SYR5",
+      "units": 650
+     },
+     {
+      "productId": "GLV",
+      "units": 700
+     },
+     {
+      "productId": "BUD05",
+      "units": 150
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "shipmentId": "SH-09",
+  "from": "WH-JMU",
+  "district": "BAN",
+  "vehicle": "insulated truck",
+  "stops": [
+   {
+    "facilityId": "BAN-1",
+    "etaDays": 2,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 3750
+     },
+     {
+      "productId": "PCM500",
+      "units": 7750
+     },
+     {
+      "productId": "ORS",
+      "units": 900
+     },
+     {
+      "productId": "SAL100",
+      "units": 250
+     },
+     {
+      "productId": "AZI500",
+      "units": 700
+     },
+     {
+      "productId": "CTX1G",
+      "units": 550
+     },
+     {
+      "productId": "DEX4",
+      "units": 200
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 150
+     },
+     {
+      "productId": "MRVAC",
+      "units": 150
+     },
+     {
+      "productId": "PCV",
+      "units": 200
+     },
+     {
+      "productId": "NS500",
+      "units": 950
+     },
+     {
+      "productId": "RL500",
+      "units": 650
+     },
+     {
+      "productId": "MET500",
+      "units": 2200
+     },
+     {
+      "productId": "AML5",
+      "units": 1500
+     },
+     {
+      "productId": "IFA",
+      "units": 2600
+     },
+     {
+      "productId": "ZNC20",
+      "units": 450
+     },
+     {
+      "productId": "SYR5",
+      "units": 1950
+     },
+     {
+      "productId": "GLV",
+      "units": 2200
+     },
+     {
+      "productId": "BUD05",
+      "units": 400
+     }
+    ]
+   },
+   {
+    "facilityId": "BAN-2",
+    "etaDays": 2,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 2150
+     },
+     {
+      "productId": "PCM500",
+      "units": 4600
+     },
+     {
+      "productId": "ORS",
+      "units": 550
+     },
+     {
+      "productId": "SAL100",
+      "units": 150
+     },
+     {
+      "productId": "AZI500",
+      "units": 400
+     },
+     {
+      "productId": "CTX1G",
+      "units": 350
+     },
+     {
+      "productId": "DEX4",
+      "units": 150
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 100
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 650
+     },
+     {
+      "productId": "RL500",
+      "units": 450
+     },
+     {
+      "productId": "MET500",
+      "units": 1200
+     },
+     {
+      "productId": "AML5",
+      "units": 950
+     },
+     {
+      "productId": "IFA",
+      "units": 1600
+     },
+     {
+      "productId": "ZNC20",
+      "units": 300
+     },
+     {
+      "productId": "SYR5",
+      "units": 1150
+     },
+     {
+      "productId": "GLV",
+      "units": 1350
+     },
+     {
+      "productId": "BUD05",
+      "units": 250
+     }
+    ]
+   },
+   {
+    "facilityId": "BAN-3",
+    "etaDays": 3,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY",
+     "RAZDAN-PASS"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 1250
+     },
+     {
+      "productId": "PCM500",
+      "units": 2750
+     },
+     {
+      "productId": "ORS",
+      "units": 350
+     },
+     {
+      "productId": "SAL100",
+      "units": 100
+     },
+     {
+      "productId": "AZI500",
+      "units": 250
+     },
+     {
+      "productId": "CTX1G",
+      "units": 200
+     },
+     {
+      "productId": "DEX4",
+      "units": 100
+     },
+     {
+      "productId": "INSR",
+      "units": 50
+     },
+     {
+      "productId": "OXY10",
+      "units": 50
+     },
+     {
+      "productId": "MRVAC",
+      "units": 50
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 400
+     },
+     {
+      "productId": "RL500",
+      "units": 250
+     },
+     {
+      "productId": "MET500",
+      "units": 800
+     },
+     {
+      "productId": "AML5",
+      "units": 550
+     },
+     {
+      "productId": "IFA",
+      "units": 950
+     },
+     {
+      "productId": "ZNC20",
+      "units": 200
+     },
+     {
+      "productId": "SYR5",
+      "units": 650
+     },
+     {
+      "productId": "GLV",
+      "units": 850
+     },
+     {
+      "productId": "BUD05",
+      "units": 150
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "shipmentId": "SH-10",
+  "from": "WH-JMU",
+  "district": "KUP",
+  "vehicle": "insulated truck",
+  "stops": [
+   {
+    "facilityId": "KUP-1",
+    "etaDays": 5,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 3400
+     },
+     {
+      "productId": "PCM500",
+      "units": 7950
+     },
+     {
+      "productId": "ORS",
+      "units": 950
+     },
+     {
+      "productId": "SAL100",
+      "units": 250
+     },
+     {
+      "productId": "AZI500",
+      "units": 700
+     },
+     {
+      "productId": "CTX1G",
+      "units": 550
+     },
+     {
+      "productId": "DEX4",
+      "units": 250
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 150
+     },
+     {
+      "productId": "MRVAC",
+      "units": 150
+     },
+     {
+      "productId": "PCV",
+      "units": 200
+     },
+     {
+      "productId": "NS500",
+      "units": 1050
+     },
+     {
+      "productId": "RL500",
+      "units": 750
+     },
+     {
+      "productId": "MET500",
+      "units": 2050
+     },
+     {
+      "productId": "AML5",
+      "units": 1500
+     },
+     {
+      "productId": "IFA",
+      "units": 2500
+     },
+     {
+      "productId": "ZNC20",
+      "units": 450
+     },
+     {
+      "productId": "SYR5",
+      "units": 1800
+     },
+     {
+      "productId": "GLV",
+      "units": 2150
+     },
+     {
+      "productId": "BUD05",
+      "units": 350
+     }
+    ]
+   },
+   {
+    "facilityId": "KUP-2",
+    "etaDays": 5,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 2100
+     },
+     {
+      "productId": "PCM500",
+      "units": 4550
+     },
+     {
+      "productId": "ORS",
+      "units": 550
+     },
+     {
+      "productId": "SAL100",
+      "units": 150
+     },
+     {
+      "productId": "AZI500",
+      "units": 450
+     },
+     {
+      "productId": "CTX1G",
+      "units": 350
+     },
+     {
+      "productId": "DEX4",
+      "units": 150
+     },
+     {
+      "productId": "INSR",
+      "units": 100
+     },
+     {
+      "productId": "OXY10",
+      "units": 100
+     },
+     {
+      "productId": "MRVAC",
+      "units": 100
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 650
+     },
+     {
+      "productId": "RL500",
+      "units": 450
+     },
+     {
+      "productId": "MET500",
+      "units": 1400
+     },
+     {
+      "productId": "AML5",
+      "units": 900
+     },
+     {
+      "productId": "IFA",
+      "units": 1650
+     },
+     {
+      "productId": "ZNC20",
+      "units": 300
+     },
+     {
+      "productId": "SYR5",
+      "units": 1050
+     },
+     {
+      "productId": "GLV",
+      "units": 1400
+     },
+     {
+      "productId": "BUD05",
+      "units": 250
+     }
+    ]
+   },
+   {
+    "facilityId": "KUP-3",
+    "etaDays": 6,
+    "segments": [
+     "NH44-BANIHAL",
+     "NH44-VALLEY",
+     "SADHNA-PASS"
+    ],
+    "lines": [
+     {
+      "productId": "AMX500",
+      "units": 1100
+     },
+     {
+      "productId": "PCM500",
+      "units": 2600
+     },
+     {
+      "productId": "ORS",
+      "units": 300
+     },
+     {
+      "productId": "SAL100",
+      "units": 100
+     },
+     {
+      "productId": "AZI500",
+      "units": 250
+     },
+     {
+      "productId": "CTX1G",
+      "units": 200
+     },
+     {
+      "productId": "DEX4",
+      "units": 100
+     },
+     {
+      "productId": "INSR",
+      "units": 50
+     },
+     {
+      "productId": "OXY10",
+      "units": 50
+     },
+     {
+      "productId": "MRVAC",
+      "units": 50
+     },
+     {
+      "productId": "PCV",
+      "units": 100
+     },
+     {
+      "productId": "NS500",
+      "units": 350
+     },
+     {
+      "productId": "RL500",
+      "units": 250
+     },
+     {
+      "productId": "MET500",
+      "units": 800
+     },
+     {
+      "productId": "AML5",
+      "units": 550
+     },
+     {
+      "productId": "IFA",
+      "units": 950
+     },
+     {
+      "productId": "ZNC20",
+      "units": 200
+     },
+     {
+      "productId": "SYR5",
+      "units": 700
+     },
+     {
+      "productId": "GLV",
+      "units": 850
+     },
+     {
+      "productId": "BUD05",
+      "units": 150
+     }
+    ]
+   }
+  ]
+ }
+]

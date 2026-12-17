@@ -1,0 +1,140 @@
+[
+ {
+  "segmentId": "NH44-BANIHAL",
+  "name": "NH-44 Jammu \u2013 Banihal \u2013 Qazigund",
+  "path": [
+   [
+    32.73,
+    74.86
+   ],
+   [
+    33.05,
+    75.12
+   ],
+   [
+    33.25,
+    75.23
+   ],
+   [
+    33.43,
+    75.19
+   ],
+   [
+    33.59,
+    75.165
+   ]
+  ],
+  "source": "Synthetic traffic advisory",
+  "reportedAt": "2026-12-18T05:30:00+05:30",
+  "note": "Fresh snowfall near the Navyug tunnel approaches; one-way convoys expected."
+ },
+ {
+  "segmentId": "NH44-VALLEY",
+  "name": "NH-44 Qazigund \u2013 Srinagar",
+  "path": [
+   [
+    33.59,
+    75.165
+   ],
+   [
+    33.73,
+    75.15
+   ],
+   [
+    33.874,
+    74.899
+   ],
+   [
+    34.06,
+    74.82
+   ]
+  ],
+  "source": "Synthetic traffic advisory",
+  "reportedAt": "2026-12-18T05:30:00+05:30",
+  "note": "Open, slippery."
+ },
+ {
+  "segmentId": "LIDDER",
+  "name": "Anantnag \u2013 Pahalgam road (Lidder valley)",
+  "path": [
+   [
+    33.73,
+    75.15
+   ],
+   [
+    33.86,
+    75.25
+   ],
+   [
+    34.016,
+    75.315
+   ]
+  ],
+  "source": "Synthetic district road report",
+  "reportedAt": "2026-12-18T06:10:00+05:30",
+  "note": "Snow clearance crews deployed; closure possible after 14:00."
+ },
+ {
+  "segmentId": "KOKERNAG-LINK",
+  "name": "Anantnag \u2013 Kokernag road",
+  "path": [
+   [
+    33.73,
+    75.15
+   ],
+   [
+    33.65,
+    75.24
+   ],
+   [
+    33.584,
+    75.307
+   ]
+  ],
+  "source": "Synthetic district road report",
+  "reportedAt": "2026-12-18T06:10:00+05:30",
+  "note": "Open."
+ },
+ {
+  "segmentId": "RAZDAN-PASS",
+  "name": "Bandipora \u2013 Gurez (Razdan pass)",
+  "path": [
+   [
+    34.42,
+    74.65
+   ],
+   [
+    34.53,
+    74.72
+   ],
+   [
+    34.63,
+    74.84
+   ]
+  ],
+  "source": "Synthetic traffic advisory",
+  "reportedAt": "2026-12-18T05:30:00+05:30",
+  "note": "Seasonal closure likely."
+ },
+ {
+  "segmentId": "SADHNA-PASS",
+  "name": "Kupwara \u2013 Tangdhar (Sadhna pass)",
+  "path": [
+   [
+    34.53,
+    74.25
+   ],
+   [
+    34.52,
+    74.08
+   ],
+   [
+    34.49,
+    73.92
+   ]
+  ],
+  "source": "Synthetic traffic advisory",
+  "reportedAt": "2026-12-18T05:30:00+05:30",
+  "note": "Seasonal closure likely."
+ }
+]

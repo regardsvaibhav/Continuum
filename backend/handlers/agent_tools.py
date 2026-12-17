@@ -1,0 +1,266 @@
+"""The planning agent's tool catalogue.
+
+These are thin wrappers over the same typed functions the officer interface
+uses. The catalogue deliberately has no approval, dispatch or purchasing
+tool: the agent can draft, never commit.
+"""
+from __future__ import annotations
+
+import contextvars
+import json
+import time
+
+from continuum import service, workflow
+from continuum.reference import get_reference
+from continuum.service import ApiError
+
+MAX_TOOL_CALLS = 10
+_ctx: contextvars.ContextVar[dict] = contextvars.ContextVar("continuum_agent_ctx")
+
+
+def begin(repo, actor):
+    ctx = {"repo": repo, "actor": actor, "trace": [], "calls": 0, "outputs": []}
+    _ctx.set(ctx)
+    return ctx
+
+
+def _run(name, args, fn):
+    ctx = _ctx.get()
+    ctx["calls"] += 1
+    t0 = time.time()
+    entry = {"tool": name, "input": args}
+    if ctx["calls"] > MAX_TOOL_CALLS:
+        entry.update(ok=False, error="tool_budget_exhausted", ms=0)
+        ctx["trace"].append(entry)
+        return {"error": "Tool budget for this turn is exhausted. Answer with what you have and say what is missing."}
+    attempts = 0
+    while True:
+        attempts += 1
+        try:
+            out = fn()
+            entry.update(ok=True, ms=int((time.time() - t0) * 1000), output=out, attempts=attempts)
+            ctx["trace"].append(entry)
+            ctx["outputs"].append(out)
+            return out
+        except ApiError as e:
+            entry.update(ok=False, error=e.code, message=e.message, ms=int((time.time() - t0) * 1000))
+            ctx["trace"].append(entry)
+            return {"error": e.code, "message": e.message}
+        except Exception as e:  # transient read failure: two retries, then show it
+            if attempts <= 2:
+                time.sleep(0.2 * attempts)
+                continue
+            entry.update(ok=False, error="tool_failed", message=str(e), ms=int((time.time() - t0) * 1000))
+            ctx["trace"].append(entry)
+            return {"error": "tool_failed", "message": str(e)}
+
+
+def _scenario(scenario_id):
+    if scenario_id in service.PRESETS:
+        return service.normalize_scenario(scenario_id)
+    item = _ctx.get()["repo"].get(f"SCEN#{scenario_id}", "META")
+    if not item:
+        raise ApiError(404, "unknown_scenario", f"Scenario {scenario_id} does not exist. Call create_scenario first.")
+    return service.normalize_scenario(item["params"])
+
+
+def _scope_check(facility_id):
+    ref = get_reference()
+    officer = ref.officers[_ctx.get()["actor"]]
+    if facility_id not in ref.fac:
+        raise ApiError(404, "unknown_facility", f"Unknown facility {facility_id}")
+    if ref.fac[facility_id]["district"] not in (officer["district"], None) and ref.fac[facility_id]["type"] == "hospital":
+        raise ApiError(403, "out_of_scope", f"{facility_id} is outside the officer's district")
+
+
+# ---------------------------------------------------------------- tool bodies
+def resolve_scope(facility: str, product: str) -> dict:
+    """Resolve a facility name and product name to IDs within the officer's district.
+
+    Args:
+        facility: Facility name or ID as the officer said it, e.g. "Hospital A" or "Kokernag".
+        product: Product name or ID, e.g. "amoxicillin", "Product P" or "AMX500".
+    """
+    def body():
+        ref = get_reference()
+        officer = ref.officers[_ctx.get()["actor"]]
+        facs = [f for f in ref.resolve_facility(facility) if f["district"] == officer["district"]]
+        prods = ref.resolve_product(product)
+        out = {"district": officer["district"], "officer": officer["name"],
+               "facilities": [{"facilityId": f["facilityId"], "name": f["name"]} for f in facs[:5]],
+               "products": [{"productId": p["productId"], "label": p["label"]} for p in prods[:5]]}
+        if len(facs) != 1 or len(prods) != 1:
+            out["clarificationNeeded"] = True
+        return out
+    return _run("resolve_scope", {"facility": facility, "product": product}, body)
+
+
+def create_scenario(banihal_delay_days: int = 0, closed_segments: list[str] | None = None,
+                    facility_id: str = "", product_id: str = "", daily_use: float = 0) -> dict:
+    """Branch a what-if scenario. Changes stay in the scenario namespace; live stock is untouched.
+
+    Args:
+        banihal_delay_days: Extra days of delay on the NH-44 Banihal segment for scheduled deliveries.
+        closed_segments: Road segment IDs to treat as closed, e.g. ["LIDDER"].
+        facility_id: Facility whose daily use is overridden (optional).
+        product_id: Product whose daily use is overridden (optional).
+        daily_use: Overridden daily use in units (optional, 0 means no override).
+    """
+    args = {"banihal_delay_days": banihal_delay_days, "closed_segments": closed_segments or [],
+            "facility_id": facility_id, "product_id": product_id, "daily_use": daily_use}
+
+    def body():
+        params = {"name": "Agent scenario", "segmentDelays": {"NH44-BANIHAL": int(banihal_delay_days or 0)},
+                  "closedSegments": list(closed_segments or []), "demandOverrides": {}}
+        if facility_id and product_id and daily_use:
+            params["demandOverrides"][f"{facility_id}|{product_id}"] = float(daily_use)
+        scen = service.normalize_scenario(params)
+        _ctx.get()["repo"].put({"pk": f"SCEN#{scen['scenarioId']}", "sk": "META", "params": params,
+                                "createdBy": _ctx.get()["actor"], "createdAt": workflow.now_iso()})
+        return {"scenarioId": scen["scenarioId"], "segmentDelays": scen["segmentDelays"],
+                "closedSegments": scen["closedSegments"], "demandOverrides": scen["demandOverrides"],
+                "snapshotId": service.snapshot_id(_ctx.get()["repo"])}
+    return _run("create_scenario", args, body)
+
+
+def project_stock(scenario_id: str, facility_id: str, product_id: str) -> dict:
+    """Project usable stock to the next delivery: shortfall time, demand gap and reserve gap.
+
+    Args:
+        scenario_id: Scenario ID from the context or from create_scenario.
+        facility_id: Facility ID, e.g. "ANT-A".
+        product_id: Product ID, e.g. "AMX500".
+    """
+    def body():
+        _scope_check(facility_id)
+        scen = _scenario(scenario_id)
+        proj, fc, dl, lots = service._project(facility_id, product_id, scen, repo=_ctx.get()["repo"],
+                                              with_series=False)
+        return {"scenarioId": scen["scenarioId"], "facility": facility_id, "product": product_id,
+                "usableUnits": proj["usable"], "dailyUse": round(fc["dailyUse"], 1),
+                "forecastMethod": fc["method"], "deliveryInDays": proj["deliveryDays"],
+                "coverDays": proj["coverDays"], "demandBeforeDelivery": proj["demandBeforeDelivery"],
+                "reserve": proj["reserve"], "firstBelowReserveDay": proj["firstBelowReserveDays"],
+                "firstShortfallDay": proj["firstShortfallDays"],
+                "hoursShortBeforeDelivery": proj["hoursShortBeforeDelivery"],
+                "demandGapUnits": proj["demandGap"], "reserveGapUnits": proj["reserveGap"],
+                "inputIds": [fc["inputId"]] + [f"stock-{facility_id}-{l['lotId']}-v{l['version']}" for l in lots],
+                "modelVersion": fc["modelVersion"]}
+    return _run("project_stock", {"scenario_id": scenario_id, "facility_id": facility_id,
+                                  "product_id": product_id}, body)
+
+
+def plan_transfers(scenario_id: str, facility_id: str, product_id: str) -> dict:
+    """Rank authorised sources and allocate transfers to close the reserve gap. Returns exclusions too.
+
+    Args:
+        scenario_id: Scenario ID from the context or from create_scenario.
+        facility_id: Destination facility ID, e.g. "ANT-A".
+        product_id: Product ID, e.g. "AMX500".
+    """
+    def body():
+        _scope_check(facility_id)
+        scen = _scenario(scenario_id)
+        p = service.plan_transfers(_ctx.get()["repo"], scen, facility_id, product_id)
+        return {"scenarioId": p["scenarioId"], "snapshotId": p["snapshotId"], "facility": facility_id,
+                "product": product_id, "unit": "each",
+                "neededUnits": p["needUnits"], "demandGapBefore": p["demandGapUnits"],
+                "proposed": [{"from": l["from"], "lot": l["lot"], "units": l["units"],
+                              "travelMinutes": l["travelMinutes"]} for l in p["proposed"]],
+                "excluded": [{"from": e["from"], "reason": e["reason"], **({"detail": e["detail"]} if e.get("detail") else {})}
+                             for e in p["excluded"]],
+                "projectedEndUnits": p["projectedEndUnits"], "unmetDemandUnits": p["unmetDemandUnits"],
+                "reserveGapUnits": p["reserveGapUnits"],
+                "requisition": p["requisition"] and {k: p["requisition"][k] for k in
+                                                     ("units", "earliestArrivalDays", "afterReserveDeadline")},
+                "evidence": p["evidence"], "state": "PROPOSAL (not saved)"}
+    return _run("plan_transfers", {"scenario_id": scenario_id, "facility_id": facility_id,
+                                   "product_id": product_id}, body)
+
+
+def trace_impact(scenario_id: str, segment_id: str) -> dict:
+    """Follow a road segment to shipments, receiving facilities and products at risk.
+
+    Args:
+        scenario_id: Scenario ID from the context or from create_scenario.
+        segment_id: Road segment ID, e.g. "NH44-BANIHAL" or "LIDDER".
+    """
+    def body():
+        r = service.trace_impact(_ctx.get()["repo"], _scenario(scenario_id), segment_id)
+        return {"segment": r["segment"]["name"], "shipments": r["shipments"], "warnings": r["warnings"]}
+    return _run("trace_impact", {"scenario_id": scenario_id, "segment_id": segment_id}, body)
+
+
+def get_position(facility_id: str, product_id: str) -> dict:
+    """Current lots, on-hand units, reservations and holds for one facility and product.
+
+    Args:
+        facility_id: Facility ID, e.g. "ANT-B".
+        product_id: Product ID, e.g. "AMX500".
+    """
+    def body():
+        return service.get_position(_ctx.get()["repo"], facility_id, product_id)
+    return _run("get_position", {"facility_id": facility_id, "product_id": product_id}, body)
+
+
+def save_draft_plan(scenario_id: str, facility_id: str, product_id: str) -> dict:
+    """Save the current proposal as a DRAFT for the officer to inspect. Does not reserve stock.
+
+    Args:
+        scenario_id: Scenario ID the proposal was calculated under.
+        facility_id: Destination facility ID.
+        product_id: Product ID.
+    """
+    def body():
+        _scope_check(facility_id)
+        scen = _scenario(scenario_id)
+        item = workflow.create_plan(_ctx.get()["repo"], {k: scen[k] for k in
+                                                         ("name", "segmentDelays", "closedSegments",
+                                                          "demandOverrides")},
+                                    facility_id, product_id, _ctx.get()["actor"], source="agent")
+        return {"planId": item["planId"], "revision": item["revision"], "state": item["state"],
+                "proposedUnits": sum(l["units"] for l in item["proposed"]),
+                "note": "Draft saved. Only the officer can submit it for review."}
+    return _run("save_draft_plan", {"scenario_id": scenario_id, "facility_id": facility_id,
+                                    "product_id": product_id}, body)
+
+
+TOOLS = [resolve_scope, create_scenario, project_stock, plan_transfers, trace_impact, get_position, save_draft_plan]
+TOOL_NAMES = [t.__name__ for t in TOOLS]
+
+
+def numbers_in(obj, acc=None):
+    acc = set() if acc is None else acc
+    if isinstance(obj, dict):
+        for v in obj.values():
+            numbers_in(v, acc)
+    elif isinstance(obj, (list, tuple)):
+        for v in obj:
+            numbers_in(v, acc)
+    elif isinstance(obj, bool):
+        pass
+    elif isinstance(obj, (int, float)):
+        acc.add(round(float(obj), 2))
+        acc.add(float(round(obj)))
+    elif isinstance(obj, str):
+        import re
+        for m in re.findall(r"\d+(?:\.\d+)?", obj):
+            acc.add(round(float(m), 2))
+    return acc
+
+
+def verify_numbers(text: str, outputs: list) -> dict:
+    """Every quantity the model states must appear in a tool output."""
+    import re
+    known = numbers_in(outputs)
+    known |= {round(k * 24, 2) for k in list(known)}  # days expressed as hours
+    found, unverified = [], []
+    for m in re.finditer(r"(?<![\w.-])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?", text):
+        raw = m.group(0)
+        val = float(raw.replace(",", ""))
+        if val <= 31 and "." not in raw:  # small counts, days and dates are not quantities
+            continue
+        found.append(raw)
+        if round(val, 2) not in known and float(round(val)) not in known:
+            unverified.append(raw)
+    return {"checked": len(found), "unverified": sorted(set(unverified))}

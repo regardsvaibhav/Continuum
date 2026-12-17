@@ -1,0 +1,20 @@
+[
+ {
+  "officerId": "officer.anantnag",
+  "name": "District Supply Officer \u00b7 Anantnag",
+  "district": "ANT",
+  "role": "officer"
+ },
+ {
+  "officerId": "planner.anantnag",
+  "name": "Supply Planner \u00b7 Anantnag",
+  "district": "ANT",
+  "role": "planner"
+ },
+ {
+  "officerId": "officer.baramulla",
+  "name": "District Supply Officer \u00b7 Baramulla",
+  "district": "BAR",
+  "role": "officer"
+ }
+]

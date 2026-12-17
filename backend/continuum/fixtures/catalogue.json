@@ -1,0 +1,108 @@
+{
+ "AMX500": {
+  "productId": "AMX500",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "PCM500": {
+  "productId": "PCM500",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "ORS": {
+  "productId": "ORS",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "SAL100": {
+  "productId": "SAL100",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "AZI500": {
+  "productId": "AZI500",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "CTX1G": {
+  "productId": "CTX1G",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "DEX4": {
+  "productId": "DEX4",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "INSR": {
+  "productId": "INSR",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "OXY10": {
+  "productId": "OXY10",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "MRVAC": {
+  "productId": "MRVAC",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "PCV": {
+  "productId": "PCV",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "NS500": {
+  "productId": "NS500",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "RL500": {
+  "productId": "RL500",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "MET500": {
+  "productId": "MET500",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "AML5": {
+  "productId": "AML5",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "IFA": {
+  "productId": "IFA",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "ZNC20": {
+  "productId": "ZNC20",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "SYR5": {
+  "productId": "SYR5",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "GLV": {
+  "productId": "GLV",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "BUD05": {
+  "productId": "BUD05",
+  "unitsPerPack": 1,
+  "packName": "unit"
+ },
+ "RX17": {
+  "productId": "AMX500",
+  "unitsPerPack": 20,
+  "packName": "carton of 20",
+  "approvedBy": "District formulary committee (synthetic)"
+ }
+}

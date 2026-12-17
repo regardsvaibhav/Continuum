@@ -1,0 +1,1438 @@
+[
+ {
+  "from": "ANT-B",
+  "to": "ANT-A",
+  "minutes": 45,
+  "km": 24.0,
+  "segments": [
+   "KOKERNAG-LINK"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "ANT-C",
+  "to": "ANT-A",
+  "minutes": 90,
+  "km": 66.0,
+  "segments": [
+   "LIDDER",
+   "KOKERNAG-LINK"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-ANT",
+  "to": "ANT-A",
+  "minutes": 50,
+  "km": 26.0,
+  "segments": [
+   "KOKERNAG-LINK"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "ANT-A",
+  "minutes": 150,
+  "km": 88.0,
+  "segments": [
+   "NH44-VALLEY",
+   "KOKERNAG-LINK"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "ANT-A",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "ANT-A",
+  "to": "ANT-B",
+  "minutes": 45,
+  "km": 24.0,
+  "segments": [
+   "KOKERNAG-LINK"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "ANT-C",
+  "to": "ANT-B",
+  "minutes": 120,
+  "km": 52.9,
+  "segments": [
+   "LOCAL-ANT",
+   "LIDDER"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-ANT",
+  "to": "ANT-B",
+  "minutes": 25,
+  "km": 3.3,
+  "segments": [
+   "LOCAL-ANT"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "ANT-B",
+  "minutes": 155,
+  "km": 71.5,
+  "segments": [
+   "NH44-VALLEY"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "ANT-B",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "ANT-A",
+  "to": "ANT-C",
+  "minutes": 90,
+  "km": 66.0,
+  "segments": [
+   "LIDDER",
+   "KOKERNAG-LINK"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "ANT-B",
+  "to": "ANT-C",
+  "minutes": 120,
+  "km": 52.9,
+  "segments": [
+   "LOCAL-ANT",
+   "LIDDER"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-ANT",
+  "to": "ANT-C",
+  "minutes": 115,
+  "km": 51.6,
+  "segments": [
+   "LOCAL-ANT",
+   "LIDDER"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "ANT-C",
+  "minutes": 150,
+  "km": 68.8,
+  "segments": [
+   "NH44-VALLEY",
+   "LIDDER"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "ANT-C",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "KUL-2",
+  "to": "KUL-1",
+  "minutes": 60,
+  "km": 22.3,
+  "segments": [
+   "LOCAL-KUL"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "KUL-3",
+  "to": "KUL-1",
+  "minutes": 35,
+  "km": 9.3,
+  "segments": [
+   "LOCAL-KUL"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "KUL-1",
+  "minutes": 160,
+  "km": 74.5,
+  "segments": [
+   "NH44-VALLEY"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "KUL-1",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "KUL-1",
+  "to": "KUL-2",
+  "minutes": 60,
+  "km": 22.3,
+  "segments": [
+   "LOCAL-KUL"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "KUL-3",
+  "to": "KUL-2",
+  "minutes": 75,
+  "km": 30.6,
+  "segments": [
+   "LOCAL-KUL"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "KUL-2",
+  "minutes": 190,
+  "km": 91.8,
+  "segments": [
+   "NH44-VALLEY"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "KUL-2",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "KUL-1",
+  "to": "KUL-3",
+  "minutes": 35,
+  "km": 9.3,
+  "segments": [
+   "LOCAL-KUL"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "KUL-2",
+  "to": "KUL-3",
+  "minutes": 75,
+  "km": 30.6,
+  "segments": [
+   "LOCAL-KUL"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "KUL-3",
+  "minutes": 145,
+  "km": 65.6,
+  "segments": [
+   "NH44-VALLEY"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "KUL-3",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "SHO-2",
+  "to": "SHO-1",
+  "minutes": 45,
+  "km": 12.2,
+  "segments": [
+   "LOCAL-SHO"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "SHO-3",
+  "to": "SHO-1",
+  "minutes": 40,
+  "km": 11.4,
+  "segments": [
+   "LOCAL-SHO"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "SHO-1",
+  "minutes": 125,
+  "km": 56.7,
+  "segments": [
+   "NH44-VALLEY"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "SHO-1",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "SHO-1",
+  "to": "SHO-2",
+  "minutes": 45,
+  "km": 12.2,
+  "segments": [
+   "LOCAL-SHO"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "SHO-3",
+  "to": "SHO-2",
+  "minutes": 60,
+  "km": 22.4,
+  "segments": [
+   "LOCAL-SHO"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "SHO-2",
+  "minutes": 120,
+  "km": 53.2,
+  "segments": [
+   "NH44-VALLEY"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "SHO-2",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "SHO-1",
+  "to": "SHO-3",
+  "minutes": 40,
+  "km": 11.4,
+  "segments": [
+   "LOCAL-SHO"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "SHO-2",
+  "to": "SHO-3",
+  "minutes": 60,
+  "km": 22.4,
+  "segments": [
+   "LOCAL-SHO"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "SHO-3",
+  "minutes": 145,
+  "km": 66.8,
+  "segments": [
+   "NH44-VALLEY"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "SHO-3",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "PUL-2",
+  "to": "PUL-1",
+  "minutes": 80,
+  "km": 30.7,
+  "segments": [
+   "LOCAL-PUL"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "PUL-3",
+  "to": "PUL-1",
+  "minutes": 65,
+  "km": 24.7,
+  "segments": [
+   "LOCAL-PUL"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "PUL-1",
+  "minutes": 80,
+  "km": 32.9,
+  "segments": [
+   "NH44-VALLEY"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "PUL-1",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "PUL-1",
+  "to": "PUL-2",
+  "minutes": 80,
+  "km": 30.7,
+  "segments": [
+   "LOCAL-PUL"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "PUL-3",
+  "to": "PUL-2",
+  "minutes": 75,
+  "km": 29.1,
+  "segments": [
+   "LOCAL-PUL"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "PUL-2",
+  "minutes": 105,
+  "km": 45.6,
+  "segments": [
+   "NH44-VALLEY"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "PUL-2",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "PUL-1",
+  "to": "PUL-3",
+  "minutes": 65,
+  "km": 24.7,
+  "segments": [
+   "LOCAL-PUL"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "PUL-2",
+  "to": "PUL-3",
+  "minutes": 75,
+  "km": 29.1,
+  "segments": [
+   "LOCAL-PUL"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "PUL-3",
+  "minutes": 50,
+  "km": 16.6,
+  "segments": [
+   "NH44-VALLEY"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "PUL-3",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "SGR-2",
+  "to": "SGR-1",
+  "minutes": 40,
+  "km": 9.8,
+  "segments": [
+   "LOCAL-SGR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "SGR-3",
+  "to": "SGR-1",
+  "minutes": 25,
+  "km": 3.8,
+  "segments": [
+   "LOCAL-SGR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "SGR-1",
+  "minutes": 30,
+  "km": 5.0,
+  "segments": [
+   "LOCAL-SGR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "SGR-1",
+  "minutes": 30,
+  "km": 5.0,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "SGR-1",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "SGR-1",
+  "to": "SGR-2",
+  "minutes": 40,
+  "km": 9.8,
+  "segments": [
+   "LOCAL-SGR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "SGR-3",
+  "to": "SGR-2",
+  "minutes": 45,
+  "km": 13.6,
+  "segments": [
+   "LOCAL-SGR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "SGR-2",
+  "minutes": 40,
+  "km": 12.0,
+  "segments": [
+   "LOCAL-SGR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "SGR-2",
+  "minutes": 40,
+  "km": 12.0,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "SGR-2",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "SGR-1",
+  "to": "SGR-3",
+  "minutes": 25,
+  "km": 3.8,
+  "segments": [
+   "LOCAL-SGR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "SGR-2",
+  "to": "SGR-3",
+  "minutes": 45,
+  "km": 13.6,
+  "segments": [
+   "LOCAL-SGR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "SGR-3",
+  "minutes": 30,
+  "km": 5.6,
+  "segments": [
+   "LOCAL-SGR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "SGR-3",
+  "minutes": 30,
+  "km": 5.6,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "SGR-3",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "BUD-2",
+  "to": "BUD-1",
+  "minutes": 50,
+  "km": 15.2,
+  "segments": [
+   "LOCAL-BUD"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "BUD-3",
+  "to": "BUD-1",
+  "minutes": 55,
+  "km": 18.1,
+  "segments": [
+   "LOCAL-BUD"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "BUD-1",
+  "minutes": 50,
+  "km": 15.3,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "BUD-1",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "BUD-1",
+  "to": "BUD-2",
+  "minutes": 50,
+  "km": 15.2,
+  "segments": [
+   "LOCAL-BUD"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "BUD-3",
+  "to": "BUD-2",
+  "minutes": 75,
+  "km": 29.4,
+  "segments": [
+   "LOCAL-BUD"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "BUD-2",
+  "minutes": 55,
+  "km": 18.8,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "BUD-2",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "BUD-1",
+  "to": "BUD-3",
+  "minutes": 55,
+  "km": 18.1,
+  "segments": [
+   "LOCAL-BUD"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "BUD-2",
+  "to": "BUD-3",
+  "minutes": 75,
+  "km": 29.4,
+  "segments": [
+   "LOCAL-BUD"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "BUD-3",
+  "minutes": 80,
+  "km": 32.9,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "BUD-3",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "GAN-2",
+  "to": "GAN-1",
+  "minutes": 50,
+  "km": 17.3,
+  "segments": [
+   "LOCAL-GAN"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "GAN-3",
+  "to": "GAN-1",
+  "minutes": 155,
+  "km": 71.3,
+  "segments": [
+   "LOCAL-GAN"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "GAN-1",
+  "minutes": 75,
+  "km": 28.9,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "GAN-1",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "GAN-1",
+  "to": "GAN-2",
+  "minutes": 50,
+  "km": 17.3,
+  "segments": [
+   "LOCAL-GAN"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "GAN-3",
+  "to": "GAN-2",
+  "minutes": 120,
+  "km": 54.2,
+  "segments": [
+   "LOCAL-GAN"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "GAN-2",
+  "minutes": 85,
+  "km": 35.1,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "GAN-2",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "GAN-1",
+  "to": "GAN-3",
+  "minutes": 155,
+  "km": 71.3,
+  "segments": [
+   "LOCAL-GAN"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "GAN-2",
+  "to": "GAN-3",
+  "minutes": 120,
+  "km": 54.2,
+  "segments": [
+   "LOCAL-GAN"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "GAN-3",
+  "minutes": 165,
+  "km": 76.2,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "GAN-3",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "BAR-2",
+  "to": "BAR-1",
+  "minutes": 65,
+  "km": 24.5,
+  "segments": [
+   "LOCAL-BAR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "BAR-3",
+  "to": "BAR-1",
+  "minutes": 110,
+  "km": 47.2,
+  "segments": [
+   "LOCAL-BAR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-BAR",
+  "to": "BAR-1",
+  "minutes": 25,
+  "km": 3.2,
+  "segments": [
+   "LOCAL-BAR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "BAR-1",
+  "minutes": 150,
+  "km": 70.3,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "BAR-1",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "BAR-1",
+  "to": "BAR-2",
+  "minutes": 65,
+  "km": 24.5,
+  "segments": [
+   "LOCAL-BAR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "BAR-3",
+  "to": "BAR-2",
+  "minutes": 155,
+  "km": 70.9,
+  "segments": [
+   "LOCAL-BAR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-BAR",
+  "to": "BAR-2",
+  "minutes": 65,
+  "km": 23.8,
+  "segments": [
+   "LOCAL-BAR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "BAR-2",
+  "minutes": 140,
+  "km": 62.7,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "BAR-2",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "BAR-1",
+  "to": "BAR-3",
+  "minutes": 110,
+  "km": 47.2,
+  "segments": [
+   "LOCAL-BAR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "BAR-2",
+  "to": "BAR-3",
+  "minutes": 155,
+  "km": 70.9,
+  "segments": [
+   "LOCAL-BAR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-BAR",
+  "to": "BAR-3",
+  "minutes": 110,
+  "km": 49.1,
+  "segments": [
+   "LOCAL-BAR"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "BAR-3",
+  "minutes": 225,
+  "km": 109.2,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "BAR-3",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "BAN-2",
+  "to": "BAN-1",
+  "minutes": 80,
+  "km": 31.7,
+  "segments": [
+   "LOCAL-BAN"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "BAN-3",
+  "to": "BAN-1",
+  "minutes": 100,
+  "km": 43.7,
+  "segments": [
+   "LOCAL-BAN",
+   "RAZDAN-PASS"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "BAN-1",
+  "minutes": 140,
+  "km": 64.5,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "BAN-1",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "BAN-1",
+  "to": "BAN-2",
+  "minutes": 80,
+  "km": 31.7,
+  "segments": [
+   "LOCAL-BAN"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "BAN-3",
+  "to": "BAN-2",
+  "minutes": 155,
+  "km": 71.7,
+  "segments": [
+   "LOCAL-BAN",
+   "RAZDAN-PASS"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "BAN-2",
+  "minutes": 90,
+  "km": 36.8,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "BAN-2",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "BAN-1",
+  "to": "BAN-3",
+  "minutes": 100,
+  "km": 43.7,
+  "segments": [
+   "LOCAL-BAN",
+   "RAZDAN-PASS"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "BAN-2",
+  "to": "BAN-3",
+  "minutes": 155,
+  "km": 71.7,
+  "segments": [
+   "LOCAL-BAN",
+   "RAZDAN-PASS"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "BAN-3",
+  "minutes": 200,
+  "km": 95.1,
+  "segments": [
+   "RAZDAN-PASS"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "BAN-3",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "KUP-2",
+  "to": "KUP-1",
+  "minutes": 60,
+  "km": 22.1,
+  "segments": [
+   "LOCAL-KUP"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "KUP-3",
+  "to": "KUP-1",
+  "minutes": 105,
+  "km": 45.8,
+  "segments": [
+   "LOCAL-KUP",
+   "SADHNA-PASS"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-KUP",
+  "to": "KUP-1",
+  "minutes": 25,
+  "km": 2.7,
+  "segments": [
+   "LOCAL-KUP"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "KUP-1",
+  "minutes": 230,
+  "km": 111.0,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "KUP-1",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "KUP-1",
+  "to": "KUP-2",
+  "minutes": 60,
+  "km": 22.1,
+  "segments": [
+   "LOCAL-KUP"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "KUP-3",
+  "to": "KUP-2",
+  "minutes": 115,
+  "km": 51.7,
+  "segments": [
+   "LOCAL-KUP",
+   "SADHNA-PASS"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-KUP",
+  "to": "KUP-2",
+  "minutes": 60,
+  "km": 20.1,
+  "segments": [
+   "LOCAL-KUP"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "KUP-2",
+  "minutes": 195,
+  "km": 93.6,
+  "segments": [],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "KUP-2",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ },
+ {
+  "from": "KUP-1",
+  "to": "KUP-3",
+  "minutes": 105,
+  "km": 45.8,
+  "segments": [
+   "LOCAL-KUP",
+   "SADHNA-PASS"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "KUP-2",
+  "to": "KUP-3",
+  "minutes": 115,
+  "km": 51.7,
+  "segments": [
+   "LOCAL-KUP",
+   "SADHNA-PASS"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-KUP",
+  "to": "KUP-3",
+  "minutes": 110,
+  "km": 47.7,
+  "segments": [
+   "LOCAL-KUP",
+   "SADHNA-PASS"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-SGR",
+  "to": "KUP-3",
+  "minutes": 290,
+  "km": 143.3,
+  "segments": [
+   "SADHNA-PASS"
+  ],
+  "mode": "road",
+  "costPerUnitKm": 0.002
+ },
+ {
+  "from": "WH-JMU",
+  "to": "KUP-3",
+  "minutes": null,
+  "km": null,
+  "segments": [
+   "NH44-BANIHAL"
+  ],
+  "mode": "scheduled",
+  "costPerUnitKm": 0
+ }
+]
