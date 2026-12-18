@@ -1,4 +1,11 @@
-"""Planning agent: Strands Agents SDK + Amazon Bedrock.
+"""Planning agent: Strands Agents SDK + Amazon Bedrock, or Claude Code headless.
+
+Two providers run the same tools, prompt and number check:
+  bedrock     Strands Agents SDK + Amazon Bedrock (the deployed Lambda)
+  claude-cli  Claude Code headless (`claude -p`, Sonnet by default) calling the tools
+              through the MCP bridge in mcp_server.py. Local runs only: it needs
+              dev_server.py, which receives the forwarded tool calls.
+AGENT_PROVIDER picks one; the default is bedrock on Lambda and claude-cli elsewhere.
 
 Deployed as a Lambda with a Function URL (agent turns can exceed API
 Gateway's 30 s limit). If inference fails or times out, the response still
@@ -7,8 +14,13 @@ carries the deterministic comparison so the officer can keep working.
 from __future__ import annotations
 
 import base64
+import glob
 import json
 import os
+import shutil
+import subprocess
+import sys
+import tempfile
 import time
 import traceback
 
@@ -19,6 +31,10 @@ from handlers import agent_tools as T
 
 MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "us.amazon.nova-lite-v1:0")
 REGION = os.environ.get("BEDROCK_REGION", os.environ.get("AWS_REGION", "us-east-1"))
+PROVIDER = os.environ.get("AGENT_PROVIDER") or ("bedrock" if os.environ.get("AWS_LAMBDA_FUNCTION_NAME") else "claude-cli")
+CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "sonnet")
+CLAUDE_TIMEOUT = int(os.environ.get("CLAUDE_TIMEOUT", "150"))
+MCP_SERVER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "mcp_server.py")
 
 SYSTEM_PROMPT = """You are Continuum's planning assistant for a district medical supply officer in Kashmir.
 You help decide whether stock will last until the next delivery during winter disruption, and which
@@ -44,6 +60,60 @@ def _build_agent():
     model = BedrockModel(model_id=MODEL_ID, region_name=REGION, temperature=0.1, max_tokens=900)
     return Agent(model=model, tools=[tool(f) for f in T.TOOLS], system_prompt=SYSTEM_PROMPT,
                  callback_handler=None)
+
+
+def _ask_bedrock(prompt, ctx):
+    return str(_build_agent()(prompt)).strip(), MODEL_ID
+
+
+def _claude_bin():
+    found = os.environ.get("CLAUDE_BIN") or shutil.which("claude")
+    if found:
+        return found
+    # Claude Code installed only as the VS Code extension ships its CLI here.
+    exe = "claude.exe" if os.name == "nt" else "claude"
+    hits = sorted(glob.glob(os.path.join(os.path.expanduser("~"), ".vscode", "extensions",
+                                         "anthropic.claude-code-*", "resources", "native-binary", exe)))
+    if not hits:
+        raise RuntimeError("Claude Code CLI not found; set CLAUDE_BIN")
+    return hits[-1]
+
+
+def _ask_claude(prompt, ctx):
+    url = os.environ.get("CONTINUUM_TOOL_URL")
+    if not url:
+        raise RuntimeError("CONTINUUM_TOOL_URL is not set; run the agent through dev_server.py")
+    run_id = T.open_run(ctx)
+    cfg = {"mcpServers": {"continuum": {"command": sys.executable, "args": [MCP_SERVER],
+                                        "env": {"CONTINUUM_TOOL_URL": url, "CONTINUUM_RUN_ID": run_id,
+                                                "PYTHONIOENCODING": "utf-8"}}}}
+    workdir = tempfile.mkdtemp(prefix="continuum-agent-")  # no project files or settings in reach
+    cfg_path = os.path.join(workdir, "mcp.json")
+    with open(cfg_path, "w", encoding="utf-8") as fh:
+        json.dump(cfg, fh)
+    # Drop variables from a parent Claude Code session, but keep the auth token for hosted runs.
+    env = {k: v for k, v in os.environ.items()
+           if k == "CLAUDE_CODE_OAUTH_TOKEN" or not (k.startswith("CLAUDE_CODE_") or k == "CLAUDECODE")}
+    cmd = [_claude_bin(), "-p", "--model", CLAUDE_MODEL, "--output-format", "json",
+           "--system-prompt", SYSTEM_PROMPT,
+           "--mcp-config", cfg_path, "--strict-mcp-config",
+           "--tools", "",                       # no built-in tools: only the Continuum MCP tools
+           "--allowedTools", "mcp__continuum",
+           "--max-turns", str(T.MAX_TOOL_CALLS + 4),
+           "--no-session-persistence"]
+    try:
+        p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
+                           timeout=CLAUDE_TIMEOUT, cwd=workdir, env=env)
+    finally:
+        T.close_run(run_id)
+        shutil.rmtree(workdir, ignore_errors=True)
+    try:
+        out = json.loads(p.stdout)
+    except ValueError:
+        raise RuntimeError(f"claude exited {p.returncode}: {(p.stderr or p.stdout)[:300]}")
+    if out.get("is_error") or out.get("subtype") != "success":
+        raise RuntimeError(f"claude: {out.get('subtype')}: {str(out.get('result'))[:300]}")
+    return str(out.get("result", "")).strip(), f"Claude {CLAUDE_MODEL} · Claude Code headless"
 
 
 def _fallback(repo, scen, facility, product, reason):
@@ -75,13 +145,12 @@ def run(question: str, scenario_params, facility: str, product: str, actor: str,
     t0 = time.time()
     fallback = None
     try:
-        agent = _build_agent()
         prompt = context + "\n\nOfficer question: " + question
         if history:
             prompt = "Earlier in this conversation (do not reuse numbers):\n" + "\n".join(
                 f"{h['role']}: {h['text'][:300]}" for h in history[-4:]) + "\n\n" + prompt
-        result = agent(prompt)
-        answer = str(result).strip()
+        ask = _ask_claude if PROVIDER == "claude-cli" else _ask_bedrock
+        answer, model_label = ask(prompt, ctx)
     except Exception as e:
         traceback.print_exc()
         answer, plan = _fallback(repo, scen, facility, product, type(e).__name__)
@@ -91,7 +160,7 @@ def run(question: str, scenario_params, facility: str, product: str, actor: str,
         ctx["outputs"].append([l["units"] for l in plan["proposed"]])
     check = T.verify_numbers(answer, ctx["outputs"])
     return {"answer": answer, "trace": ctx["trace"], "toolCalls": ctx["calls"], "verification": check,
-            "model": MODEL_ID if not fallback else None, "fallback": fallback, "scenarioId": scen["scenarioId"],
+            "model": None if fallback else model_label, "fallback": fallback, "scenarioId": scen["scenarioId"],
             "elapsedMs": int((time.time() - t0) * 1000)}
 
 

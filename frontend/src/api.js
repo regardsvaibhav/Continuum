@@ -9,7 +9,8 @@ export function config() {
         if (r.ok) cfg = await r.json()
       } catch { /* local dev: no config.json */ }
       cfg = cfg || {}
-      cfg.apiUrl = (cfg.apiUrl || import.meta.env.VITE_API_URL || 'http://localhost:8787').replace(/\/$/, '')
+      // apiUrl "" in config.json means same origin (the hosted single service)
+      cfg.apiUrl = ('apiUrl' in cfg ? cfg.apiUrl : (import.meta.env.VITE_API_URL || 'http://localhost:8787')).replace(/\/$/, '')
       cfg.agentUrl = (cfg.agentUrl || import.meta.env.VITE_AGENT_URL || cfg.apiUrl + '/agent').replace(/\/$/, '')
       return cfg
     })()

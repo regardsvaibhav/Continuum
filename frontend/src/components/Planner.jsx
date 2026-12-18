@@ -43,7 +43,7 @@ export default function Planner({ scenario, facility, product, pending, clearPen
     <div className="planner">
       <div className="card chat">
         <div className="card-title"><h2>Planning assistant</h2>
-          <span className="small muted">Strands Agents · Amazon Bedrock · drafts only, never approves</span></div>
+          <span className="small muted">Planning agent · drafts only, never approves</span></div>
         <div className="msgs">
           {msgs.length === 0 && (
             <div className="muted small">Ask about the facility and scenario on screen. Every figure is

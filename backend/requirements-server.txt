@@ -1,0 +1,3 @@
+# What the hosted server needs (Docker / Railway). The API and engine use only the
+# standard library; mcp runs the bridge that gives Claude Code the planner's tools.
+mcp==2.3.0

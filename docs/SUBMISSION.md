@@ -1,6 +1,6 @@
 # Continuum: winter medical supply planning on AWS
 
-**Repo:** https://github.com/regardsvaibhav/Continuum · **Demo video:** _<YouTube link>_ · **Live app:** _<CloudFront SiteUrl>_
+**Repo:** https://github.com/regardsvaibhav/Continuum · **Demo video:** _<YouTube link>_ · **Live app:** _<Railway URL>_
 
 ## The problem
 
@@ -76,7 +76,16 @@ the stock.
 
 - **Claude Code (Anthropic):** helped write the backend, the frontend, the CDK stack and these docs, working from our
   design spec.
-- **Amazon Nova Lite on Bedrock:** runs inside the product as the planning agent.
+- **Claude Sonnet (Anthropic), through Claude Code headless:** runs the planning agent in the hosted demo. It calls the
+  planner's tools through an MCP bridge.
+- **Amazon Nova Lite on Bedrock:** the planning agent's model in the AWS stack.
+
+## Hosting note
+
+Our new AWS account was still waiting for verification during the build window. Every service call returned
+SubscriptionRequired or "account is being verified". The live demo therefore runs on Railway as a single container.
+It uses the same engine, the same approval rules and the same tool catalogue. The complete AWS deployment is in
+`infra/continuum_stack.py`, and it synthesizes with `cdk synth`.
 
 ## What's next
 

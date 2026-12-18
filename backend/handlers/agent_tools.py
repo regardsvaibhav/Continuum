@@ -228,6 +228,38 @@ def save_draft_plan(scenario_id: str, facility_id: str, product_id: str) -> dict
 TOOLS = [resolve_scope, create_scenario, project_stock, plan_transfers, trace_impact, get_position, save_draft_plan]
 TOOL_NAMES = [t.__name__ for t in TOOLS]
 
+# ------------------------------------------------- tool calls from another process
+# Claude Code (headless) reaches these tools through the MCP bridge in mcp_server.py,
+# which forwards each call here, so the trace, the tool budget and the store stay in
+# the process that answers the officer.
+_BY_NAME = {t.__name__: t for t in TOOLS}
+_RUNS: dict[str, dict] = {}
+
+
+def open_run(ctx: dict) -> str:
+    import secrets
+    run_id = secrets.token_urlsafe(18)
+    _RUNS[run_id] = ctx
+    return run_id
+
+
+def close_run(run_id: str) -> None:
+    _RUNS.pop(run_id, None)
+
+
+def call_tool(run_id: str, name: str, args: dict):
+    ctx = _RUNS.get(run_id)
+    if ctx is None:
+        raise PermissionError("unknown or finished run")
+    fn = _BY_NAME.get(name)
+    if fn is None:
+        return {"error": "unknown_tool", "message": f"No tool named {name}"}
+    _ctx.set(ctx)
+    try:
+        return fn(**args)
+    except TypeError as e:  # wrong or missing arguments from the model
+        return {"error": "bad_arguments", "message": str(e)}
+
 
 def numbers_in(obj, acc=None):
     acc = set() if acc is None else acc
