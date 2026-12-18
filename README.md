@@ -88,6 +88,11 @@ npx aws-cdk@latest deploy                    # prints SiteUrl, ApiUrl, AgentUrl
 
 Tear down after recording: `npx aws-cdk@latest destroy`.
 
+## Submission
+
+* [docs/SUBMISSION.md](docs/SUBMISSION.md): hackathon writeup (problem, build, AWS, AI tools used)
+* [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md): 3-minute demo script
+
 ## Regenerating the synthetic data
 
 `python backend/scripts/generate_fixtures.py` (seeded, deterministic).

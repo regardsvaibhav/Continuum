@@ -5,3 +5,5 @@ boto3
 # tests
 pytest
 moto[dynamodb]
+# local only: credentials from `aws login` need the CRT provider
+botocore[crt]
