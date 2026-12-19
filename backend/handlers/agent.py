@@ -242,9 +242,13 @@ def handler(event, context=None):
     actor = headers.get("x-officer") or "officer.anantnag"
     if actor not in get_reference().officers:
         return {"statusCode": 403, "headers": cors, "body": json.dumps({"error": "unknown_actor"})}
+    facility, product = b.get("facility", "ANT-A"), b.get("product", "AMX500")
+    ref = get_reference()
+    if facility not in ref.fac or product not in ref.prod:
+        return {"statusCode": 400, "headers": cors, "body": json.dumps(
+            {"error": "unknown_scope", "message": f"Unknown facility or product: {facility}, {product}"})}
     try:
-        out = run(b.get("question", ""), b.get("scenario"), b.get("facility", "ANT-A"), b.get("product", "AMX500"),
-                  actor, b.get("history"))
+        out = run(b.get("question", ""), b.get("scenario"), facility, product, actor, b.get("history"))
         return {"statusCode": 200, "headers": cors, "body": json.dumps(out, default=str)}
     except service.ApiError as e:
         return {"statusCode": e.status, "headers": cors, "body": json.dumps({"error": e.code, "message": e.message})}

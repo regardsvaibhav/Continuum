@@ -121,7 +121,11 @@ class H(BaseHTTPRequestHandler):
         event = {"rawPath": u.path, "queryStringParameters": dict(parse_qsl(u.query)), "body": body,
                  "headers": dict(self.headers), "requestContext": {"http": {"method": method}}}
         fn = {"/agent": agent.handler, "/agent-tool": tool_call}.get(u.path, api.handler)
-        res = fn(event)
+        try:
+            res = fn(event)
+        except Exception as e:  # answer instead of dropping the connection (the proxy would report 502)
+            sys.stderr.write(f"error on {method} {u.path}: {e!r}\n")
+            res = {"statusCode": 500, "body": json.dumps({"error": "internal", "message": "Request failed."})}
         self._send(res["statusCode"], res.get("body", "").encode(), "application/json")
 
     def _send(self, status, payload, ctype, cache=None):

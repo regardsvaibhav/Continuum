@@ -1,6 +1,6 @@
 # Continuum: winter medical supply planning on AWS
 
-**Repo:** https://github.com/regardsvaibhav/Continuum · **Demo video:** _<YouTube link>_ · **Live app:** _<Railway URL>_
+**Repo:** https://github.com/regardsvaibhav/Continuum · **Demo video:** _<YouTube link>_ · **Live app:** https://continuum-production-66890a23.up.railway.app
 
 ## The problem
 
