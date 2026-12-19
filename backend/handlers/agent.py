@@ -1,11 +1,12 @@
 """Planning agent: Strands Agents SDK + Amazon Bedrock, or Claude Code headless.
 
-Two providers run the same tools, prompt and number check:
+Three providers run the same tools, prompt and number check:
+  groq        Groq's OpenAI-compatible API (GROQ_API_KEY), tool loop below, no extra packages
   bedrock     Strands Agents SDK + Amazon Bedrock (the deployed Lambda)
   claude-cli  Claude Code headless (`claude -p`, Sonnet by default) calling the tools
               through the MCP bridge in mcp_server.py. Local runs only: it needs
               dev_server.py, which receives the forwarded tool calls.
-AGENT_PROVIDER picks one; the default is bedrock on Lambda and claude-cli elsewhere.
+AGENT_PROVIDER picks one. Default: bedrock on Lambda, else groq if GROQ_API_KEY is set, else claude-cli.
 
 Deployed as a Lambda with a Function URL (agent turns can exceed API
 Gateway's 30 s limit). If inference fails or times out, the response still
@@ -14,6 +15,7 @@ carries the deterministic comparison so the officer can keep working.
 from __future__ import annotations
 
 import base64
+import functools
 import glob
 import json
 import os
@@ -23,6 +25,8 @@ import sys
 import tempfile
 import time
 import traceback
+import urllib.error
+import urllib.request
 
 from continuum import service
 from continuum.reference import get_reference
@@ -31,7 +35,11 @@ from handlers import agent_tools as T
 
 MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "us.amazon.nova-lite-v1:0")
 REGION = os.environ.get("BEDROCK_REGION", os.environ.get("AWS_REGION", "us-east-1"))
-PROVIDER = os.environ.get("AGENT_PROVIDER") or ("bedrock" if os.environ.get("AWS_LAMBDA_FUNCTION_NAME") else "claude-cli")
+PROVIDER = os.environ.get("AGENT_PROVIDER") or (
+    "bedrock" if os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
+    else "groq" if os.environ.get("GROQ_API_KEY") else "claude-cli")
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
+GROQ_URL = os.environ.get("GROQ_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/") + "/chat/completions"
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "sonnet")
 CLAUDE_TIMEOUT = int(os.environ.get("CLAUDE_TIMEOUT", "150"))
 MCP_SERVER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "mcp_server.py")
@@ -64,6 +72,62 @@ def _build_agent():
 
 def _ask_bedrock(prompt, ctx):
     return str(_build_agent()(prompt)).strip(), MODEL_ID
+
+
+@functools.lru_cache(maxsize=1)
+def _tool_specs():
+    """OpenAI-style tool definitions, generated from the same signatures and docstrings as the MCP bridge."""
+    import asyncio
+    from mcp.server.mcpserver import MCPServer
+    server = MCPServer("continuum-schemas")
+    for fn in T.TOOLS:
+        server.tool()(fn)
+    return [{"type": "function", "function": {"name": t.name, "description": t.description or "",
+                                              "parameters": t.input_schema}}
+            for t in asyncio.run(server.list_tools())]
+
+
+def _groq_post(body, key):
+    req = urllib.request.Request(GROQ_URL, data=json.dumps(body).encode(), headers={
+        "authorization": f"Bearer {key}", "content-type": "application/json", "user-agent": "continuum/1.0"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as res:
+                return json.loads(res.read())
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode(errors="replace")[:300]
+            if e.code in (429, 500, 502, 503) and attempt < 2:
+                time.sleep(min(float(e.headers.get("retry-after") or 2 * (attempt + 1)), 8))
+                continue
+            raise RuntimeError(f"Groq HTTP {e.code}: {detail}")
+
+
+def _ask_groq(prompt, ctx):
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        raise RuntimeError("GROQ_API_KEY is not set")
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": prompt}]
+    run_id = T.open_run(ctx)
+    try:
+        for _ in range(T.MAX_TOOL_CALLS + 4):
+            res = _groq_post({"model": GROQ_MODEL, "messages": messages, "tools": _tool_specs(),
+                              "tool_choice": "auto", "temperature": 0.1, "max_completion_tokens": 1500}, key)
+            msg = res["choices"][0]["message"]
+            calls = msg.get("tool_calls") or []
+            if not calls:
+                return (msg.get("content") or "").strip(), f"{GROQ_MODEL} · Groq"
+            messages.append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls})
+            for c in calls:
+                try:
+                    args = json.loads(c["function"].get("arguments") or "{}")
+                    out = T.call_tool(run_id, c["function"]["name"], args if isinstance(args, dict) else {})
+                except ValueError:
+                    out = {"error": "bad_arguments", "message": "Arguments were not valid JSON."}
+                messages.append({"role": "tool", "tool_call_id": c["id"],
+                                 "content": json.dumps(out, default=str, separators=(",", ":"))})
+        raise RuntimeError("the model did not finish within the tool budget")
+    finally:
+        T.close_run(run_id)
 
 
 def _claude_bin():
@@ -149,7 +213,7 @@ def run(question: str, scenario_params, facility: str, product: str, actor: str,
         if history:
             prompt = "Earlier in this conversation (do not reuse numbers):\n" + "\n".join(
                 f"{h['role']}: {h['text'][:300]}" for h in history[-4:]) + "\n\n" + prompt
-        ask = _ask_claude if PROVIDER == "claude-cli" else _ask_bedrock
+        ask = {"claude-cli": _ask_claude, "groq": _ask_groq}.get(PROVIDER, _ask_bedrock)
         answer, model_label = ask(prompt, ctx)
     except Exception as e:
         traceback.print_exc()

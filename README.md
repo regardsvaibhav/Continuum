@@ -73,21 +73,24 @@ cd frontend && npm install && npm run dev  # http://localhost:5173
 ```
 
 Useful URLs: `http://localhost:5173/?preset=snow-07` and `?preset=snow-07-C-closed&tab=approvals`.
-The planner runs on Claude Sonnet through Claude Code headless (`claude -p`), which calls the planning tools through
-an MCP bridge (`backend/mcp_server.py`). It uses your Claude Code login. Set `AGENT_PROVIDER=bedrock` to use Amazon
-Bedrock instead. If the model is unavailable, the planner says so and returns the deterministic answer.
+Locally the planner uses Groq if `GROQ_API_KEY` is set. Otherwise it uses Claude Sonnet through Claude Code headless
+(`claude -p`), which calls the planning tools through an MCP bridge (`backend/mcp_server.py`) and uses your Claude Code
+login. Set `AGENT_PROVIDER=bedrock` to use Amazon Bedrock instead. If the model is unavailable, the planner says so and returns the deterministic answer.
 
 ## Deploy on Railway (hosted demo)
 
 One container serves the web app, the API and the planner (`Dockerfile`, `railway.json`).
 
-1. Create a token for the planner on your machine: `claude setup-token`.
+The hosted planner runs on Groq (`openai/gpt-oss-120b` by default) through its OpenAI-compatible API, using the same
+tools, prompt and number check.
+
+1. Create an API key at https://console.groq.com/keys.
 2. In Railway, choose **New Project → Deploy from GitHub repo**, then pick this repository. Railway builds the Dockerfile.
-3. Under **Variables**, add `CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`).
+3. Under **Variables**, add `GROQ_API_KEY`.
 4. Under **Settings → Networking**, choose **Generate Domain**. Open the URL and click **Reset demo**.
 
-Optional variables: `AGENT_RATE_LIMIT` (planner questions per client per hour, default 20), `AGENT_DAILY_CAP`
-(default 300) and `CLAUDE_MODEL` (default `sonnet`). The demo store lives in the container, so a redeploy resets it.
+Optional variables: `GROQ_MODEL`, `AGENT_RATE_LIMIT` (planner questions per client per hour, default 20) and
+`AGENT_DAILY_CAP` (default 300). The demo store lives in the container, so a redeploy resets it.
 
 ## Deploy to AWS (us-east-1)
 

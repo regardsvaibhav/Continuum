@@ -76,7 +76,8 @@ the stock.
 
 - **Claude Code (Anthropic):** helped write the backend, the frontend, the CDK stack and these docs, working from our
   design spec.
-- **Claude Sonnet (Anthropic), through Claude Code headless:** runs the planning agent in the hosted demo. It calls the
+- **GPT-OSS 120B on Groq:** runs the planning agent in the hosted demo, with the same tools and number check.
+- **Claude Sonnet (Anthropic), through Claude Code headless:** an alternative planner model for local runs. It calls the
   planner's tools through an MCP bridge.
 - **Amazon Nova Lite on Bedrock:** the planning agent's model in the AWS stack.
 

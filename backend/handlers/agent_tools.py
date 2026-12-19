@@ -187,7 +187,19 @@ def trace_impact(scenario_id: str, segment_id: str) -> dict:
     """
     def body():
         r = service.trace_impact(_ctx.get()["repo"], _scenario(scenario_id), segment_id)
-        return {"segment": r["segment"]["name"], "shipments": r["shipments"], "warnings": r["warnings"]}
+
+        # Each facility once, with its three most serious products, keeps the reply small for the model.
+        facilities, shipments = {}, []
+        for sh in r["shipments"]:
+            for rc in sh["recipients"]:
+                ranked = sorted(rc["atRiskProducts"], key=lambda x: (x["status"] != "critical", -x["demandGap"],
+                                                                     -x["reserveGap"]))
+                facilities[rc["facilityId"]] = {"name": rc["name"], "atRisk": ranked[:3],
+                                                "moreAtRiskProducts": max(0, len(ranked) - 3)}
+            shipments.append({**{k: v for k, v in sh.items() if k != "recipients"},
+                              "facilities": [rc["facilityId"] for rc in sh["recipients"]]})
+        return {"segment": r["segment"]["name"], "shipments": shipments, "facilities": facilities,
+                "warnings": r["warnings"]}
     return _run("trace_impact", {"scenario_id": scenario_id, "segment_id": segment_id}, body)
 
 

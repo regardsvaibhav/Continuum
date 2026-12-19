@@ -8,10 +8,11 @@ planner from the same origin. AGENT_RATE_LIMIT (questions per client per hour)
 and AGENT_DAILY_CAP (questions per day overall) bound what the public planner
 can spend.
 
-Stock is held in memory and persisted to .localdb.json. The agent runs on
-Claude Code headless (Sonnet) by default, which calls back into /agent-tool
-through mcp_server.py; AGENT_PROVIDER=bedrock uses Amazon Bedrock instead. If
-the model fails, the agent returns the deterministic fallback answer.
+Stock is held in memory and persisted to .localdb.json. The agent runs on Groq
+when GROQ_API_KEY is set, otherwise on Claude Code headless (Sonnet), which
+calls back into /agent-tool through mcp_server.py; AGENT_PROVIDER=bedrock uses
+Amazon Bedrock instead. If the model fails, the agent returns the deterministic
+fallback answer.
 """
 from __future__ import annotations
 
