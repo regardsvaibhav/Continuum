@@ -28,7 +28,7 @@ export default function DistrictMap({ reference, overview, scenario, selected, o
       <MapContainer bounds={bounds} style={{ height: '100%', width: '100%' }} scrollWheelZoom zoomControl>
         <FitOnce bounds={bounds} />
         <TileLayer attribution='&copy; OpenStreetMap contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" opacity={0.75} />
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
         {reference.segments.map((s) => {
           const isClosed = closed.has(s.segmentId)
           const delayed = delays[s.segmentId] > 0
