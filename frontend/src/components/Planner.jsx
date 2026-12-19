@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../api'
+import Markdown from './Markdown'
+import DataView from './DataView'
 
 const SUGGESTIONS = [
   'If snow extends delivery time to seven days, can we cover Hospital A without a new order?',
@@ -51,7 +53,7 @@ export default function Planner({ scenario, facility, product, pending, clearPen
           )}
           {msgs.map((m, i) => (
             <div key={i} className={`msg ${m.role}`} onClick={() => m.r && setSel(m.r)} style={{ cursor: m.r ? 'pointer' : 'default' }}>
-              {m.text}
+              {m.role === 'assistant' && !m.error ? <Markdown>{m.text}</Markdown> : m.text}
               {m.r && (
                 <div className="meta">
                   {m.r.fallback ? <span className="state CONFLICT">MODEL UNAVAILABLE · deterministic answer</span>
@@ -76,18 +78,33 @@ export default function Planner({ scenario, facility, product, pending, clearPen
           <button className="btn primary" onClick={() => send()} disabled={busy}>Ask</button>
         </div>
       </div>
-      <div className="card" style={{ height: 640, overflowY: 'auto' }}>
+      <div className="card trace-card">
         <div className="card-title"><h2>Tool trace</h2><span className="small muted">max 10 calls per turn</span></div>
         {!sel && <div className="muted small">Select an answer to see the tools it called, their inputs and outputs.</div>}
         {sel?.trace?.map((t, i) => (
           <details key={i} className={`trace-step ${t.ok ? '' : 'fail'}`} open={i === sel.trace.length - 1}>
             <summary><b>{t.tool}</b> <span className="muted">{t.ms} ms{t.ok ? '' : ` · ${t.error}`}</span></summary>
-            <pre>{JSON.stringify(t.input, null, 1)}</pre>
-            <pre>{JSON.stringify(t.ok ? t.output : { error: t.error, message: t.message }, null, 1)}</pre>
+            <TraceBody t={t} />
           </details>
         ))}
         {sel?.fallback && <div className="alert warning"><span className="icon">!</span><div>Model call failed: {sel.fallback.reason}. The deterministic comparison is shown instead.</div></div>}
       </div>
+    </div>
+  )
+}
+
+function TraceBody({ t }) {
+  const [raw, setRaw] = useState(false)
+  const output = t.ok ? t.output : { error: t.error, message: t.message }
+  return (
+    <div className="trace-body">
+      <button className="btn sm raw-toggle" onClick={() => setRaw(!raw)}>{raw ? 'Readable view' : 'Raw JSON'}</button>
+      {[['Input', t.input], [t.ok ? 'Output' : 'Error', output]].map(([name, v]) => (
+        <section key={name}>
+          <h3>{name}</h3>
+          {raw ? <pre>{JSON.stringify(v, null, 2)}</pre> : <DataView value={v} />}
+        </section>
+      ))}
     </div>
   )
 }
