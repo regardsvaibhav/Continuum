@@ -7,11 +7,15 @@ import Planner from './components/Planner'
 import Approvals from './components/Approvals'
 import ColdChain from './components/ColdChain'
 import Lineage from './components/Lineage'
+import About from './components/About'
+import Landing from './components/Landing'
 
 const NAV = [
+  ['Home', [['home', 'Opening page', '○']]],
   ['Monitor', [['situation', 'Situation', '◎']]],
   ['Plan', [['planner', 'Planner', '✦'], ['approvals', 'Approvals', '☑']]],
   ['Evidence', [['cold', 'Cold chain', '❄'], ['lineage', 'Data lineage', '⇢']]],
+  ['Project', [['about', 'About us', '◇']]],
 ]
 const PAGES = {
   situation: { caption: 'Monitor / Situation', title: 'Anantnag district', note: 'Scenarios never change live stock' },
@@ -19,11 +23,19 @@ const PAGES = {
   approvals: { caption: 'Plan / Approvals', title: 'Approvals', note: 'Draft · review · reserve · dispatch · receipt' },
   cold: { caption: 'Evidence / Cold chain', title: 'Cold chain', note: 'Wait or divert a held cold box' },
   lineage: { caption: 'Evidence / Data lineage', title: 'Data lineage', note: 'From facility report to usable stock' },
+  about: { caption: 'Project / About us', title: 'About us', note: 'The team behind Continuum' },
 }
 
 export default function App() {
   const params = new URLSearchParams(location.search)
-  const [tab, setTab] = useState(PAGES[params.get('tab')] ? params.get('tab') : 'situation')
+  const [tab, setTabState] = useState(PAGES[params.get('tab')] ? params.get('tab') : params.get('preset') ? 'situation' : 'home')
+  const setTab = (t) => {
+    setTabState(t)
+    const q = new URLSearchParams(location.search)
+    t === 'home' ? q.delete('tab') : q.set('tab', t)
+    history.replaceState(null, '', `${location.pathname}${q.toString() ? '?' + q : ''}`)
+    scrollTo(0, 0)
+  }
   const [reference, setReference] = useState(null)
   const [health, setHealth] = useState(null)
   const [error, setError] = useState(null)
@@ -64,6 +76,7 @@ export default function App() {
     return () => clearTimeout(t)
   }, [scenario, facility, product, refreshKey])
 
+  if (tab === 'home') return <Landing onEnter={setTab} />
   if (error && !reference) return (
     <div className="card" style={{ margin: 40 }}>
       <h2>Cannot reach the Continuum API</h2>
@@ -164,6 +177,7 @@ export default function App() {
           {tab === 'approvals' && <Approvals refreshKey={refreshKey} onChanged={changed} focusPlan={focusPlan} />}
           {tab === 'cold' && <ColdChain />}
           {tab === 'lineage' && <Lineage />}
+          {tab === 'about' && <About />}
         </div>
       </main>
     </>
