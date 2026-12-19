@@ -282,7 +282,7 @@ export default function Landing({ onEnter }) {
             ))}
           </div>
           <div className="l-captions micro" style={{ opacity: wordOp }}>
-            {[['You are', 'now entering'], [`Time: ${clock}`, 'Scroll', 'to explore'], ['Winter medical', 'supply planning', 'for the Kashmir valley'], ['WeMakeDevs × AWS', 'Winter Hacks 2026', 'Team Iota']].map((c, i) => (
+            {[['You are', 'now entering'], [`Time: ${clock}`, 'Scroll', 'to explore'], ['Winter medical', 'supply planning', 'for the Kashmir valley'], ['WeMakeDevs × AWS', 'Winter Hacks 2026', 'Team MKBA']].map((c, i) => (
               <div key={i} style={{ animationDelay: `${0.8 + i * 0.12}s` }}>{c.map((l) => <div key={l}>{l}</div>)}</div>
             ))}
           </div>
@@ -380,7 +380,7 @@ export default function Landing({ onEnter }) {
 
       <section className="l-sec" id="about">
         <div className="micro l-kicker" style={{ marginBottom: 32 }}>About us</div>
-        <Reveal as="h2" from="none" className="l-abouth">Team Iota: two final-year students building a planner that keeps winter hospitals stocked.</Reveal>
+        <Reveal as="h2" from="none" className="l-abouth">Team MKBA: two final-year students building a planner that keeps winter hospitals stocked.</Reveal>
         <div className="l-caps two-col">
           {TEAM.map((m, i) => (
             <Reveal key={m.name} delay={i * 0.1} className="l-cap">
@@ -404,7 +404,7 @@ export default function Landing({ onEnter }) {
 
       <footer className="l-foot">
         <span className="micro">Continuum · Winter medical supply planning · Synthetic data</span>
-        <span className="r"><span className="micro">Built by Team Iota</span><span>{TEAM.map((m) => m.name).join(', ')}</span></span>
+        <span className="r"><span className="micro">Built by Team MKBA</span><span>{TEAM.map((m) => m.name).join(', ')}</span></span>
       </footer>
     </div>
   )

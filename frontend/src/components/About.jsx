@@ -26,7 +26,7 @@ export function LinkedInMark({ size = 16 }) {
 export default function About() {
   return (
     <div className="about">
-      <div className="micro">Team Iota</div>
+      <div className="micro">Team MKBA</div>
       <h2 className="about-lead">Two final-year students building a planner that keeps winter hospitals stocked.</h2>
       <p className="about-body">
         Continuum shows a district supply officer which hospitals will run out before the next delivery, finds stock
