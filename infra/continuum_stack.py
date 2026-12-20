@@ -36,12 +36,18 @@ LAYER = ROOT / "infra" / "build" / "agent_layer"
 WEB_DIST = ROOT / "frontend" / "dist"
 CODE_EXCLUDE = [".venv", ".venv/**", "tests", "tests/**", "scripts", "scripts/**", ".localdb.json", "**/__pycache__",
                 "**/*.pyc", ".pytest_cache", ".pytest_cache/**", "dev_server.py"]
-MODEL_ID = "us.amazon.nova-lite-v1:0"
+
+
+def nova_lite(region: str) -> str:
+    """Nova Lite's cross-region inference profile for the region the stack is deployed to."""
+    geo = {"ap": "apac", "eu": "eu"}.get(region.split("-")[0], "us")
+    return f"{geo}.amazon.nova-lite-v1:0"
 
 
 class ContinuumStack(Stack):
     def __init__(self, scope: Construct, cid: str, **kw):
         super().__init__(scope, cid, **kw)
+        model_id = nova_lite(self.region)
 
         # ------------------------------------------------------------ storage
         table = ddb.TableV2(
@@ -146,13 +152,13 @@ class ContinuumStack(Stack):
                                      compatible_architectures=[lambda_.Architecture.X86_64],
                                      description="strands-agents and dependencies")
         agent_fn = fn("AgentFn", "handlers.agent.handler", timeout=90, memory=1024, layers=[layer],
-                      env={"BEDROCK_MODEL_ID": MODEL_ID, "BEDROCK_REGION": self.region,
+                      env={"BEDROCK_MODEL_ID": model_id, "BEDROCK_REGION": self.region,
                            "OTEL_SDK_DISABLED": "true"})
         agent_fn.add_to_role_policy(iam.PolicyStatement(
             actions=["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream",
                      "bedrock:Converse", "bedrock:ConverseStream"],
             resources=["arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0",
-                       f"arn:aws:bedrock:*:{self.account}:inference-profile/{MODEL_ID}"]))
+                       f"arn:aws:bedrock:*:{self.account}:inference-profile/{model_id}"]))
         agent_url = agent_fn.add_function_url(
             auth_type=lambda_.FunctionUrlAuthType.NONE,
             cors=lambda_.FunctionUrlCorsOptions(allowed_origins=["*"], allowed_headers=["content-type", "x-officer"],

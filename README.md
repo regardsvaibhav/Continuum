@@ -92,7 +92,7 @@ tools, prompt and number check.
 Optional variables: `GROQ_MODEL`, `AGENT_RATE_LIMIT` (planner questions per client per hour, default 20) and
 `AGENT_DAILY_CAP` (default 300). The demo store lives in the container, so a redeploy resets it.
 
-## Deploy to AWS (us-east-1)
+## Deploy to AWS (ap-southeast-2)
 
 ```bash
 python infra/build_agent_layer.py            # Linux wheels for the Strands layer, no Docker

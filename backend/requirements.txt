@@ -1,6 +1,6 @@
 # Runtime for the API and workflow Lambdas needs only boto3 (provided by Lambda).
 # The planning agent needs strands-agents (packaged as a layer by infra/build_agent_layer.py).
-strands-agents
+strands-agents==1.70.0
 boto3
 # tests
 pytest

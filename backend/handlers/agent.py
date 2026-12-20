@@ -19,6 +19,7 @@ import functools
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -53,6 +54,12 @@ Rules:
 - Never rely on earlier chat turns for stock levels; call tools again.
 - Typical sequence: resolve_scope -> create_scenario (only if the officer changes assumptions) -> project_stock
   -> plan_transfers -> optionally save_draft_plan when the officer asks for a draft.
+- The current scenario id in the context is already active: use it unless the officer asks for a change.
+  create_scenario keeps every current condition you do not change.
+- Start the answer with the conclusion, taken from the tools' "verdict" fields. Never contradict a verdict.
+- For usual or normal conditions, call project_stock once with scenario_id "baseline"; do not create a scenario.
+- Call save_draft_plan only when the officer asks to save or draft a plan.
+- Call project_stock before stating demand, cover, delivery day or the safety reserve.
 - Distinguish the demand gap (patients would go without) from the reserve gap (the safety buffer).
 - Explain exclusions plainly (route closed, lot on hold, expires before use, no surplus).
 - You cannot approve, reserve, dispatch or purchase anything. If asked to, say that the officer must
@@ -70,8 +77,20 @@ def _build_agent():
                  callback_handler=None)
 
 
+def _visible(text: str) -> str:
+    """Nova writes its reasoning in <thinking> tags; only the reply is for the officer."""
+    text = re.sub(r"<thinking>.*?(</thinking>|\Z)", "", text, flags=re.S | re.I)
+    return re.sub(r"</?(response|answer)>", "", text, flags=re.I).strip()
+
+
 def _ask_bedrock(prompt, ctx):
-    return str(_build_agent()(prompt)).strip(), MODEL_ID
+    agent = _build_agent()
+    answer = _visible(str(agent(prompt)))
+    if not answer:  # reasoning only: ask once for the reply itself
+        answer = _visible(str(agent("Write your reply to the officer now, without <thinking> tags.")))
+    if not answer:
+        raise RuntimeError("the model returned no reply")
+    return answer, MODEL_ID
 
 
 @functools.lru_cache(maxsize=1)
@@ -197,7 +216,7 @@ def run(question: str, scenario_params, facility: str, product: str, actor: str,
     scen = service.normalize_scenario(scenario_params)
     repo.put({"pk": f"SCEN#{scen['scenarioId']}", "sk": "META",
               "params": {k: scen[k] for k in ("name", "segmentDelays", "closedSegments", "demandOverrides")}})
-    ctx = T.begin(repo, actor)
+    ctx = T.begin(repo, actor, scen)
     ref = get_reference()
     officer = ref.officers.get(actor, {})
     context = (f"[Context] Officer: {officer.get('name')} (district {officer.get('district')}). "

@@ -166,3 +166,46 @@ def test_overview(repo):
     assert ov["counts"]["critical"] >= 3
     base = service.overview(repo, "baseline", "AMX500")
     assert next(f for f in base["facilities"] if f["facilityId"] == "ANT-A")["status"] == "ok"
+
+
+def test_model_reasoning_is_not_shown():
+    from handlers.agent import _visible
+    assert _visible("<thinking>secret</thinking>\n<response>Yes, 400 units.</response>") == "Yes, 400 units."
+    assert _visible("<thinking>only reasoning</thinking>") == ""
+    assert _visible("<thinking>cut off") == ""
+    assert _visible("Cover < 7 days and > 5") == "Cover < 7 days and > 5"
+
+
+def test_agent_what_if_keeps_the_storm(repo):
+    from continuum import service
+    from handlers import agent_tools as T
+    T.begin(repo, OFFICER, service.normalize_scenario("snow-07"))
+    out = T.create_scenario(closed_segments=["LIDDER"])
+    assert out["scenarioId"] == "snow-07-C-closed" and out["basedOn"] == "snow-07"
+    plan = T.plan_transfers(out["scenarioId"], "ANT-A", "AMX500")
+    assert plan["safetyReserveUnits"] == 1000 and plan["dailyUse"] == 800 and plan["reserveGapUnits"] == 400
+    changed = T.create_scenario(banihal_delay_days=2, facility_id="ANT-A", product_id="AMX500", daily_use=600)
+    assert changed["segmentDelays"] == {"NH44-BANIHAL": 2} and changed["demandOverrides"] == {"ANT-A|AMX500": 600.0}
+    cleared = T.create_scenario(banihal_delay_days=-1)
+    assert cleared["segmentDelays"] == {} and cleared["demandOverrides"] == {"ANT-A|AMX500": 800.0}
+
+
+def test_number_check_reads_spaced_thousands():
+    from handlers.agent_tools import verify_numbers
+    known = [{"units": 1200, "reserve": 1000}]
+    for sep in ("\u202f", "\u2009", "\u00a0", ","):
+        assert verify_numbers(f"Move 1{sep}200 units", known) == {"checked": 1, "unverified": []}
+    assert verify_numbers("Move 1\u202f300 units", known)["unverified"] == ["1300"]
+    assert verify_numbers("an 800\u2011unit reserve", known)["unverified"] == ["800"]
+
+
+def test_tools_state_the_conclusion(repo):
+    from continuum import service
+    from handlers import agent_tools as T
+    T.begin(repo, OFFICER, service.normalize_scenario("snow-07"))
+    verdict = T.project_stock("snow-07", "ANT-A", "AMX500")["verdict"]
+    assert verdict.startswith("NOT COVERED") and "18 hours" in verdict and "600 units" in verdict
+    assert T.project_stock("baseline", "ANT-A", "AMX500")["verdict"].startswith("COVERED")
+    assert T.plan_transfers("snow-07", "ANT-A", "AMX500")["verdict"].startswith("COVERED ONLY IF")
+    closed = T.plan_transfers("snow-07-C-closed", "ANT-A", "AMX500")["verdict"]
+    assert closed.startswith("DEMAND COVERED, RESERVE SHORT") and "400 units" in closed

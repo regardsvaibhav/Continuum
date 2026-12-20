@@ -18,8 +18,9 @@ MAX_TOOL_CALLS = 10
 _ctx: contextvars.ContextVar[dict] = contextvars.ContextVar("continuum_agent_ctx")
 
 
-def begin(repo, actor):
-    ctx = {"repo": repo, "actor": actor, "trace": [], "calls": 0, "outputs": []}
+def begin(repo, actor, scenario=None):
+    """Start a turn. `scenario` is the one on the officer's screen; what-ifs branch from it."""
+    ctx = {"repo": repo, "actor": actor, "scenario": scenario, "trace": [], "calls": 0, "outputs": []}
     _ctx.set(ctx)
     return ctx
 
@@ -73,6 +74,29 @@ def _scope_check(facility_id):
         raise ApiError(403, "out_of_scope", f"{facility_id} is outside the officer's district")
 
 
+def _stock_verdict(proj):
+    """The conclusion in words, so the model repeats it instead of inferring one from the figures."""
+    if proj["deliveryDays"] is None:
+        return "NO DELIVERY: no scheduled delivery can arrive in the planning period on these routes."
+    if proj["demandGap"] > 0:
+        return (f"NOT COVERED: current stock runs out {proj['hoursShortBeforeDelivery']:g} hours before the delivery; "
+                f"{proj['demandGap']:g} units of demand would go unmet without a transfer.")
+    if proj["reserveGap"] > 0:
+        return f"RESERVE AT RISK: demand is covered, but the safety reserve is short by {proj['reserveGap']:g} units."
+    return "COVERED: current stock lasts until the delivery and keeps the safety reserve."
+
+
+def _plan_verdict(p):
+    if not p["needUnits"]:
+        return "NO TRANSFER NEEDED."
+    if p["unmetDemandUnits"] > 0:
+        return f"STILL NOT COVERED: even with these transfers, {p['unmetDemandUnits']:g} units of demand go unmet."
+    if p["reserveGapUnits"] > 0:
+        return (f"DEMAND COVERED, RESERVE SHORT: with these transfers no demand goes unmet, but the safety reserve "
+                f"is still short by {p['reserveGapUnits']:g} units.")
+    return "COVERED ONLY IF TRANSFERS ARE APPROVED: they meet demand and keep the safety reserve, with no new order."
+
+
 # ---------------------------------------------------------------- tool bodies
 def resolve_scope(facility: str, product: str) -> dict:
     """Resolve a facility name and product name to IDs within the officer's district.
@@ -96,28 +120,38 @@ def resolve_scope(facility: str, product: str) -> dict:
 
 
 def create_scenario(banihal_delay_days: int = 0, closed_segments: list[str] | None = None,
-                    facility_id: str = "", product_id: str = "", daily_use: float = 0) -> dict:
-    """Branch a what-if scenario. Changes stay in the scenario namespace; live stock is untouched.
+                    facility_id: str = "", product_id: str = "", daily_use: float = 0,
+                    reopen_segments: list[str] | None = None) -> dict:
+    """Branch a what-if from the scenario on the officer's screen. Everything not changed here (delays, closed
+    roads, demand) is kept. For usual conditions, use scenario_id "baseline" instead of creating a scenario.
+    Live stock is untouched.
 
     Args:
-        banihal_delay_days: Extra days of delay on the NH-44 Banihal segment for scheduled deliveries.
-        closed_segments: Road segment IDs to treat as closed, e.g. ["LIDDER"].
+        banihal_delay_days: New delay in days on the NH-44 Banihal segment. 0 keeps the current delay, -1 removes it.
+        closed_segments: Road segment IDs to close in addition to those already closed, e.g. ["LIDDER"].
         facility_id: Facility whose daily use is overridden (optional).
         product_id: Product whose daily use is overridden (optional).
-        daily_use: Overridden daily use in units (optional, 0 means no override).
+        daily_use: New daily use in units (optional, 0 keeps the current value).
+        reopen_segments: Road segment IDs to reopen (optional).
     """
     args = {"banihal_delay_days": banihal_delay_days, "closed_segments": closed_segments or [],
-            "facility_id": facility_id, "product_id": product_id, "daily_use": daily_use}
+            "facility_id": facility_id, "product_id": product_id, "daily_use": daily_use,
+            "reopen_segments": reopen_segments or []}
 
     def body():
-        params = {"name": "Agent scenario", "segmentDelays": {"NH44-BANIHAL": int(banihal_delay_days or 0)},
-                  "closedSegments": list(closed_segments or []), "demandOverrides": {}}
+        base = service.normalize_scenario(_ctx.get().get("scenario"))
+        delays, delay = dict(base["segmentDelays"]), int(banihal_delay_days or 0)
+        if delay:
+            delays["NH44-BANIHAL"] = max(0, delay)
+        closed = (set(base["closedSegments"]) | set(closed_segments or [])) - set(reopen_segments or [])
+        params = {"name": "Agent scenario", "segmentDelays": delays, "closedSegments": sorted(closed),
+                  "demandOverrides": dict(base["demandOverrides"])}
         if facility_id and product_id and daily_use:
             params["demandOverrides"][f"{facility_id}|{product_id}"] = float(daily_use)
         scen = service.normalize_scenario(params)
         _ctx.get()["repo"].put({"pk": f"SCEN#{scen['scenarioId']}", "sk": "META", "params": params,
                                 "createdBy": _ctx.get()["actor"], "createdAt": workflow.now_iso()})
-        return {"scenarioId": scen["scenarioId"], "segmentDelays": scen["segmentDelays"],
+        return {"scenarioId": scen["scenarioId"], "basedOn": base["scenarioId"], "segmentDelays": scen["segmentDelays"],
                 "closedSegments": scen["closedSegments"], "demandOverrides": scen["demandOverrides"],
                 "snapshotId": service.snapshot_id(_ctx.get()["repo"])}
     return _run("create_scenario", args, body)
@@ -137,7 +171,7 @@ def project_stock(scenario_id: str, facility_id: str, product_id: str) -> dict:
         proj, fc, dl, lots = service._project(facility_id, product_id, scen, repo=_ctx.get()["repo"],
                                               with_series=False)
         return {"scenarioId": scen["scenarioId"], "facility": facility_id, "product": product_id,
-                "usableUnits": proj["usable"], "dailyUse": round(fc["dailyUse"], 1),
+                "verdict": _stock_verdict(proj), "usableUnits": proj["usable"], "dailyUse": round(fc["dailyUse"], 1),
                 "forecastMethod": fc["method"], "deliveryInDays": proj["deliveryDays"],
                 "coverDays": proj["coverDays"], "demandBeforeDelivery": proj["demandBeforeDelivery"],
                 "reserve": proj["reserve"], "firstBelowReserveDay": proj["firstBelowReserveDays"],
@@ -163,7 +197,9 @@ def plan_transfers(scenario_id: str, facility_id: str, product_id: str) -> dict:
         scen = _scenario(scenario_id)
         p = service.plan_transfers(_ctx.get()["repo"], scen, facility_id, product_id)
         return {"scenarioId": p["scenarioId"], "snapshotId": p["snapshotId"], "facility": facility_id,
-                "product": product_id, "unit": "each",
+                "product": product_id, "unit": "each", "verdict": _plan_verdict(p),
+                "dailyUse": round(p["before"]["dailyUse"], 1), "safetyReserveUnits": p["before"]["reserve"],
+                "deliveryInDays": p["before"]["deliveryDays"],
                 "neededUnits": p["needUnits"], "demandGapBefore": p["demandGapUnits"],
                 "proposed": [{"from": l["from"], "lot": l["lot"], "units": l["units"],
                               "travelMinutes": l["travelMinutes"]} for l in p["proposed"]],
@@ -296,6 +332,9 @@ def numbers_in(obj, acc=None):
 def verify_numbers(text: str, outputs: list) -> dict:
     """Every quantity the model states must appear in a tool output."""
     import re
+    # models group thousands with thin or no-break spaces ("1 200") and write no-break hyphens
+    text = re.sub(r"(?<![\w.-])\d{1,3}(?:[\u00a0\u2007\u2009\u202f]\d{3})+(?!\d)",
+                  lambda m: re.sub(r"\D", "", m.group(0)), text.replace("\u2011", "-"))
     known = numbers_in(outputs)
     known |= {round(k * 24, 2) for k in list(known)}  # days expressed as hours
     found, unverified = [], []
