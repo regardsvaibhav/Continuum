@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thirty-Two · Continuum India / Director’s cuebook</title>
+<style>
+:root{color-scheme:dark;--line:#263039;--quiet:#9daebc;--hot:#ff8750;--ink:#eff2ef}
+*{box-sizing:border-box}body{background:#0a0f13;color:var(--ink);font:16px/1.5 Inter,"Segoe UI",sans-serif;margin:0 auto;max-width:1680px;padding:0 4vw 30px}button,input{font:inherit;cursor:pointer;accent-color:var(--hot)}
+header,.player,.heading,.controls,.signature{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:23px 0;border-bottom:1px solid var(--line)}.mono,.time,.id,small,aside button span,h3,header,.card{font:12px/1.4 Consolas,monospace;letter-spacing:1.45px;text-transform:uppercase}
+header strong,.signature{letter-spacing:2.6px}.signature svg{width:30px;color:var(--hot)}small,h3,.id{color:var(--quiet)}
+main{display:grid;grid-template-columns:250px 1fr;gap:4vw}
+aside{border-right:1px solid var(--line);padding:29px 23px 0 0}aside h3{margin:0 0 14px 12px}
+button{display:block;color:inherit;border:1px solid var(--line);background:transparent;padding:9px 15px;border-radius:3px}
+aside button{text-align:left;width:100%;padding:10px;border:none;border-left:2px solid transparent;border-radius:0;color:#b4c1c9;font-size:14px;white-space:nowrap}
+aside button span{display:inline-block;color:#7f93a2;font-size:11px;margin-right:14px;letter-spacing:.6px}
+aside button[aria-current=true]{color:#fff;background:#221c1a;border-color:var(--hot)}
+aside button[aria-current=true] span,.time,.card,.accent{color:var(--hot)}
+button:hover{background:#1a252c}article{min-width:0;padding:30px 0}
+.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:22px}
+.heading{align-items:end}h1{font-size:clamp(40px,5.4vw,82px);line-height:1;letter-spacing:-.065em;margin:12px 0 0;font-weight:520}
+.motif{display:grid;grid-template-columns:repeat(8,1fr);gap:6px 5px;margin:0 5px 6px;width:144px}
+.motif i{display:block;width:13px;height:6px;border-radius:5px;border:1px solid var(--hot);transform:rotate(-35deg);opacity:.2}
+.controls{justify-content:flex-start;margin:23px 0 12px;gap:10px}
+#play{background:var(--hot);color:#110f0c;min-width:117px;border:1px solid var(--hot);font-weight:600}#play:hover{background:#ffab78}
+.time{font-size:18px;letter-spacing:0;margin-left:auto;font-variant-numeric:tabular-nums}
+.track{position:relative;height:23px;border:1px solid var(--line);background:#141e24;overflow:hidden}
+.track:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--amount);background:var(--hot)}
+.track b{position:absolute;top:0;bottom:0;width:2px;background:#0a0f13;z-index:1}
+.track input{inset:0;width:100%;height:100%;opacity:0;position:absolute;z-index:2;margin:0}
+.track:focus-within{outline:1px solid white}
+.read{font-size:clamp(24px,2.25vw,40px);line-height:1.27;letter-spacing:-.032em;max-width:1070px;margin:12px 0 26px}
+.read span{color:#84959f;cursor:pointer}.read span.on{color:var(--ink)}.read span:hover{color:var(--hot)}
+.notes{display:grid;grid-template-columns:1.8fr 1fr;gap:3vw;border-top:1px solid var(--line);padding-top:6px}.notes p{color:#c6d1d7;font-size:16px;max-width:70ch;margin:9px 0}.card{font-size:14px;letter-spacing:1.1px}.foot{margin-top:20px}
+@media(max-width:910px){main{display:block}aside{white-space:nowrap;overflow:auto;border:none;border-bottom:1px solid var(--line);padding:12px 0}aside h3,header small,.motif,.foot{display:none}aside button{display:inline-block;width:auto}.notes{grid-template-columns:1fr}.time{font-size:15px}.controls button{padding:8px}.controls{gap:5px}article{padding-top:20px}}
+</style>
+</head>
+<body>
+<header><div class="signature"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="18" r="13"/><ellipse cx="18" cy="18" rx="18" ry="6" transform="rotate(-33 18 18)"/></svg><strong>Continuum</strong><span class="accent">India</span></div><small>Launch film &nbsp; / &nbsp; Director’s cuebook &nbsp; / &nbsp; 24 FPS</small></header>
+<main>
+<aside id="chapters"><h3>Shot index</h3></aside>
+<article>
+<div class="hero">
+<div class="heading"><div><div class="id">Thirty-Two &nbsp; / &nbsp; <span id="idx"></span></div><h1 id="title"></h1></div><div class="motif" aria-hidden="true"></div></div>
+<audio id="music" preload="auto" src="Thirty-Two.mp3"></audio>
+<div class="controls"><button id="play">Play score</button><button id="prev" aria-label="Previous cue">←</button><button id="next" aria-label="Next cue">→</button><div class="time"><span id="now">00:00</span><small> / 03:00</small></div></div>
+<div class="track"><input type="range" aria-label="Film position" min="0" max="180" step="0.01" value="0"></div>
+</div>
+<div class="mono">Voiceover &nbsp; <small id="span"></small></div>
+<div class="read" id="vo"></div>
+<div class="card" id="card"></div>
+<div class="notes"><div><h3>Camera &amp; edit</h3><p id="camera"></p></div><div><h3>Score &amp; sound</h3><p id="sound"></p></div></div>
+<div class="foot"><small>Space &nbsp; play / pause &nbsp; · &nbsp; ← → &nbsp; chapters &nbsp; · &nbsp; Select a line to rehearse &nbsp; · &nbsp; Instrumental audio</small></div>
+</article>
+</main>
+<script>
+const scenes=/*CUES*/;
+const $=x=>document.querySelector(x), music=$('#music'), slider=$('input');
+let current=-1;
+const fmt=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.floor(v%60)).padStart(2,'0');
+const jump=t=>{music.currentTime=t;draw(t)};
+const step=by=>jump(scenes[Math.max(0,Math.min(scenes.length-1,current+by))].start);
+const tabs=scenes.map((s,i)=>{
+ const b=document.createElement('button');b.innerHTML='<span>'+fmt(s.start)+'</span>'+s.name;b.onclick=()=>jump(s.start);$('#chapters').append(b);
+ const mark=document.createElement('b');mark.style.left=(s.start/1.8)+'%';$('.track').append(mark);return b;
+});
+for(let i=0;i<32;i++) $('.motif').append(document.createElement('i'));
+function draw(t){
+ const index=scenes.findLastIndex(s=>s.start<=t),s=scenes[index];
+ if(index!==current){
+ current=index;tabs.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
+ if(innerWidth<=910)$('#chapters').scrollLeft=tabs[index].offsetLeft-30;
+ $('#title').textContent=s.name;$('#idx').textContent=String(index+1).padStart(2,'0')+' OF '+scenes.length;
+ $('#span').textContent=fmt(s.start)+' – '+fmt(s.end);$('#vo').replaceChildren();
+ s.lines.forEach(([a,b,words])=>{const l=document.createElement('span');l.textContent=words+' ';l.onclick=()=>jump(a);$('#vo').append(l)});
+ $('#card').textContent=s.card;$('#camera').textContent=s.image;$('#sound').textContent=s.sound;
+ }
+ $('#now').textContent=fmt(Math.min(180,t));slider.value=t;$('.track').style.setProperty('--amount',t/1.8+'%');
+ const line=Math.max(0,s.lines.findLastIndex(([a])=>a<=t));
+ Array.from($('#vo').children).forEach((el,i)=>el.classList.toggle('on',i===line));
+ Array.from($('.motif').children).forEach((el,i)=>el.style.opacity=i/32<(t-s.start)/(s.end-s.start)||t===0?1:.2);
+}
+function toggle(){if(music.paused){if(music.ended)jump(0);music.play().catch(()=>$('#play').textContent='Audio error')}else music.pause()}
+music.onplay=()=>$('#play').textContent='Pause';music.onpause=()=>$('#play').textContent='Play score';
+music.ontimeupdate=()=>draw(music.currentTime);music.onended=()=>draw(180);
+$('#play').onclick=toggle;$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+slider.oninput=()=>jump(Number(slider.value));
+document.onkeydown=e=>{
+ if(e.target===slider)return;
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight')step(1);
+ if(e.key==='ArrowLeft')step(-1);
+};
+draw(0);
+</script>
+</body></html>

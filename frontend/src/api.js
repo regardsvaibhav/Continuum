@@ -67,7 +67,6 @@ export const api = {
   dispatch: (id) => call('POST', `/transfers/${id}/dispatch`),
   receive: (id, accepted) => call('POST', `/transfers/${id}/receive`, { accepted }),
   audit: () => call('GET', '/audit'),
-  reset: () => call('POST', '/admin/reset'),
   ask: (question, scenario, facility, product, history) =>
     call('POST', '', { question, scenario, facility, product, history }, 'agent'),
 }

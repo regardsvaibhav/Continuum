@@ -247,6 +247,7 @@ def get_position(facility_id: str, product_id: str) -> dict:
         product_id: Product ID, e.g. "AMX500".
     """
     def body():
+        _scope_check(facility_id)
         return service.get_position(_ctx.get()["repo"], facility_id, product_id)
     return _run("get_position", {"facility_id": facility_id, "product_id": product_id}, body)
 

@@ -1,0 +1,22 @@
+{
+  "snapshot": "2026-12-08",
+  "source": "Local Government Directory, Government of India, Ministry of Panchayati Raj. State and district identifiers and English names only.",
+  "catalog": "https://data.gov.in/resource/local-government-directory-lgd-districts",
+  "license": "https://www.data.gov.in/government-open-data-license-india",
+  "mirror": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/districts.2026-12-08.1af15ee053a35951.parquet",
+  "mirrorSha256": "8edd1bf95e5bfeec468c23075cc60360cab2b55d955a60e2e330462cfe84b97f",
+  "centerSource": "https://github.com/ramSeraph/indian_admin_boundaries/releases/download/districts/LGD_Districts.parquet",
+  "centerSha256": "3482b2d53e42a62b80fa36b156995ddee8a33e6c73c8c2b2764084234967571a",
+  "centerAttribution": "District geography courtesy of Survey of India, DataMeet, and ramSeraph. Approximate visualization points derived from the longest mid-latitude exterior chord of the component with largest bounding box, matched on both LGD codes. Additional display anchors below are fictional. Do not use for navigation.",
+  "checksums": {
+    "lgd_20261208.csv": "43eb0b8448ea972422c4ed53daebd35dae89a5cded021cd30da270d56eac9d66",
+    "centers.csv": "a2c2b3f24dc2518231f9a432d7ae36b63a3c02e36b6c3c4a70632d1ebb004ad1"
+  },
+  "syntheticAnchors": {
+    "766": [24.67,81.9], "784": [24.27,80.75], "785": [21.6,78.52], "786": [27.4,93.8],
+    "787": [27.3,92.78], "788": [25.68,94.67], "789": [24.4,71.6], "790": [15.7,79.27],
+    "791": [17.27,81.62], "792": [29.1,75.96], "793": [15.15,74.1], "794": [28.81,77.1],
+    "795": [28.65,77.23], "796": [28.71,77.18], "797": [34.28,77.05], "798": [33.27,78.3],
+    "799": [34.57,77.63], "800": [33.46,76.9], "801": [34.42,75.75], "802": [34.24,76.15]
+  }
+}

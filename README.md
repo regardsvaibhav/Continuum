@@ -1,5 +1,13 @@
 # Continuum
 
+**[Open Continuum India](https://d13hnuwq6v4r9u.cloudfront.net/) · [Pilot guide](docs/INDIA.md) · [Synthetic data](backend/continuum/synthetic/README.md)**
+
+The default app is a nationwide medical supply simulation. The compact release covers 790 districts, 2,370 service sites, six products and 90 days. It uses GLM 5 on Amazon Bedrock for tool selection and translation, and Amazon Chronos-3 for probabilistic forecasting. All operational records are fictional. Only synthetic scenarios belong in this workspace.
+
+Use the isolated CloudFormation deployment in the pilot guide for the national app. The earlier district demo and CDK instructions below are historical. Its Lambda routes are disabled in the current source and its web interface is available only through the development build with `?legacy`.
+
+## Original district demonstration
+
 **Winter medical supply planning for a district supply officer, built on AWS.**
 
 A hospital in Kashmir has ten days of stock at its usual rate of use. A rise in respiratory illness cuts that

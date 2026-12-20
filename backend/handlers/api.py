@@ -165,13 +165,9 @@ def audit(ctx):
     return {"events": ctx["repo"].query("AUDIT", newest_first=True, limit=int(ctx["qs"].get("limit", 60)))}
 
 
-@route("POST", "/admin/reset")
-def reset(ctx):
-    workflow.reset(ctx["repo"])
-    return {"ok": True, "snapshotId": service.snapshot_id(ctx["repo"])}
-
-
 def handler(event, context=None):
+    if os.getenv("AWS_LAMBDA_FUNCTION_NAME") or os.getenv("CONTINUUM_LOCAL") != "1":
+        return _json(403, {"error": "legacy_disabled"})
     http = (event.get("requestContext") or {}).get("http") or {}
     method = http.get("method") or event.get("httpMethod") or "GET"
     path = event.get("rawPath") or event.get("path") or "/"
@@ -188,6 +184,8 @@ def handler(event, context=None):
     except json.JSONDecodeError:
         return _json(400, {"error": "bad_json"})
     repo = get_repo()
+    if repo.kind != "local":
+        return _json(403, {"error": "local_only"})
     if repo.get("META", "SNAPSHOT") is None:
         workflow.reset(repo)
     for m, rx, fn in ROUTES:

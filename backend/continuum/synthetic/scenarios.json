@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "author": "Continuum synthetic-data sub-agent",
+  "model": "Codex",
+  "seed": 42,
+  "clock": "2026-12-18T08:00:00+05:30",
+  "instructions": "Design fictional supply incidents and independent demand evidence with linked objects, dates, exceptions and conservation tests. Never include patient records, observed operations or clinical advice.",
+  "scenarios": [
+    {
+      "scenarioId": "odisha-cyclone", "title": "Odisha coastal cyclone", "stateCodes": ["36","21"],
+      "summary": "Follow a cold shipment from Hyderabad through Bhubaneswar. Reconcile split receipts, a sensor gap and a recall.",
+      "ownerId": "QA-21", "status": "OPEN", "targetIds": ["B-OD-20261213", "HUB-21", "STORE-369", "STORE-355", "FAC-369-001"]
+    },
+    {
+      "scenarioId": "snow-07", "title": "Himalayan snowfall", "stateCodes": ["1","37"],
+      "summary": "Snow delays the shipment. A separate respiratory surge increases demand. Protect each donor's own reserve.",
+      "ownerId": "OPS-1", "status": "OPEN", "targetIds": ["HUB-1","STORE-1","FAC-1-001"]
+    },
+    {
+      "scenarioId": "assam-flood", "title": "Assam bridge closure", "stateCodes": ["18"],
+      "summary": "A closed bridge delays deliveries. A separate four-day service change redirects clinic demand to a referral hospital.",
+      "ownerId": "OPS-18", "status": "OPEN", "targetIds": ["HUB-18","STORE-618","FAC-618-001"]
+    },
+    {
+      "scenarioId": "western-interruption", "title": "Western supplier interruption", "stateCodes": ["24","27","8"],
+      "summary": "Three jurisdictions compete for one limited batch after supplier downtime. Compare transport costs and protected demand.",
+      "ownerId": "PROC-24", "status": "OPEN", "targetIds": ["SUP-002", "DEPOT-west","HUB-24","HUB-27","HUB-8"]
+    },
+    {
+      "scenarioId": "island-resupply", "title": "Missed island sailing", "stateCodes": ["31","35"],
+      "summary": "The inbound sailing is cancelled. Compare air capacity and local redistribution ahead of the next departure.",
+      "ownerId": "OPS-35", "status": "OPEN", "targetIds": ["HUB-31","HUB-35"]
+    },
+    {
+      "scenarioId": "heat-telemetry", "title": "Refrigeration loss", "stateCodes": ["8","24"],
+      "summary": "A telemetry gap during a heat event requires tracing affected packages and opening a quality hold.",
+      "ownerId": "QA-8", "status": "OPEN", "targetIds": ["HUB-8","HUB-24"]
+    },
+    {
+      "scenarioId": "notice-correction", "title": "Corrected service notice", "stateCodes": ["18"],
+      "summary": "A revised bulletin supersedes an earlier notice. Exclude duplicated messages and information arriving after the cutoff.",
+      "ownerId": "DATA-18", "status": "OPEN", "targetIds": ["FAC-618-001"]
+    }
+  ]
+}

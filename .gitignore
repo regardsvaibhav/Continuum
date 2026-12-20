@@ -9,3 +9,4 @@ infra/build/
 backend/.localdb.json
 .env
 *.log
+~$*.docx

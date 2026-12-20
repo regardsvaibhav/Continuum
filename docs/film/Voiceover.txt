@@ -1,0 +1,29 @@
+Thirty-two capsules. Remember that number. Now look at the size of this.
+
+We built a digital twin of India’s medical supply chain. Seven hundred and ninety districts. Two thousand three hundred and seventy facilities. One connected network.
+
+Now put a cyclone off the coast of Odisha. In Puri, a hospital is out of amoxicillin. Where can we get more, and how fast?
+
+Cut one road. Watch which facility loses its route. That’s the power of the ontology. Pick a stock position. Follow it to the batch, the product, the hospital.
+
+We can trace the numbers back to the source. Because a hospital reporting zero is different from a hospital going silent.
+
+Now ask Continuum. “What if the shipment slips seven days? Find a route. Give me a plan.” Our agent follows the links it’s allowed to see and shows its work.
+
+One scheduled day plus seven. Eight days to resupply. At current demand, that leaves us four thousand three hundred and thirty-six capsules short. Then the agent finds stock across town.
+
+Three facilities compete for the same supply. Continuum protects the donor’s reserve and expected use. Move fifty-one hundred. Request another thirty-six.
+
+Now change the question. What if an outreach drive lifts demand forty percent for four days? Tell the agent in plain English. GLM Five translates that into dates and a demand shift.
+
+Amazon Chronos Three gives us two demand curves. For the week, that’s seven hundred and sixty-nine more capsules. The agent reads the forecast. You choose the curve.
+
+Across the network, an insulin shipment splits. One sensor stops reporting. Trace every handoff. Keep fifteen hundred units on hold. If necessary, recall the batch.
+
+We built the tools to change how the network works. Define an object. Write a reserve rule. A second person reviews the change. Every version leaves a trail.
+
+Back in Puri, the planner submits. A reviewer approves. Dispatch takes over. The truck needs eighty-four minutes. What happens before it arrives?
+
+Thirty-two. That’s the demand we still can’t meet. You can refill a shelf. You can’t rewind the clock.
+
+Continuum. See the gap while there’s still time.

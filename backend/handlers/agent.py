@@ -210,6 +210,8 @@ def _fallback(repo, scen, facility, product, reason):
 
 def run(question: str, scenario_params, facility: str, product: str, actor: str, history=None):
     repo = get_repo()
+    if repo.kind != "local":
+        raise service.ApiError(403, "legacy_disabled", "Use the national planner.")
     if repo.get("META", "SNAPSHOT") is None:
         from continuum import workflow
         workflow.reset(repo)
@@ -249,6 +251,8 @@ def run(question: str, scenario_params, facility: str, product: str, actor: str,
 
 def handler(event, context=None):
     """Lambda Function URL handler."""
+    if os.getenv("AWS_LAMBDA_FUNCTION_NAME") or os.getenv("CONTINUUM_LOCAL") != "1":
+        return {"statusCode": 403, "body": json.dumps({"error":"legacy_disabled"})}
     method = ((event.get("requestContext") or {}).get("http") or {}).get("method", "POST")
     cors = {"content-type": "application/json"}
     if method == "OPTIONS":

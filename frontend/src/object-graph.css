@@ -1,0 +1,309 @@
+.ontologyGraph {
+  container: graph / inline-size;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.ontologyGraph header,
+.graphInfo,
+.graphInfo > span,
+.graphTrail,
+.graphTrail button,
+.graphInfo button,
+.graphChips button,
+.ontologyGraph .typeTile,
+.graphArm button,
+.graphArm,
+.graphIcon,
+.graphRelation,
+.graphChips,
+.graphValue {
+  display: flex;
+  align-items: center;
+}
+.ontologyGraph header {
+  padding: 16px 18px;
+  justify-content: space-between;
+  gap: 12px;
+}
+.console .workArea .ontologyGraph select {
+  max-width: min(200px, 46%);
+  padding: 7px 9px;
+  margin: 0;
+}
+.ontologyGraph button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  color: var(--accent);
+  gap: 6px;
+}
+.ontologyGraph button:disabled {
+  color: var(--ink);
+  cursor: default;
+}
+.ontologyGraph button:not(:disabled):hover {
+  color: #0b469e;
+}
+.ontologyGraph .graphTrail {
+  height: 36px;
+  border-block: 1px solid var(--line);
+  padding: 0 16px;
+  gap: 10px;
+  color: #6c7c90;
+  background: #f9fbfd;
+  overflow-x: auto;
+}
+.graphTrail button:first-child {
+  padding: 4px;
+}
+.graphTrail button:first-child:disabled {
+  opacity: 0.4;
+}
+.ontologyGraph .graphStage {
+  min-height: var(--graphHeight);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(20%, 154px) minmax(0, 1fr);
+  align-items: center;
+  background-color: #f3f6fa;
+  background-image: radial-gradient(#c9d6e4 0.85px, transparent 0.85px);
+  background-size: 16px 16px;
+  background-position: center;
+  color: #17293e;
+  padding: 14px 20px;
+}
+.ontologyGraph .typeTile {
+  background: white;
+  box-shadow: 0 1px 3px #2b476915;
+  border: 1px solid #cbd7e3;
+  border-radius: 6px;
+  min-height: 42px;
+  padding: 6px 9px;
+  gap: 8px;
+  color: #243853;
+  font-weight: 560;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  text-align: left;
+}
+.ontologyGraph .typeTile.focalType {
+  flex-direction: column;
+  padding: 12px 5px;
+  gap: 4px;
+  border-color: #4282d9;
+  box-shadow:
+    0 0 0 3px #e3eeff,
+    0 3px 8px #1a3a6020;
+  z-index: 1;
+  text-align: center;
+  font-size: 14px;
+}
+.ontologyGraph .focalType small {
+  font-size: 11px;
+}
+.ontologyGraph .typeTile strong {
+  font-weight: 610;
+}
+.ontologyGraph .graphArm {
+  flex-direction: column;
+  position: relative;
+  justify-content: center;
+  height: var(--graphHeight);
+}
+.ontologyGraph .graphArm > svg {
+  position: absolute;
+  inset: 0;
+  stroke: #92adc9;
+  stroke-width: 1.2;
+}
+.ontologyGraph .graphArm button {
+  position: relative;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+  min-height: 68px;
+}
+.ontologyGraph .graphArm button:hover .typeTile {
+  border-color: #619add;
+  box-shadow: 0 0 0 3px #e0ecfb;
+}
+.ontologyGraph .graphArm button:hover .graphRelation {
+  color: #165cb8;
+}
+.ontologyGraph .graphIcon {
+  width: 26px;
+  height: 26px;
+  justify-content: center;
+  border-radius: 5px;
+  flex-shrink: 0;
+  color: #1854ae;
+  background: #e4efff;
+}
+.ontologyGraph .graphIcon.area {
+  background: #e1f6f4;
+  color: #137976;
+}
+.ontologyGraph .graphIcon.work {
+  background: #efeaff;
+  color: #7252b3;
+}
+.ontologyGraph .graphIcon.signal {
+  background: #fff1dd;
+  color: #b4640b;
+}
+.ontologyGraph .graphIcon.flow {
+  background: #e1f1fc;
+  color: #11709c;
+}
+.ontologyGraph .graphArm .typeTile {
+  width: 50%;
+  max-width: 186px;
+}
+.ontologyGraph .graphRelation {
+  background: #f3f6fa;
+  color: #4c6178;
+  font-size: 11px;
+  line-height: 1.25;
+  gap: 4px;
+  flex-direction: column;
+  padding: 2px 5px;
+  margin-inline: auto;
+  position: relative;
+}
+.ontologyGraph .graphRelation svg {
+  position: absolute;
+  right: -14px;
+  top: calc(50% - 7px);
+  background: #f3f6fa;
+}
+.ontologyGraph .outgoing .graphRelation {
+  margin-right: 18px;
+}
+.ontologyGraph .incoming .graphRelation {
+  margin-left: 6px;
+}
+.ontologyGraph .graphRelation b {
+  color: #647992;
+  font: 10px var(--mono);
+}
+.ontologyGraph .graphProps {
+  border-top: 1px solid var(--line);
+  padding: 16px 18px;
+}
+.ontologyGraph .graphInfo {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.ontologyGraph .graphInfo > span {
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 530;
+}
+.ontologyGraph .graphInfo > span + span {
+  font-weight: 420;
+  color: var(--muted);
+}
+.ontologyGraph .graphInfo button {
+  margin-left: auto;
+}
+.ontologyGraph .graphChips {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-block: 13px;
+}
+.ontologyGraph .graphChips button {
+  border-radius: 4px;
+  border: 1px solid #dce3eb;
+  color: #42536b;
+  padding: 5px 7px;
+  font: 11.5px var(--mono);
+}
+.ontologyGraph .graphChips button[aria-pressed='true'] {
+  border-color: #a7c5eb;
+  color: #185abc;
+  background: #eff6ff;
+}
+.ontologyGraph .graphValue {
+  background: #f5f7fa;
+  border-radius: 4px;
+  padding: 9px 11px;
+  gap: 10px 16px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+}
+.ontologyGraph .graphValue code {
+  color: #415675;
+}
+@container graph (width < 710px) {
+  .ontologyGraph .graphStage {
+    padding: 16px 14px;
+  }
+  .ontologyGraph .graphArm .typeTile {
+    width: 48%;
+    padding: 5px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .ontologyGraph .graphArm .graphIcon {
+    display: none;
+  }
+  .ontologyGraph .graphRelation {
+    font-size: 10px;
+  }
+}
+@container graph (width < 530px) {
+  .ontologyGraph .graphStage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .ontologyGraph .graphStage .typeTile.focalType {
+    order: -1;
+    flex-direction: row;
+    gap: 9px;
+    padding: 10px;
+  }
+  .ontologyGraph .graphArm {
+    height: auto;
+    gap: 8px;
+  }
+  .ontologyGraph .graphArm:empty,
+  .ontologyGraph .graphArm > svg {
+    display: none;
+  }
+  .ontologyGraph .graphArm button {
+    min-height: 42px;
+    border-radius: 5px;
+    background: #ffffffb0;
+    gap: 0;
+  }
+  .ontologyGraph .graphArm .graphIcon {
+    display: flex;
+  }
+  .ontologyGraph .graphArm .typeTile {
+    width: 49%;
+    font-size: 12px;
+  }
+  .ontologyGraph .graphRelation {
+    font-size: 11px;
+    margin: auto !important;
+    background: none;
+  }
+  .ontologyGraph .graphRelation svg {
+    background: none;
+  }
+  .ontologyGraph .graphInfo {
+    gap: 9px;
+  }
+  .ontologyGraph .graphInfo button {
+    margin: 0;
+  }
+  .ontologyGraph .graphProps {
+    padding: 14px;
+  }
+}

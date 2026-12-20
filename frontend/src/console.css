@@ -1,0 +1,1111 @@
+/* Auth screens inherit none of these rules. */
+.ci.console {
+  --ink: #182433;
+  --muted: #5c6b7e;
+  --line: #dce2e9;
+  --accent: #155dcc;
+  --nav: #172434;
+  --side: 76px;
+  --top: 52px;
+  --agent: clamp(340px, 26vw, 394px);
+  --sans: 'Inter Variable', 'Segoe UI', sans-serif;
+  --pad: clamp(16px, 1.7vw, 30px);
+  font: 13px/1.48 var(--sans);
+  color: var(--ink);
+  background: #f3f5f8;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  grid-template-rows: var(--top) minmax(0, 1fr);
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+}
+.ci.console.withAgent:not(.agentPage) {
+  grid-template-columns: var(--side) minmax(0, 1fr) var(--agent);
+}
+.console :where(button) {
+  cursor: pointer;
+}
+.console button:focus-visible,
+.console summary:focus-visible {
+  outline: 2px solid #498df6;
+  outline-offset: -2px;
+}
+.console :is(svg, button, kbd) {
+  flex-shrink: 0;
+}
+.console .plainBtn,
+.console .appRail button,
+.console .commandBar button,
+.console .viewGroup button,
+.console .eventDock > header button,
+.console .incidentRow,
+.console .jumpList button {
+  appearance: none;
+  border: 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 530;
+}
+.console .plainBtn {
+  width: 30px;
+  height: 30px;
+  color: #526378;
+}
+.console .plainBtn:hover,
+.console .commandBar .plainBtn:hover {
+  background: #eef2f6;
+  color: var(--ink);
+}
+.console .appRail {
+  display: flex;
+  position: relative;
+  inset: auto;
+  grid-area: 1/1/-1/2;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  background: #162333;
+  color: #bcc9d8;
+  overflow: visible;
+  z-index: 11;
+}
+.console .appRail .homeMark {
+  height: var(--top);
+  color: white;
+  border-radius: 0;
+}
+.console .appRail .homeMark:hover {
+  background: #21334b;
+}
+.console .appRail nav {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 3px;
+  overflow-y: auto;
+  padding: 10px 5px;
+  scrollbar-width: none;
+}
+.console .appRail nav::-webkit-scrollbar {
+  display: none;
+}
+.console .appRail nav button {
+  height: clamp(44px, 6.35dvh, 58px);
+  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  font-size: 10px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 480;
+}
+.console .appRail nav button:hover,
+.console .profileSlot button:hover {
+  background: #25364b;
+  color: #fff;
+}
+.console .appRail nav button[aria-current] {
+  background: #264369;
+  color: #eff7ff;
+  font-weight: 580;
+}
+.console .appRail nav button[aria-current] svg {
+  color: #97c8ff;
+}
+.console .appRail nav button[aria-current]::before {
+  content: '';
+  position: absolute;
+  top: 18%;
+  bottom: 18%;
+  left: -5px;
+  width: 3px;
+  background: #68adff;
+  border-radius: 0 3px 3px 0;
+}
+.console .railBreak::before {
+  content: '';
+  height: 1px;
+  display: block;
+  background: #344355;
+  margin: 7px 11px 10px;
+}
+.console .profileSlot {
+  padding: 7px 0;
+  display: grid;
+  place-items: center;
+  border-top: 1px solid #304055;
+}
+.console .profileSlot button {
+  width: 40px;
+  height: 35px;
+}
+.console .commandBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  grid-area: 1/2/2/-1;
+  min-width: 0;
+  padding: 0 var(--pad);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  white-space: nowrap;
+  position: relative;
+}
+.console .brandText {
+  font-weight: 675;
+  font-size: 16px;
+  letter-spacing: -0.035em;
+}
+.console .headerCrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #445268;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.console .headerCrumb svg {
+  color: #98a5b7;
+}
+.console .flagIn {
+  width: 18px;
+  height: 12px;
+  display: block;
+  background: linear-gradient(to bottom, #ec8936 33%, #fff 33% 67%, #25904a 67%);
+  box-shadow: 0 0 0 1px #17243412;
+  border-radius: 2px;
+  position: relative;
+}
+.console .flagIn::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 4px;
+  width: 2px;
+  height: 2px;
+  border: 1px solid #314686;
+  border-radius: 50%;
+}
+.console .commandBar .searchLaunch {
+  position: absolute;
+  left: 49%;
+  transform: translateX(-50%);
+  width: clamp(220px, 21vw, 330px);
+  background: #f6f8fa;
+  height: 30px;
+  border: 1px solid #dde3ea;
+  padding: 0 8px 0 10px;
+  color: #66768a;
+  font-weight: 420;
+}
+.console .commandBar .searchLaunch:hover {
+  background: #f2f6fc;
+  border-color: #bdcbdd;
+}
+.console kbd {
+  margin-left: auto;
+  background: #fff;
+  color: #677486;
+  font: 10px var(--sans);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+.console .commandRight {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-left: auto;
+}
+.console .simStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #495a70;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.console .simStatus i,
+.console .openEvent i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0e9b75;
+}
+.console .simStatus i {
+  box-shadow: 0 0 0 3px #e0f6ef;
+}
+.console .commandBar .agentToggle {
+  border: 1px solid #d5deea;
+  height: 30px;
+  padding: 0 9px;
+  gap: 6px;
+}
+.console .commandBar .agentToggle[aria-pressed='true'],
+.console .commandBar .agentToggle:hover {
+  background: #edf4ff;
+  color: #1359c5;
+  border-color: #c3d9f9;
+}
+.console .commandBar .userTag {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e3ebfb;
+  color: #30578b;
+  font-size: 11px;
+  font-weight: 650;
+}
+.console .commandBar .mobileNav,
+.console .dockScrim {
+  display: none;
+}
+.console .uiScrim,
+.console .dockScrim {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 10;
+  background: transparent;
+}
+.console .accountMenu {
+  position: fixed;
+  z-index: 13;
+  top: calc(var(--top) - 3px);
+  right: 16px;
+  min-width: 208px;
+  background: white;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  box-shadow: 0 10px 24px #1f3a5a24;
+}
+.console .accountMenu strong {
+  text-transform: capitalize;
+}
+.console .accountMenu small {
+  margin-bottom: 14px;
+}
+.console .accountMenu .plainBtn {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 7px;
+}
+.console .jumpDialog {
+  width: min(540px, 94vw);
+  margin: 12dvh auto auto;
+  padding: 0;
+  border: 1px solid #c5d1df;
+  border-radius: 10px;
+  color: var(--ink);
+  box-shadow: 0 20px 80px #061a3940;
+}
+.console .jumpDialog::backdrop {
+  background: #16263852;
+  backdrop-filter: blur(2px);
+}
+.console .jumpHeader,
+.console .jumpDialog footer {
+  display: flex;
+  align-items: center;
+  padding: 9px 13px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.console .jumpHeader input:not([type]) {
+  border: none;
+  outline: 0;
+  margin: 0;
+  font: 14px var(--sans);
+}
+.console .jumpList {
+  max-height: 55dvh;
+  overflow: auto;
+  padding: 6px;
+}
+.console .jumpList button {
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  font-size: 13px;
+  gap: 12px;
+  justify-content: flex-start;
+}
+.console .jumpList button small {
+  margin-left: auto;
+  font-size: 11px;
+}
+.console .jumpList button:hover,
+.console .jumpList .selected {
+  background: #edf4fd;
+  color: var(--accent);
+}
+.console .jumpDialog footer {
+  font-size: 11px;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  background: #f9fafb;
+}
+.console .workArea {
+  grid-area: 2/2/-1/3;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  container: workspace / inline-size;
+}
+.console .agentHost {
+  grid-area: 2/3/-1/4;
+  border-left: 1px solid #cfd8e3;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+  z-index: 4;
+}
+.console .agentHost[hidden] {
+  display: none;
+}
+.console.agentPage {
+  grid-template-rows: var(--top) auto minmax(0, 1fr);
+}
+.console.agentPage .workArea {
+  grid-area: 2/2/3/-1;
+  max-height: 30dvh;
+  background: white;
+}
+.console.agentPage .workArea .desk {
+  padding: 0;
+  gap: 0;
+  max-width: none;
+}
+.console.agentPage .sectionhead {
+  display: none;
+}
+.console.agentPage .agentHost {
+  display: block;
+  grid-area: 3/2/-1/-1;
+  border: 0;
+}
+.console .desk {
+  max-width: 1580px;
+  padding: 22px var(--pad) 36px;
+  gap: 16px;
+  align-content: start;
+  min-height: 100%;
+}
+.console .desk h1 {
+  margin: 0;
+  color: #152337;
+  font-size: 23px;
+  font-weight: 630;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+.console .sectionhead {
+  justify-content: flex-start;
+  gap: 15px;
+  align-items: baseline;
+}
+.console .workArea .pane {
+  border-radius: 6px;
+  box-shadow: 0 1px 1px #17376506;
+  padding: 18px;
+}
+.console .workArea h2 {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  font-weight: 625;
+}
+.console .workArea .pane > header {
+  margin-bottom: 0;
+  padding-bottom: 15px;
+}
+.console .workArea h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 11px;
+}
+.console .workArea .act,
+.console .workArea .tokens button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 545;
+  padding: 6px 11px;
+  line-height: 1.4;
+}
+.console .workArea .act:not(.quiet) {
+  background: var(--accent);
+}
+.console .workArea .act.quiet {
+  color: #314762;
+  box-shadow: 0 1px 2px #223e5d09;
+}
+.console .workArea .tokens button[aria-pressed='true'] {
+  background: #edf4ff;
+  color: #155dcc;
+  border-color: #a7c7ef;
+}
+.console .workArea .act:disabled {
+  cursor: not-allowed;
+}
+.console .workArea .act:enabled:hover {
+  filter: none;
+  background: #124ea6;
+  color: #fff;
+}
+.console .workArea .act.quiet:enabled:hover {
+  color: #164e9e;
+  background: #eef4fe;
+  border-color: #b5cbe9;
+}
+.console .workArea :is(input:not([type='checkbox'], [type='range']), select, textarea) {
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.console .workArea table {
+  font-size: 12.5px;
+}
+.console .workArea th {
+  font: 550 11.5px var(--sans);
+  color: #506074;
+  background: #f4f6f9;
+  white-space: nowrap;
+}
+.console .workArea td {
+  color: #2b3b50;
+  max-width: 360px;
+  overflow-wrap: anywhere;
+}
+.console .workArea td .act {
+  max-width: 100%;
+}
+.console .workArea td,
+.console .workArea th {
+  border-color: #e6eaf0;
+  padding: 10px;
+}
+.console .workArea .hscroll {
+  scrollbar-width: thin;
+}
+.console .workArea .facts {
+  font-size: 12px;
+  gap: 11px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+}
+.console .workArea .facts dd {
+  font-weight: 525;
+}
+.console .workArea .scenarioLine {
+  background: #f6f9fd;
+  gap: 12px;
+  border-color: #d5e1f0;
+  font-size: 12px;
+}
+.console .workArea .scenarioLine input[type='range'] {
+  accent-color: var(--accent);
+}
+.console .workArea .networkHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.console .networkCounts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #5c6b7e;
+  margin-top: 4px;
+}
+.console .networkCounts i {
+  width: 3px;
+  height: 3px;
+  border-radius: 100%;
+  background: #a3b1c3;
+}
+.console .viewGroup,
+.console .switcher {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.console .switcher {
+  gap: 2px;
+  background: #edf1f5;
+  border-radius: 6px;
+  padding: 3px;
+}
+.console .switcher button {
+  padding: 0 11px;
+  gap: 6px;
+  height: 27px;
+  font-size: 12px;
+  color: #53657a;
+}
+.console .switcher button[aria-pressed='true'] {
+  background: white;
+  color: #152a46;
+  box-shadow: 0 1px 3px #21365327;
+}
+.console .viewGroup button:hover {
+  color: #125bb8;
+}
+.console .viewGroup .scenarioTrigger {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #cfd8e3;
+  color: #304158;
+  background: white;
+  box-shadow: 0 1px 2px #1c304811;
+}
+.console .scenarioTrigger b {
+  font-size: 11px;
+  font-weight: 560;
+  color: #905315;
+  background: #fff1d8;
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+.console .scenarioTrigger[aria-expanded='true'] {
+  border-color: #8ab5ea;
+}
+.console .workArea .picks {
+  display: grid;
+  grid-template-columns: 0.85fr 0.87fr 1.52fr 1.4fr;
+  background: white;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.console .workArea .picks label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  position: relative;
+  min-width: 0;
+  color: #50627b;
+  cursor: pointer;
+  padding: 0 14px;
+}
+.console .picks label + label::before {
+  content: '';
+  width: 1px;
+  position: absolute;
+  left: 0;
+  height: 19px;
+  background: #dce2e9;
+}
+.console .picks label span {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #253851;
+  font-weight: 500;
+}
+.console .picks label:focus-within {
+  outline: 2px solid #4186df;
+  outline-offset: -2px;
+  border-radius: 3px;
+}
+.console .picks label:hover {
+  background: #f5f8fc;
+}
+.console .picks label svg:last-of-type {
+  margin-left: auto;
+}
+.console .picks label select {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+.console .workArea .loadingbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+}
+.console .workArea .notice {
+  overflow-wrap: anywhere;
+}
+.console .workArea .notice input[type='checkbox'] {
+  vertical-align: middle;
+  accent-color: var(--accent);
+}
+.console .atlasPage {
+  background: white;
+}
+.console .atlasPage .desk {
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  height: 100%;
+}
+.console .atlasPage .desk > * {
+  flex-shrink: 0;
+}
+.console .atlasPage .networkHeading {
+  padding: 16px var(--pad) 14px;
+}
+.console .atlasPage .picks,
+.console.agentPage .picks {
+  border-radius: 0;
+  border-inline: 0;
+  padding-inline: calc(var(--pad) - 14px);
+}
+.console .atlasPage .scenarioLine {
+  border-radius: 0;
+  border-inline: none;
+  border-top: 0;
+  padding: 12px var(--pad);
+}
+.console .atlasPage .desk .atlasCanvas {
+  position: relative;
+  flex: 1 0 370px;
+  min-height: 370px;
+  isolation: isolate;
+  overflow: hidden;
+  background: #e1ebf2;
+}
+.console .workshopMap {
+  height: 470px;
+  position: relative;
+  isolation: isolate;
+}
+.console .mapLoading {
+  height: 100%;
+  min-height: 200px;
+  display: grid;
+  place-items: center;
+  color: #586981;
+}
+.console .eventDock {
+  border-top: 1px solid #bdccdb;
+  height: clamp(148px, 21.5dvh, 235px);
+  display: flex;
+  flex-direction: column;
+  background: white;
+  position: relative;
+}
+.console .atlasPage .eventsExpanded .atlasCanvas {
+  flex: 0 0 210px;
+  min-height: 210px;
+}
+.console .eventsExpanded .eventDock {
+  flex: 1 0 330px;
+}
+.console .eventDock > header {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  gap: 21px;
+  padding-inline: var(--pad);
+  flex-shrink: 0;
+}
+.console .eventDock > header button {
+  gap: 6px;
+  height: 41px;
+  position: relative;
+  border-radius: 0;
+  color: #536277;
+}
+.console .eventDock > header button:hover {
+  color: var(--accent);
+}
+.console .eventDock > header button[aria-pressed='true'] {
+  color: var(--accent);
+  box-shadow: 0 2px 0 var(--accent);
+  font-weight: 590;
+}
+.console .eventDock > header b {
+  font-size: 10px;
+  color: #53647b;
+  background: #eef2f5;
+  font-weight: 620;
+  border-radius: 4px;
+  min-width: 17px;
+  padding: 1px 4px;
+}
+.console .eventDock > header button[aria-pressed='true'] b {
+  color: #155dcc;
+  background: #eaf2ff;
+}
+.console .eventDock .eventTime {
+  margin-left: auto;
+  font-size: 11px;
+  color: #64758a;
+}
+.console .eventDock .eventsBody {
+  overflow: auto;
+  scrollbar-width: thin;
+  flex: 1;
+}
+.console .incidentRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(70px, 0.6fr) minmax(0, 1.3fr) 66px 15px;
+  gap: 14px;
+  text-align: left;
+  height: 39px;
+  padding: 0 var(--pad);
+  border-radius: 0;
+  border-bottom: 1px solid #e9edf2;
+  font-weight: 430;
+  color: #53647b;
+}
+.console .incidentRow:hover,
+.console .incidentRow[aria-expanded='true'] {
+  background: #f5f8fd;
+}
+.console .incidentRow .eventTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #23354c;
+  font-weight: 540;
+}
+.console .incidentRow .eventTitle svg {
+  color: #54789f;
+}
+.console .incidentRow .eventRegion {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.console .incidentRow .openEvent {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  text-transform: capitalize;
+  color: #91531b;
+  font-size: 11px;
+  font-weight: 540;
+}
+.console .incidentRow .openEvent i {
+  background: #e38a2c;
+}
+.console .incidentRow[aria-expanded='true'] > svg {
+  transform: rotate(90deg);
+}
+.console .incidentDetail,
+.console .inboundRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #53647b;
+  padding: 12px var(--pad);
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.console .incidentDetail p {
+  margin: 0;
+  flex: 1;
+}
+.console .incidentDetail .act {
+  white-space: nowrap;
+}
+.console .eventDock .pane {
+  border-radius: 0;
+  border: 0;
+  padding: 14px var(--pad);
+}
+.console .inboundRow {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.console .inboundRow strong,
+.console .inboundRow b {
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .console .spinMark {
+    animation: ciRefresh 1s linear infinite;
+  }
+}
+@keyframes ciRefresh {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@container workspace (width < 900px) {
+  .console .twocol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .console .workArea .metric {
+    padding: 12px;
+  }
+  .console .workArea .metric b {
+    font-size: 22px;
+  }
+  .console .eventDock > header {
+    gap: 15px;
+  }
+  .console .workArea .picks label {
+    gap: 5px;
+    padding: 0 10px;
+  }
+  .console .atlasPage .picks {
+    padding: 0 6px;
+  }
+}
+@container workspace (width < 745px) {
+  .console .eventDock .eventTime {
+    display: none;
+  }
+  .console .eventDock .eventExpand {
+    margin-left: auto;
+  }
+  .console .workArea .picks label svg:first-child {
+    display: none;
+  }
+  .console .incidentRow {
+    grid-template-columns: 1.5fr minmax(0, 1fr) 54px 14px;
+    gap: 8px;
+  }
+  .console .incidentRow .eventKind {
+    display: none;
+  }
+  .console .viewGroup {
+    gap: 7px;
+  }
+  .console .switcher button {
+    padding: 0 8px;
+  }
+  .console .networkCounts {
+    gap: 5px;
+    font-size: 11px;
+  }
+}
+@container workspace (width < 650px) {
+  .console .workArea .networkHeading {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .console .networkHeading > div:first-child {
+    width: 100%;
+  }
+  .console .networkHeading h1 {
+    font-size: 21px;
+  }
+  .console .networkCounts {
+    font-size: 12px;
+  }
+  .console .networkHeading .viewGroup {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .console .workArea .picks {
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+  }
+  .console .workArea .picks label {
+    height: 35px;
+    padding: 0 12px;
+  }
+  .console .workArea .picks label svg:first-child {
+    display: block;
+  }
+  .console .picks label:nth-child(n + 3) {
+    border-top: 1px solid #edf0f4;
+  }
+  .console .picks label:nth-child(3)::before {
+    display: none;
+  }
+  .console .eventDock > header {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .console .eventDock > header button {
+    font-size: 11.5px;
+    gap: 4px;
+  }
+  .console .eventDock > header button[aria-pressed] svg {
+    display: none;
+  }
+  .console .eventDock > header .eventExpand {
+    width: 20px;
+  }
+  .console .incidentRow {
+    grid-template-columns: minmax(0, 1fr) 50px 15px;
+    font-size: 12px;
+  }
+  .console .incidentRow .eventRegion {
+    display: none;
+  }
+  .console .incidentDetail {
+    flex-direction: column;
+    gap: 8px;
+    align-items: start;
+  }
+  .console .workArea .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .console .workArea .desk:not(.eventsExpanded) .atlasCanvas {
+    flex-basis: 415px;
+  }
+  .console .workArea .pane {
+    padding: 13px;
+  }
+}
+@media (max-width: 1049px) {
+  .ci.console.withAgent:not(.agentPage) {
+    grid-template-columns: var(--side) minmax(0, 1fr);
+  }
+  .console:not(.agentPage) .agentHost {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    top: var(--top);
+    width: min(414px, 100vw);
+    z-index: 9;
+    box-shadow: -5px 0 24px #17243422;
+  }
+  .console .dockScrim {
+    display: block;
+    z-index: 8;
+    background: #19243544;
+  }
+  .console .commandBar .searchLaunch {
+    position: static;
+    transform: none;
+    margin-left: auto;
+  }
+  .console .headerCrumb:last-of-type {
+    display: none;
+  }
+  .console .commandRight {
+    margin-left: 0;
+  }
+}
+@media (max-width: 800px) {
+  .ci.console {
+    --side: 0px;
+    --top: 48px;
+    --pad: 14px;
+  }
+  .console .commandBar {
+    gap: 9px;
+    padding: 0 12px;
+  }
+  .console .commandBar .mobileNav {
+    display: inline-flex;
+  }
+  .console .appRail {
+    display: none;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 205px;
+  }
+  .console .appRail.railOpen {
+    display: flex;
+  }
+  .console .appRail nav button {
+    flex-direction: row;
+    justify-content: start;
+    padding: 0 16px;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .console .uiScrim {
+    background: #14294344;
+  }
+  .console .commandRight {
+    gap: 8px;
+  }
+  .console .commandBar .searchLaunch {
+    width: 30px;
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
+  .console .commandBar .searchLaunch span,
+  .console .commandBar kbd,
+  .console .refreshBtn {
+    display: none;
+  }
+  .console .headerCrumb,
+  .console .profileSlot {
+    display: none;
+  }
+  .console .commandBar .agentToggle svg:last-child {
+    display: none;
+  }
+  .console .agentHost:not([hidden]) + .dockScrim {
+    display: block;
+  }
+  .console.agentPage .agentHost {
+    min-height: 0;
+  }
+  .console .sectionhead small {
+    display: none;
+  }
+  .console .workArea .desk:not(.atlasPage .desk) {
+    padding: 14px;
+  }
+  .console.agentPage .workArea .desk {
+    padding: 0;
+  }
+}
+@media (max-width: 510px) {
+  .console .simStatus,
+  .console .commandBar .plainBtn.refreshBtn {
+    display: none;
+  }
+  .console .brandText {
+    font-size: 15px;
+  }
+  .console .eventDock > header {
+    gap: 10px;
+  }
+  .console .workArea .incidentRow {
+    min-height: 41px;
+    height: auto;
+    padding-block: 7px;
+  }
+}
+@media (max-width: 370px) {
+  .console .eventDock > header b {
+    display: none;
+  }
+  .console .viewGroup button {
+    font-size: 11px;
+  }
+  .console .switcher svg {
+    display: none;
+  }
+}

@@ -1,0 +1,454 @@
+.ci,
+.entry {
+  --nav: #172434;
+  --ink: #132237;
+  --muted: #56667a;
+  --line: #d9e0e8;
+  --accent: #145ab3;
+  font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.48;
+}
+.wordmark {
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  min-height: 62px;
+}
+.wordmark i {
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  border: 2px solid #64b2ff;
+  border-radius: 50%;
+  position: relative;
+}
+.wordmark i:after {
+  content: '';
+  position: absolute;
+  inset: 3px -4px;
+  border: 1px solid #64b2ff;
+  transform: rotate(-30deg);
+  border-radius: 50%;
+}
+.wordmark em {
+  font: 11px var(--mono);
+  color: #71b5fb;
+}
+.ci .sectionhead,
+.ci .pane > header,
+.ci .striprow,
+.ci .edge,
+.ci .inputs,
+.ci .scenarioLine,
+.ci .tokens,
+.ci .flowline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ci .desk {
+  max-width: 1660px;
+  margin: auto;
+  padding: 24px 28px 54px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ci .sectionhead,
+.ci .striprow,
+.ci .edge,
+.ci .pane > header {
+  justify-content: space-between;
+}
+.ci h1,
+.entry h1 {
+  font-size: 29px;
+  letter-spacing: -0.034em;
+  font-weight: 560;
+  line-height: 1.26;
+  margin-bottom: 5px;
+}
+.ci h2 {
+  font-size: 16px;
+  font-weight: 590;
+  letter-spacing: -0.015em;
+}
+.ci .picks,
+.ci .metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.45fr 1.35fr;
+  gap: 12px;
+}
+.ci label,
+.ci small,
+.entry small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 440;
+}
+.ci input:not([type='checkbox'], [type='range']),
+.ci textarea,
+.ci select {
+  display: block;
+  width: 100%;
+  font:
+    14px 'Segoe UI',
+    system-ui,
+    sans-serif;
+  background: #fff;
+  border: 1px solid #c7d1db;
+  border-radius: 4px;
+  color: var(--ink);
+  padding: 8px 9px;
+  margin-top: 4px;
+  min-width: 0;
+}
+.ci .picks > * {
+  min-width: 0;
+}
+.ci textarea {
+  line-height: 1.55;
+  resize: vertical;
+}
+.ci .inputs {
+  align-items: end;
+  margin: 14px 0;
+}
+.ci .inputs label,
+.ci .inputs textarea {
+  flex: 1;
+  min-width: 130px;
+}
+.ci .scenarioLine {
+  font-size: 13px;
+  padding: 12px 16px;
+  gap: 16px;
+  background: #e6edf6;
+  border: 1px solid #d6e0ed;
+  border-radius: 6px;
+}
+.ci .scenarioLine label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ci .scenarioLine input[type='number'] {
+  width: 90px;
+  margin: 0;
+}
+.ci .scenarioLine span {
+  margin-right: auto;
+}
+.ci .metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.ci .metric {
+  padding: 16px 20px;
+  border-right: 1px solid var(--line);
+}
+.ci .metric:last-child {
+  border: 0;
+}
+.ci .metric b {
+  display: block;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.48;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.ci .metric.risk b {
+  color: #b53d25;
+}
+.ci .metric.blue b {
+  color: var(--accent);
+}
+.ci .twocol {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: start;
+}
+.ci .twocol > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.ci .pane {
+  border: 1px solid var(--line);
+  background: white;
+  min-width: 0;
+  padding: 18px;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px #132e4610;
+}
+.ci .pane > header {
+  padding-bottom: 14px;
+  gap: 6px;
+}
+.ci .pane > header small {
+  margin-top: 3px;
+}
+.ci .act,
+.entry .act,
+.ci .tokens button {
+  background: #155caf;
+  border: 1px solid transparent;
+  color: white;
+  border-radius: 4px;
+  padding: 7px 13px;
+  cursor: pointer;
+  font-weight: 520;
+  font-size: 13px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.ci .act.quiet,
+.ci .tokens button,
+.entry .act.quiet {
+  background: white;
+  color: #29486a;
+  border-color: #ccd7e2;
+}
+.ci .act:hover,
+.entry .act:hover {
+  filter: brightness(0.95);
+}
+.ci .act:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ci .tokens {
+  gap: 7px;
+  margin: 10px 0;
+}
+.ci .tokens button[aria-pressed='true'] {
+  color: #145ab3;
+  background: #e6f0fd;
+  border-color: #80abe2;
+}
+.ci .facts {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.7fr) minmax(100px, 1.5fr);
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+}
+.ci .facts dt {
+  color: var(--muted);
+}
+.ci .facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ci .edge,
+.ci .striprow {
+  border-top: 1px solid #e3e8ee;
+  margin-top: 13px;
+  padding-top: 12px;
+  font-size: 13px;
+}
+.ci .edge small {
+  font-family: var(--mono);
+}
+.ci .flowline {
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.ci .flowline span {
+  color: #245788;
+  background: #eef5ff;
+  padding: 8px 12px;
+  border-radius: 3px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ci .flowline span + span:before {
+  content: '→';
+  margin-right: 10px;
+}
+.ci .hscroll {
+  overflow: auto;
+  max-height: 480px;
+  margin: 0 -4px 6px;
+}
+.ci table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.42;
+}
+.ci th,
+.ci td {
+  padding: 10px 9px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: normal;
+  border-bottom: 1px solid #e2e8ef;
+  font-variant-numeric: tabular-nums;
+}
+.ci th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: #f3f6f9;
+  color: #475d74;
+  font:
+    500 12px 'Segoe UI',
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ci tr:hover td {
+  background: #f6f9fc;
+}
+.ci .blank {
+  padding: 22px 6px;
+  color: var(--muted);
+}
+.ci .notice,
+.entry .notice {
+  border-left: 3px solid #2677bf;
+  background: #e5f1fb;
+  padding: 11px 14px;
+}
+.ci .notice.error {
+  color: #942a20;
+  background: #ffede9;
+  border-color: #bc4b32;
+}
+.ci summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding: 6px 0;
+}
+.ci .response,
+.ci pre,
+.ci textarea.code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f3f6fa;
+  padding: 15px;
+  line-height: 1.68;
+}
+.ci pre,
+.ci textarea.code {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.ci .loadingbar {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, #3284df, transparent);
+}
+.entry {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 85% 0%, #24466c, transparent 60%), #111f30;
+  color: white;
+  padding: 24px;
+}
+.entry h1 {
+  color: white;
+  font-size: clamp(28px, 5vw, 54px);
+  max-width: 540px;
+}
+.entry p {
+  color: #c9d8ea;
+  margin: 18px 0 28px;
+}
+.entry .act {
+  font-size: 15px;
+  padding: 12px 20px;
+  background: #e9f3ff;
+  color: #16416e;
+}
+.entry .welcome {
+  width: min(100%, 540px);
+}
+.entry .welcomeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.entry .welcomeActions .quiet {
+  background: transparent;
+  color: #e2eeff;
+  border-color: #85a4c5;
+}
+.entry .welcomeActions .quiet:hover {
+  background: #27405d;
+}
+.entry .registrationNote {
+  font-size: 13px;
+  color: #b7cbe1;
+  max-width: 420px;
+  margin: 24px 0 0;
+  line-height: 1.6;
+}
+@media (max-width: 460px) {
+  .entry .welcomeActions button {
+    width: 100%;
+  }
+}
+@media (max-width: 1100px) {
+  .ci .desk {
+    padding: 16px;
+  }
+  .ci .twocol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ci .metric {
+    padding: 13px;
+  }
+  .ci .metric b {
+    font-size: 25px;
+  }
+  .ci .picks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ci .wordmark em {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .ci .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ci .desk {
+    padding: 12px;
+    gap: 12px;
+  }
+  .ci .pane {
+    padding: 14px;
+  }
+  .ci .scenarioLine {
+    padding: 10px;
+    gap: 9px;
+  }
+  .ci .scenarioLine input[type='range'] {
+    max-width: 90px;
+  }
+  .ci .metric b {
+    font-size: 23px;
+  }
+  .ci h1 {
+    font-size: 24px;
+  }
+  .ci .picks {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

@@ -32,6 +32,8 @@ os.environ.setdefault("LOCAL_DB_PATH", os.path.join(HERE, ".localdb.json"))
 
 PORT = int(os.environ.get("PORT", 8787))
 HOST = os.environ.get("HOST", "127.0.0.1")
+if HOST in ("localhost", "127.0.0.1", "::1"):
+    os.environ["CONTINUUM_LOCAL"] = "1"
 STATIC_DIR = os.path.realpath(os.environ["STATIC_DIR"]) if os.environ.get("STATIC_DIR") else None
 RATE = int(os.environ.get("AGENT_RATE_LIMIT", 20))
 DAILY_CAP = int(os.environ.get("AGENT_DAILY_CAP", 300))
@@ -39,7 +41,7 @@ TYPES = {".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", 
          ".json": "application/json", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2"}
 os.environ.setdefault("CONTINUUM_TOOL_URL", f"http://127.0.0.1:{PORT}/agent-tool")
 
-from handlers import agent, api  # noqa: E402
+from handlers import agent, api, national  # noqa: E402
 from handlers import agent_tools  # noqa: E402
 
 
@@ -88,7 +90,9 @@ def static_file(path: str):
 
 class H(BaseHTTPRequestHandler):
     def _cors(self):
-        self.send_header("access-control-allow-origin", "*")
+        origin = self.headers.get("origin", "")
+        if urlparse(origin).hostname in ("localhost", "127.0.0.1", "::1"):
+            self.send_header("access-control-allow-origin", origin)
         self.send_header("access-control-allow-headers", "content-type,x-officer")
         self.send_header("access-control-allow-methods", "GET,POST,OPTIONS")
 
@@ -99,6 +103,9 @@ class H(BaseHTTPRequestHandler):
 
     def _handle(self, method):
         u = urlparse(self.path)
+        origin = self.headers.get("origin")
+        if origin and urlparse(origin).hostname not in ("localhost", "127.0.0.1", "::1"):
+            return self._send(403, b'{"error":"local_only"}', "application/json")
         if method == "GET" and STATIC_DIR:
             if u.path == "/config.json":  # same origin: the web app calls this server directly
                 return self._send(200, json.dumps({"apiUrl": "", "agentUrl": "/agent"}).encode(), "application/json")
@@ -120,7 +127,7 @@ class H(BaseHTTPRequestHandler):
                                   "application/json")
         event = {"rawPath": u.path, "queryStringParameters": dict(parse_qsl(u.query)), "body": body,
                  "headers": dict(self.headers), "requestContext": {"http": {"method": method}}}
-        fn = {"/agent": agent.handler, "/agent-tool": tool_call}.get(u.path, api.handler)
+        fn = national.handler if u.path.startswith("/v2/") else {"/agent": agent.handler, "/agent-tool": tool_call}.get(u.path, api.handler)
         try:
             res = fn(event)
         except Exception as e:  # answer instead of dropping the connection (the proxy would report 502)

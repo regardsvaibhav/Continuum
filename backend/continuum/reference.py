@@ -35,6 +35,11 @@ class Reference:
         self.fac = {f["facilityId"]: f for f in self.facilities}
         self.prod = {p["productId"]: p for p in self.products}
         self.seg = {s["segmentId"]: s for s in self.segments}
+        for link in self.links:
+            for segment in link["segments"]:
+                if segment.startswith("LOCAL-"):
+                    self.seg.setdefault(segment, {"segmentId": segment, "name": segment + " local access",
+                                                  "source": "Synthetic local link"})
         self.links_to = {}
         for l in self.links:
             self.links_to.setdefault(l["to"], []).append(l)

@@ -160,19 +160,25 @@ def allocate(candidates: list[dict], need: float) -> tuple[list[dict], float]:
     """
     remaining = int(math.ceil(need))
     lines = []
+    # A second eligible path is not a second copy of its source's inventory.
+    used, drawn = {}, {}
     for c in candidates:
         if remaining <= 0:
             break
-        take = min(int(c["surplus"]), remaining)
+        source = c["from"]
+        take = min(int(c["surplus"]) - used.get(source, 0), remaining)
         if take <= 0:
             continue
         left = take
         for lot in sorted(c["lots"], key=lambda l: l["expiry"]):
             if left <= 0:
                 break
-            u = min(left, int(lot["units"]))
+            key = source, lot["lotId"]
+            u = min(left, int(lot["units"]) - drawn.get(key, 0))
             if u <= 0:
                 continue
+            drawn[key] = drawn.get(key, 0) + u
+            used[source] = used.get(source, 0) + u
             lines.append({"from": c["from"], "fromName": c.get("fromName"), "lot": lot["lotId"],
                           "expiry": lot["expiry"], "units": u, "arrivalDays": c["arrivalDays"],
                           "travelMinutes": c.get("travelMinutes"), "lotVersion": lot["version"]})

@@ -36,10 +36,21 @@ def normalize_scenario(params: dict | str | None) -> dict:
             raise ApiError(400, "unknown_scenario", f"Unknown scenario preset {params}")
         params = PRESETS[params]
     ref = get_reference()
-    delays = {k: int(v) for k, v in (params.get("segmentDelays") or {}).items() if int(v) > 0}
+    if not isinstance(params, dict):
+        raise ApiError(400, "invalid_scenario", "Expected scenario parameters.")
+    raw = params.get("segmentDelays", {})
+    usage = params.get("demandOverrides", {})
+    roads = params.get("closedSegments", [])
+    if (not isinstance(raw, dict) or not isinstance(usage, dict) or not isinstance(roads, list)
+            or any(type(v) is not int or not 0 <= v <= 90 for v in raw.values())
+            or any(not isinstance(x, str) for x in roads)
+            or any(k not in ref.recent or type(v) not in (float, int) or not 0 <= v <= 10000000
+                   for k,v in usage.items())):
+        raise ApiError(400, "invalid_scenario", "Check the affected IDs, delays and daily quantities.")
+    delays = {k: v for k, v in raw.items() if v > 0}
     closed = sorted(set(params.get("closedSegments") or []))
     for s in list(delays) + closed:
-        if s not in ref.seg and not s.startswith("LOCAL-"):
+        if s not in ref.seg:
             raise ApiError(400, "unknown_segment", f"Unknown road segment {s}")
     overrides = {k: float(v) for k, v in (params.get("demandOverrides") or {}).items() if v not in (None, "")}
     core = {"segmentDelays": delays, "closedSegments": closed, "demandOverrides": overrides}
@@ -111,6 +122,10 @@ def _project(fac, prod, scen, lots=None, repo=None, receipts=(), with_series=Tru
     fc = forecast(fac, prod, scen)
     dl = delivery(fac, prod, scen)
     usable = usable_units(lots, ref.snapshot_date)
+    if repo:
+        incoming = repo.query(f"INBOUND#{fac}#{prod}")
+        receipts = list(receipts) + [(x["arrivalDays"], x["units"], x["transferId"])
+                                     for x in incoming if x["state"] in ("RESERVED", "DISPATCHED")]
     proj = engine.project_stock(usable, fc["dailyUse"], ref.reserve(fac, prod),
                                 dl["etaDays"] if dl else None, dl["units"] if dl else 0,
                                 receipts=receipts, with_series=with_series)
@@ -192,7 +207,7 @@ def plan_transfers(repo, scen: dict, dest: str, prod: str) -> dict:
     feasible, excluded, not_auth = find_sources(repo, scen, dest, prod, horizon, deadline, dl)
     lines, short = engine.allocate(_copy.deepcopy(feasible), before["reserveGap"])
     receipts = [(l["arrivalDays"], l["units"], f"transfer {l['from']}") for l in lines]
-    after, *_ = _project(dest, prod, scen, lots=dest_lots, receipts=receipts)
+    after, *_ = _project(dest, prod, scen, lots=dest_lots, repo=repo, receipts=receipts)
     requisition = None
     if after["reserveGap"] > 0 or after["demandGap"] > 0:
         supplier_eta = dl["etaDays"] if dl else None
@@ -259,7 +274,7 @@ def overview(repo, params, prod: str) -> dict:
         row = {"facilityId": f["facilityId"], "name": f["name"], "type": f["type"], "district": f["district"],
                "lat": f["lat"], "lon": f["lon"], "usable": usable_units(lots, ref.snapshot_date)}
         if f["type"] == "hospital":
-            proj, fc, dl, _ = _project(f["facilityId"], prod, scen, lots=lots, with_series=False)
+            proj, fc, dl, _ = _project(f["facilityId"], prod, scen, lots=lots, repo=repo, with_series=False)
             st = engine.status_of(proj)
             counts[st] += 1
             row.update({"status": st, "coverDays": proj["coverDays"], "deliveryDays": proj["deliveryDays"],
@@ -339,5 +354,5 @@ def seed_items() -> list[dict]:
     for d in res["duplicates"]:
         items.append({"pk": "DUP", "sk": d["eventId"], **d})
     items.append({"pk": "META", "sk": "SNAPSHOT", "counter": 42,
-                  "transformVersion": res["transformVersion"], "seededAt": dt.datetime.utcnow().isoformat() + "Z"})
+                  "transformVersion": res["transformVersion"], "seededAt": dt.datetime.now(dt.timezone.utc).isoformat()})
     return items

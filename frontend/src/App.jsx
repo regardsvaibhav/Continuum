@@ -114,7 +114,6 @@ export default function App() {
         <select value={officer} onChange={(e) => { setOfficer(e.target.value); setOfficerState(e.target.value); changed() }} aria-label="Signed-in officer">
           {reference.officers.map((o) => <option key={o.officerId} value={o.officerId}>{o.name}</option>)}
         </select>
-        <button className="btn sm" onClick={async () => { if (confirm('Reload the synthetic network and clear plans?')) { await api.reset(); setFocusPlan(null); changed() } }}>Reset demo</button>
       </header>
 
       <aside className="sidebar">

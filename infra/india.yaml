@@ -1,0 +1,409 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Continuum India isolated simulation workspace
+Parameters:
+  BuildBucket: {Type: String}
+  HandlerKey: {Type: String}
+  WorkerImage: {Type: String}
+  Translator: {Type: String, Default: 'zai.glm-5', AllowedValues: ['zai.glm-5']}
+Resources:
+  Ledger:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: pk, AttributeType: S}
+        - {AttributeName: sk, AttributeType: S}
+      KeySchema:
+        - {AttributeName: pk, KeyType: HASH}
+        - {AttributeName: sk, KeyType: RANGE}
+      SSESpecification: {SSEEnabled: true}
+      DeletionProtectionEnabled: true
+      PointInTimeRecoverySpecification: {PointInTimeRecoveryEnabled: true}
+      StreamSpecification: {StreamViewType: NEW_IMAGE}
+  Evidence:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      VersioningConfiguration: {Status: Enabled}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  Site:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    Properties:
+      VersioningConfiguration: {Status: Enabled}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  Origin:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-origin'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        HttpVersion: http2
+        PriceClass: PriceClass_All
+        DefaultCacheBehavior:
+          TargetOriginId: site
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+        Origins:
+          - Id: site
+            DomainName: !GetAtt Site.RegionalDomainName
+            OriginAccessControlId: !Ref Origin
+            S3OriginConfig: {OriginAccessIdentity: ''}
+  SitePolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Site
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: cloudfront.amazonaws.com}
+            Action: s3:GetObject
+            Resource: !Sub '${Site.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+  Pool:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    Properties:
+      UserPoolName: !Ref AWS::StackName
+      AdminCreateUserConfig: {AllowAdminCreateUserOnly: false}
+      AutoVerifiedAttributes: [email]
+      UserAttributeUpdateSettings:
+        AttributesRequireVerificationBeforeUpdate: [email]
+      # Pilot sign-in skips enrollment. Keep challenges for accounts that already opted in.
+      MfaConfiguration: 'OPTIONAL'
+      EnabledMfas: [SOFTWARE_TOKEN_MFA]
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - {Name: admin_only, Priority: 1}
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+  Domain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      UserPoolId: !Ref Pool
+      Domain: !Sub 'continuum-india-${AWS::AccountId}-pilot'
+  Client:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref Pool
+      GenerateSecret: false
+      PreventUserExistenceErrors: ENABLED
+      SupportedIdentityProviders: [COGNITO]
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid]
+      CallbackURLs: [!Sub 'https://${Distribution.DomainName}/']
+      LogoutURLs: [!Sub 'https://${Distribution.DomainName}/']
+      ExplicitAuthFlows: [ALLOW_REFRESH_TOKEN_AUTH, ALLOW_USER_SRP_AUTH]
+  DeadLetters:
+    Type: AWS::SQS::Queue
+    Properties: {MessageRetentionPeriod: 1209600, SqsManagedSseEnabled: true}
+  ForecastQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 4500
+      SqsManagedSseEnabled: true
+      RedrivePolicy: {deadLetterTargetArn: !GetAtt DeadLetters.Arn, maxReceiveCount: 3}
+  EncoderRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - {Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: 'sts:AssumeRole'}
+      Policies:
+        - PolicyName: EncoderLogs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['logs:CreateLogStream','logs:PutLogEvents']
+                Resource: !GetAtt WorkerLogs.Arn
+  Encoder:
+    Type: AWS::Lambda::Function
+    Properties:
+      Role: !GetAtt EncoderRole.Arn
+      PackageType: Image
+      Code: {ImageUri: !Ref WorkerImage}
+      ImageConfig: {Command: ['inference.encode']}
+      MemorySize: 3008
+      Timeout: 330
+      LoggingConfig: {LogGroup: !Ref WorkerLogs}
+  WorkerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - {Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: 'sts:AssumeRole'}
+      Policies:
+        - PolicyName: ForecastOnly
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['lambda:InvokeFunction']
+                Resource: !GetAtt Encoder.Arn
+              - Effect: Allow
+                Action: ['logs:CreateLogStream','logs:PutLogEvents']
+                Resource: !GetAtt WorkerLogs.Arn
+              - Effect: Allow
+                Action: ['s3:PutObject']
+                Resource: !Sub '${Evidence.Arn}/forecast/*'
+              - Effect: Allow
+                Action: ['sqs:DeleteMessage','sqs:ReceiveMessage','sqs:GetQueueAttributes']
+                Resource: !GetAtt ForecastQueue.Arn
+              - Effect: Allow
+                Action: ['bedrock:InvokeModel']
+                Resource:
+                  - !Sub 'arn:aws:bedrock:${AWS::Region}::foundation-model/${Translator}'
+  WorkerLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: {RetentionInDays: 30}
+  Worker:
+    Type: AWS::Lambda::Function
+    Properties:
+      Role: !GetAtt WorkerRole.Arn
+      PackageType: Image
+      Code: {ImageUri: !Ref WorkerImage}
+      MemorySize: 3008
+      Timeout: 750
+      LoggingConfig: {LogGroup: !Ref WorkerLogs}
+      Environment:
+        Variables:
+          RUN_BUCKET: !Ref Evidence
+          TRANSLATOR: !Ref Translator
+          ENCODER_FUNCTION: !Ref Encoder
+  ForecastEvents:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      FunctionName: !Ref Worker
+      BatchSize: 1
+      EventSourceArn: !GetAtt ForecastQueue.Arn
+      ScalingConfig: {MaximumConcurrency: 2}
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: {RetentionInDays: 30}
+  ApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - {Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: 'sts:AssumeRole'}
+      Policies:
+        - PolicyName: ScopedLedger
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['logs:CreateLogStream','logs:PutLogEvents']
+                Resource: !GetAtt ApiLogs.Arn
+              - Effect: Allow
+                Action: ['dynamodb:GetItem','dynamodb:Query','dynamodb:ConditionCheckItem','dynamodb:PutItem','dynamodb:UpdateItem']
+                Resource: !GetAtt Ledger.Arn
+              - Effect: Deny
+                Action: ['dynamodb:PutItem','dynamodb:UpdateItem']
+                Resource: !GetAtt Ledger.Arn
+                Condition:
+                  ForAnyValue:StringEquals:
+                    dynamodb:LeadingKeys: [PRINCIPAL]
+              - Effect: Allow
+                Action: ['s3:GetObject']
+                Resource:
+                  - !Sub '${Evidence.Arn}/forecast/*'
+                  - !Sub '${Evidence.Arn}/synthetic/india-lgd-20261208-v1/compact-v1/*'
+              - Effect: Allow
+                Action: ['s3:ListBucket']
+                Resource: !GetAtt Evidence.Arn
+              - Effect: Allow
+                Action: ['bedrock:InvokeModel']
+                Resource:
+                  - !Sub 'arn:aws:bedrock:${AWS::Region}::foundation-model/${Translator}'
+  RelayRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - {Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: 'sts:AssumeRole'}
+      Policies:
+        - PolicyName: ReadCommittedJobs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['dynamodb:DescribeStream','dynamodb:GetRecords','dynamodb:GetShardIterator','dynamodb:ListStreams']
+                Resource: !GetAtt Ledger.StreamArn
+              - Effect: Allow
+                Action: ['sqs:SendMessage']
+                Resource: [!GetAtt ForecastQueue.Arn, !GetAtt DeadLetters.Arn]
+              - Effect: Allow
+                Action: ['s3:GetObject']
+                Resource: !Sub '${Evidence.Arn}/synthetic/india-lgd-20261208-v1/compact-v1/*'
+              - Effect: Allow
+                Action: ['logs:CreateLogStream','logs:PutLogEvents']
+                Resource: !GetAtt ApiLogs.Arn
+  Relay:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.12
+      Handler: handlers.outbox.handler
+      Role: !GetAtt RelayRole.Arn
+      MemorySize: 512
+      Timeout: 30
+      Code: {S3Bucket: !Ref BuildBucket, S3Key: !Ref HandlerKey}
+      LoggingConfig: {LogGroup: !Ref ApiLogs}
+      Environment:
+        Variables:
+          RUN_BUCKET: !Ref Evidence
+          FORECAST_QUEUE: !Ref ForecastQueue
+  ForecastStream:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      FunctionName: !Ref Relay
+      EventSourceArn: !GetAtt Ledger.StreamArn
+      StartingPosition: TRIM_HORIZON
+      BatchSize: 1
+      MaximumRetryAttempts: 5
+      DestinationConfig:
+        OnFailure: {Destination: !GetAtt DeadLetters.Arn}
+      FilterCriteria:
+        Filters:
+          - Pattern: '{"eventName":["INSERT"],"dynamodb":{"Keys":{"pk":{"S":["FORECAST"]}}}}'
+  Handler:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.12
+      Handler: handlers.national.handler
+      Role: !GetAtt ApiRole.Arn
+      MemorySize: 1280
+      Timeout: 28
+      Code: {S3Bucket: !Ref BuildBucket, S3Key: !Ref HandlerKey}
+      LoggingConfig: {LogGroup: !Ref ApiLogs}
+      Environment:
+        Variables:
+          RUN_BUCKET: !Ref Evidence
+          TABLE_NAME: !Ref Ledger
+          FORECAST_QUEUE: !Ref ForecastQueue
+          PLANNER_MODEL: !Ref Translator
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Ref AWS::StackName
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: [!Sub 'https://${Distribution.DomainName}']
+        AllowMethods: [POST, GET, OPTIONS]
+        AllowHeaders: [authorization, content-type]
+        MaxAge: 300
+  Auth:
+    Type: AWS::ApiGatewayV2::Authorizer
+    Properties:
+      ApiId: !Ref Api
+      AuthorizerType: JWT
+      Name: Staff
+      IdentitySource: ['$request.header.Authorization']
+      JwtConfiguration:
+        Audience: [!Ref Client]
+        Issuer: !Sub 'https://cognito-idp.${AWS::Region}.amazonaws.com/${Pool}'
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Handler.Arn
+      PayloadFormatVersion: '2.0'
+  Route:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      AuthorizationType: JWT
+      AuthorizerId: !Ref Auth
+      AuthorizationScopes: [openid, aws.cognito.signin.user.admin]
+      # Only application requests carry bearer tokens. Let HTTP API CORS answer OPTIONS.
+      RouteKey: 'GET /v2/{proxy+}'
+      Target: !Sub 'integrations/${Integration}'
+  WriteRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      AuthorizationType: JWT
+      AuthorizerId: !Ref Auth
+      AuthorizationScopes: [openid, aws.cognito.signin.user.admin]
+      RouteKey: 'POST /v2/{proxy+}'
+      Target: !Sub 'integrations/${Integration}'
+  Stage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref Api
+      StageName: '$default'
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 24
+        ThrottlingRateLimit: 12
+  Permission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Handler
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*/*/v2/*'
+  FailedRuns:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Forecast jobs require investigation and replay
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - {Name: QueueName, Value: !GetAtt DeadLetters.QueueName}
+      Period: 60
+      Statistic: Maximum
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      EvaluationPeriods: 1
+      TreatMissingData: notBreaching
+Outputs:
+  SiteUrl: {Value: !Sub 'https://${Distribution.DomainName}/'}
+  SiteBucket: {Value: !Ref Site}
+  DistributionId: {Value: !Ref Distribution}
+  ApiUrl: {Value: !GetAtt Api.ApiEndpoint}
+  Login: {Value: !Sub 'https://${Domain}.auth.${AWS::Region}.amazoncognito.com'}
+  UserPoolId: {Value: !Ref Pool}
+  ClientId: {Value: !Ref Client}
+  TableName: {Value: !Ref Ledger}
+  EvidenceBucket: {Value: !Ref Evidence}
+  ApiFunction: {Value: !Ref Handler}
+  WorkerFunction: {Value: !Ref Worker}
+  WorkerLogs: {Value: !Ref WorkerLogs}
+  ApiLogs: {Value: !Ref ApiLogs}
+  ForecastQueue: {Value: !Ref ForecastQueue}

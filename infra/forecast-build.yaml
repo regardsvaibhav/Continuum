@@ -1,0 +1,87 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Isolated, on-demand build of the Continuum India Chronos-3 inference worker
+Resources:
+  Artifacts:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration: {Status: Enabled}
+      LifecycleConfiguration:
+        Rules:
+          - {Id: ExpireOldVersions, Status: Enabled, NoncurrentVersionExpirationInDays: 14}
+  Images:
+    Type: AWS::ECR::Repository
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      ImageScanningConfiguration: {ScanOnPush: true}
+      ImageTagMutability: IMMUTABLE
+  BuildRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - {Effect: Allow, Principal: {Service: codebuild.amazonaws.com}, Action: 'sts:AssumeRole'}
+      Policies:
+        - PolicyName: BuildWorker
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['s3:GetObject', 's3:GetObjectVersion']
+                Resource: !Sub '${Artifacts.Arn}/source/*'
+              - Effect: Allow
+                Action: ['s3:GetBucketLocation', 's3:GetBucketAcl']
+                Resource: !GetAtt Artifacts.Arn
+              - Effect: Allow
+                Action: ['ecr:GetAuthorizationToken']
+                Resource: '*'
+              - Effect: Allow
+                Action: ['ecr:BatchCheckLayerAvailability', 'ecr:CompleteLayerUpload', 'ecr:InitiateLayerUpload','ecr:PutImage','ecr:UploadLayerPart']
+                Resource: !GetAtt Images.Arn
+              - Effect: Allow
+                Action: ['logs:CreateLogStream','logs:PutLogEvents']
+                Resource: !GetAtt Logs.Arn
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties: {RetentionInDays: 14}
+  Builder:
+    Type: AWS::CodeBuild::Project
+    Properties:
+      Artifacts: {Type: NO_ARTIFACTS}
+      ServiceRole: !GetAtt BuildRole.Arn
+      TimeoutInMinutes: 30
+      ConcurrentBuildLimit: 1
+      LogsConfig:
+        CloudWatchLogs: {Status: ENABLED, GroupName: !Ref Logs}
+      Environment:
+        ComputeType: BUILD_GENERAL1_SMALL
+        Image: aws/codebuild/standard:7.0
+        Type: LINUX_CONTAINER
+        PrivilegedMode: true
+        EnvironmentVariables:
+          - {Name: REPOSITORY, Value: !GetAtt Images.RepositoryUri}
+      Source:
+        Type: S3
+        Location: !Sub '${Artifacts}/source/forecast.zip'
+        BuildSpec: |
+          version: 0.2
+          phases:
+            build:
+              commands:
+                - set -e
+                - aws ecr get-login-password | docker login --username AWS --password-stdin "${REPOSITORY%%/*}"
+                - docker build --platform linux/amd64 -t "$REPOSITORY:build-$CODEBUILD_BUILD_NUMBER" .
+                - docker push "$REPOSITORY:build-$CODEBUILD_BUILD_NUMBER"
+Outputs:
+  Bucket: {Value: !Ref Artifacts}
+  Builder: {Value: !Ref Builder}
+  Registry: {Value: !GetAtt Images.RepositoryUri}
+  BuildLogs: {Value: !Ref Logs}

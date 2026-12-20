@@ -61,8 +61,9 @@ class LocalRepo:
 
     def _save(self):
         if self._path:
-            with open(self._path, "w", encoding="utf-8") as fh:
+            with open(self._path + ".tmp", "w", encoding="utf-8") as fh:
                 json.dump(list(self._items.values()), fh)
+            os.replace(self._path + ".tmp", self._path)
 
     def get(self, pk, sk):
         with self._lock:
@@ -235,6 +236,8 @@ class DynamoRepo:
             raise ConflictError(idx, [r.get("Code") for r in reasons])
 
     def reset(self, items):
+        if os.getenv("AWS_LAMBDA_FUNCTION_NAME") or os.getenv("CONTINUUM_TEST_RESET") != "1":
+            raise RuntimeError("DynamoDB reset is only available in isolated tests.")
         scan_kw = {"ProjectionExpression": "pk, sk"}
         with self._table.batch_writer() as bw:
             while True:

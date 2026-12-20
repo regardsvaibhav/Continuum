@@ -25,7 +25,7 @@ def now_iso():
 
 
 def short_id(prefix):
-    return f"{prefix}-{uuid.uuid4().hex[:8]}"
+    return f"{prefix}-{uuid.uuid4().hex}"
 
 
 def officer(actor: str) -> dict:
@@ -166,22 +166,28 @@ def decide(repo, orch, approval_id, decision, actor, request_id, reason=None):
         raise ApiError(400, "bad_decision", "decision must be approve or reject")
     if not request_id:
         raise ApiError(400, "missing_request_id", "A durable request ID is required")
+    a = get_approval(repo, approval_id)
+    o = require_scope(actor, a["facility"], roles=("officer",))
     prior = repo.get(f"REQ#{request_id}", "META")
     if prior:
+        if (prior["actor"], prior["approvalId"], prior["decision"], prior.get("reason")) != (
+                actor, approval_id, decision, reason):
+            raise ApiError(409, "request_mismatch", "This request ID is bound to another decision.")
+        if a["state"] in ("APPROVED", "REJECTING"):
+            orch.resume(repo, a)
         a = _strip(get_approval(repo, prior["approvalId"]))
         repo.put(audit("REQUEST_REPLAYED", actor, {"requestId": request_id, "approvalId": prior["approvalId"],
                                                    "transferIds": a.get("transferIds", [])}, ["DynamoDB"])["put"])
         return {"replayed": True, "approval": a, "transfers": _transfers(repo, a.get("transferIds", []))}
-    a = get_approval(repo, approval_id)
-    o = require_scope(actor, a["facility"], roles=("officer",))
-    if a["submittedBy"] == actor and os.environ.get("ENFORCE_SOD") == "1":
+    if a["submittedBy"] == actor and (repo.kind == "dynamodb" and os.getenv("AWS_LAMBDA_FUNCTION_NAME")
+                                      or os.environ.get("ENFORCE_SOD") == "1"):
         raise ApiError(403, "separation_of_duties", "The submitter cannot approve the same plan.")
     if a["state"] != "IN_REVIEW":
         raise ApiError(409, "already_decided", f"Approval is {a['state']}.")
     try:
         repo.transact([
             {"put": {"pk": f"REQ#{request_id}", "sk": "META", "requestId": request_id, "approvalId": approval_id,
-                     "decision": decision, "actor": actor, "createdAt": now_iso()}, "ifNotExists": True},
+                     "decision": decision, "actor": actor, "reason": reason, "createdAt": now_iso()}, "ifNotExists": True},
             {"update": (a["pk"], "META"), "expect": {"state": "IN_REVIEW"},
              "set": {"state": "APPROVED" if decision == "approve" else "REJECTING", "decision": decision,
                      "decidedBy": actor, "decidedByName": o["name"], "decidedAt": now_iso(),
@@ -229,6 +235,9 @@ def reserve(repo, approval_id, executor="workflow"):
                             "planId": plan["planId"], "revision": plan["revision"], "approvalId": approval_id,
                             "requestId": a.get("requestId"), "approvedBy": a.get("decidedBy"),
                             "reservedAt": now_iso(), "arrivalDays": line["arrivalDays"]}, "ifNotExists": True})
+        ops.append({"put": {"pk": f"INBOUND#{plan['facility']}#{plan['product']}", "sk": tid,
+                            "transferId": tid, "units": line["units"], "state": "RESERVED",
+                            "arrivalDays": line["arrivalDays"]}, "ifNotExists": True})
         ops.append({"put": {"pk": "IDX#TRANSFER", "sk": tid, "transferId": tid, "state": "RESERVED",
                             "planId": plan["planId"], "createdAt": now_iso()}})
     req = plan.get("requisition")
@@ -249,12 +258,17 @@ def reserve(repo, approval_id, executor="workflow"):
                                            "requisitionUnits": (req or {}).get("units", 0)},
               ["Step Functions", "Lambda", "DynamoDB TransactWriteItems"]),
     ]
+    if len(ops) > 100:
+        raise ApiError(422, "plan_too_large", "Too many lines for an atomic reservation.")
     try:
         repo.transact(ops)
     except ConflictError as e:
-        bad = plan["proposed"][e.index // 3] if e.index < 3 * len(plan["proposed"]) else None
+        current = get_approval(repo, approval_id)
+        if current["state"] in TERMINAL:
+            return {"status": current["state"], "transferIds": current.get("transferIds", [])}
+        bad = plan["proposed"][e.index // 4] if e.index < 4 * len(plan["proposed"]) else None
         repo.transact([
-            {"update": (a["pk"], "META"), "set": {"state": "CONFLICT", "conflict": {
+            {"update": (a["pk"], "META"), "expect": {"state": "APPROVED"}, "set": {"state": "CONFLICT", "conflict": {
                 "line": bad and {k: bad[k] for k in ("from", "lot", "units", "lotVersion")},
                 "message": "Stock changed since the plan was drafted. Recalculate and resubmit."}}},
             {"update": (plan["pk"], plan["sk"]), "set": {"state": "CONFLICT"}},
@@ -286,6 +300,7 @@ def dispatch(repo, transfer_id, actor):
             {"update": (t["pk"], "META"), "expect": {"state": "RESERVED"},
              "set": {"state": "DISPATCHED", "inTransitUnits": t["units"], "dispatchedAt": now_iso()}},
             {"update": ("IDX#TRANSFER", transfer_id), "set": {"state": "DISPATCHED"}},
+            {"update": (f"INBOUND#{t['to']}#{t['product']}", transfer_id), "set": {"state": "DISPATCHED"}},
             {"update": ("META", "SNAPSHOT"), "add": {"counter": 1}},
             audit("DISPATCHED", actor, {"transferId": transfer_id, "units": t["units"], "from": t["from"]},
                   ["DynamoDB TransactWriteItems"])])
@@ -303,12 +318,22 @@ def receive(repo, transfer_id, actor, accepted=None, condition="good"):
     if acc < 0 or acc > t["units"]:
         raise ApiError(400, "bad_quantity", "Accepted units must be between 0 and the dispatched quantity")
     pk, sk = f"FAC#{t['to']}", f"POS#{t['product']}#{t['lot']}"
+    old = repo.get(pk, sk)
+    if old and old["expiry"] != t["expiry"]:
+        raise ApiError(409, "batch_mismatch", "Conflicting batch expiry requires review.")
+    usable = acc if condition == "good" else 0
+    movement = {"add": {"onHand": acc, "available": usable, "reserved": 0, "held": acc-usable, "version": 1},
+                "set": {"facilityId": t["to"], "productId": t["product"], "lotId": t["lot"], "expiry": t["expiry"],
+                        "gsi1pk": f"PROD#{t['product']}", "gsi1sk": f"FAC#{t['to']}#{t['lot']}",
+                        "sourceEvents": (old or {}).get("sourceEvents", []) + [f"transfer-{transfer_id}"]}}
+    if usable != acc:
+        movement["set"]["holdReason"] = condition
+    credit = ({"update": (pk, sk), "expect": {"version": old["version"]}, **movement} if old else
+              {"put": {"pk": pk, "sk": sk, **movement["add"], **movement["set"]}, "ifNotExists": True})
     try:
         repo.transact([
-            {"update": (pk, sk), "add": {"onHand": acc, "available": acc, "reserved": 0, "held": 0, "version": 1},
-             "set": {"facilityId": t["to"], "productId": t["product"], "lotId": t["lot"], "expiry": t["expiry"],
-                     "gsi1pk": f"PROD#{t['product']}", "gsi1sk": f"FAC#{t['to']}#{t['lot']}",
-                     "sourceEvents": [f"transfer-{transfer_id}"]}},
+            credit,
+            {"update": (f"INBOUND#{t['to']}#{t['product']}", transfer_id), "set": {"state": "RECEIVED"}},
             {"update": (t["pk"], "META"), "expect": {"state": "DISPATCHED"},
              "set": {"state": "RECEIVED", "inTransitUnits": 0, "receivedUnits": acc, "condition": condition,
                      "discrepancyUnits": t["units"] - acc, "receivedAt": now_iso()}},
